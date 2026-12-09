@@ -572,6 +572,82 @@ function initHeroShrink() {
 }
 
 /* ==========================================================================
+   Método — escena fijada: cada caja sube según el progreso de scroll
+   ========================================================================== */
+function initWay() {
+  const way = $("[data-way]");
+  if (!way || reduceMotion.matches) return;
+
+  const lines = $$("[data-way-line]", way);
+  const cards = $$("[data-way-card]", way);
+  const statement = $("[data-way-statement]", way);
+
+  const clamp01 = (value) => Math.min(1, Math.max(0, value));
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+  let top = 0;
+  let span = 1;
+  let target = 0;
+  let current = 0;
+  let raf = 0;
+
+  const measure = () => {
+    top = way.getBoundingClientRect().top + window.scrollY;
+    span = Math.max(way.offsetHeight - window.innerHeight, 1);
+  };
+
+  const paint = (p) => {
+    lines.forEach((line, index) => {
+      const t = easeOut(clamp01((p + 0.06 - index * 0.03) / 0.16));
+      line.style.setProperty("--way-w-o", t.toFixed(3));
+      line.style.setProperty("--way-w-y", `${((1 - t) * 26).toFixed(1)}px`);
+    });
+
+    cards.forEach((card, index) => {
+      const start = 0.06 + index * 0.11;
+      const t = easeOut(clamp01((p - start) / 0.32));
+      card.style.setProperty(
+        "--way-y",
+        `${((1 - t) * window.innerHeight * 0.62).toFixed(1)}px`
+      );
+      card.style.setProperty("--way-o", clamp01(t * 1.5).toFixed(3));
+      card.style.setProperty("--way-s", (0.985 + 0.015 * t).toFixed(4));
+    });
+
+    if (statement) {
+      const t = easeOut(clamp01((p - 0.62) / 0.18));
+      statement.style.setProperty("--way-st-o", t.toFixed(3));
+      statement.style.setProperty("--way-st-y", `${((1 - t) * 24).toFixed(1)}px`);
+    }
+  };
+
+  const tick = () => {
+    current += (target - current) * 0.18;
+    if (Math.abs(target - current) < 0.001) current = target;
+    paint(current);
+    raf = current !== target ? requestAnimationFrame(tick) : 0;
+  };
+
+  const request = () => {
+    target = clamp01((window.scrollY - top) / span);
+    if (!raf) raf = requestAnimationFrame(tick);
+  };
+
+  const onResize = () => {
+    measure();
+    target = current = clamp01((window.scrollY - top) / span);
+    paint(current);
+  };
+
+  measure();
+  target = current = clamp01((window.scrollY - top) / span);
+  paint(current);
+
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", onResize);
+}
+
+/* ==========================================================================
    Reveals
    ========================================================================== */
 function initReveals() {
@@ -609,5 +685,6 @@ const previewApi = initPreview();
 const drawerApi = initDrawer(previewApi);
 
 initHeroShrink();
+initWay();
 initReveals();
 drawerApi?.syncFromHash();

@@ -801,38 +801,49 @@
   }
 
   /* ======================================================================
-     MÉTODO — tres cajas que suben al entrar
+     MÉTODO — escena fijada: las tres cajas suben al hacer scroll
      ====================================================================== */
   .way {
-    padding: var(--section-space) var(--gutter) calc(var(--section-space) * 0.85);
+    position: relative;
+    min-height: 280vh;
     border-top: 1px solid var(--line);
     background: var(--paper);
+  }
+
+  .way__pin {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(1rem, 2.8vh, 2rem);
+    min-height: 100svh;
+    padding: calc(var(--header-height) + var(--header-top) + var(--space-4))
+      var(--gutter) clamp(1.5rem, 4vh, 2.5rem);
+    overflow: hidden;
     text-align: center;
   }
 
-  .way__label {
-    margin-bottom: var(--space-8);
-  }
-
   .way__title {
-    margin-inline: auto;
-    max-width: 16ch;
-    font-size: clamp(1.75rem, 7.4vw, 6.75rem);
+    display: grid;
+    gap: 0.08em;
+    margin: 0;
+    font-size: clamp(1.6rem, 4.4vw, 3.2rem);
     font-weight: var(--weight-medium);
     line-height: 0.96;
     letter-spacing: var(--tracking-display);
   }
 
-  .way__title .mask {
+  .way__line {
     display: block;
+    will-change: transform, opacity;
   }
 
   .way__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.75rem, 1.6vw, 1.35rem);
-    width: min(100%, 60rem);
-    margin: clamp(3rem, 7vw, 5.5rem) auto 0;
+    gap: clamp(0.6rem, 1.4vw, 1.2rem);
+    width: min(100%, 48rem, 88svh);
     text-align: left;
   }
 
@@ -845,6 +856,7 @@
     border-radius: var(--radius-md);
     background: var(--paper);
     color: var(--text);
+    will-change: transform, opacity;
   }
 
   .way__media {
@@ -900,11 +912,12 @@
 
   .way__statement {
     max-width: 44ch;
-    margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+    margin: 0;
     color: var(--text-muted);
     font-size: var(--text-lead);
     line-height: var(--leading-snug);
     text-wrap: balance;
+    will-change: transform, opacity;
   }
 
   .way__statement::before {
@@ -914,6 +927,16 @@
     height: 1px;
     margin: 0 auto var(--space-5);
     background: var(--accent);
+  }
+
+  .no-js .way {
+    min-height: 0;
+  }
+
+  .no-js .way__pin {
+    position: static;
+    min-height: 0;
+    padding-block: var(--section-space);
   }
 
   /* ======================================================================
@@ -1633,6 +1656,14 @@
 }
 
 @media (max-width: 760px) {
+  .way {
+    min-height: 240vh;
+  }
+
+  .way__pin {
+    gap: clamp(0.9rem, 2.2vh, 1.4rem);
+  }
+
   .way__grid {
     width: 100%;
     gap: 0.5rem;
@@ -1647,7 +1678,7 @@
   }
 
   .way__title {
-    max-width: none;
+    font-size: clamp(1.45rem, 7.2vw, 2rem);
   }
 }
 
@@ -1773,5 +1804,16 @@
   .site-header__brand {
     opacity: 1;
     transform: none;
+  }
+
+  .way {
+    min-height: 0;
+  }
+
+  .way__pin {
+    position: static;
+    min-height: 0;
+    padding-block: var(--section-space);
+    overflow: visible;
   }
 }
