@@ -1,8 +1,10 @@
 # George — Portafolio
 
-Portafolio personal de **George**, desarrollador web full-stack e indie game dev. Una sola página editorial con índice filtrable, casos de estudio en overlay y contacto directo.
+Portafolio personal de **George**, desarrollador full-stack e indie game dev.
 
-Construido con HTML5 semántico, CSS3 moderno y JavaScript ES6+ modular. Sin frameworks, sin dependencias de runtime y sin paso de build.
+Una sola página editorial: hero oscuro a pantalla completa, manifiesto en piedra clara, índice de proyectos 01–04 con vista previa al pasar el cursor y casos de estudio en un drawer 40/60. Contacto directo con formulario preparado para Supabase.
+
+Sin frameworks, sin dependencias de runtime y sin paso de build. HTML semántico, CSS moderno y JavaScript ES6 modular.
 
 ---
 
@@ -10,56 +12,12 @@ Construido con HTML5 semántico, CSS3 moderno y JavaScript ES6+ modular. Sin fra
 
 ```bash
 # Desde la raíz del proyecto
-python3 -m http.server 4173
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 Abre `http://127.0.0.1:4173/`.
 
-> No abras `index.html` con `file://`: los módulos ES y las fuentes necesitan un servidor HTTP.
-
----
-
-## Deploy
-
-### GitHub Pages (sitio actual)
-
-El sitio se publica como sitio de usuario:
-
-- Repositorio: `georgemm28d/georgemm28d.github.io`
-- Rama: `main`
-- Carpeta: `/` (raíz)
-- URL: `https://georgemm28d.github.io/`
-
-El archivo `.nojekyll` evita que Jekyll procese el sitio y conserva nombres como `_headers`. GitHub Pages no aplica las cabeceras de `_headers`; la CSP y el cache personalizado solo funcionan en Cloudflare Pages.
-
-Para actualizar el sitio:
-
-```bash
-git add .
-git commit -m "Actualiza el portafolio"
-git push origin main
-```
-
-### Cloudflare Pages (opcional)
-
-#### Opción A — Git
-
-1. Sube el proyecto a un repositorio de GitHub.
-2. En Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
-3. Selecciona el repositorio.
-4. Configuración:
-   - **Framework preset:** None
-   - **Build command:** *(vacío)*
-   - **Build output directory:** `/`
-5. Deploy.
-
-#### Opción B — Wrangler
-
-```bash
-npx wrangler pages deploy . --project-name george-portfolio
-```
-
-El archivo `_headers` aplica CSP, cabeceras de seguridad y cache. Cloudflare Pages lo lee automáticamente.
+> No abras `index.html` con `file://`: los módulos ES, los hashes de CSP y las fuentes necesitan un servidor HTTP.
 
 ---
 
@@ -67,85 +25,60 @@ El archivo `_headers` aplica CSP, cabeceras de seguridad y cache. Cloudflare Pag
 
 ```text
 .
-├── index.html
+├── index.html              # Hero, manifiesto, índice, drawer y contacto
 ├── 404.html
-├── _headers
+├── _headers                # CSP, seguridad y cache (Cloudflare Pages)
 ├── robots.txt
 ├── sitemap.xml
 ├── site.webmanifest
 ├── favicon.svg
+├── css/
+│   ├── tokens.css          # Fuentes, color, tipo, espacio, radios, easing
+│   ├── layout.css          # Reset, estructura, componentes y responsive
+│   └── motion.css          # Entrada del hero, reveals y estados de movimiento
+├── js/
+│   ├── data.js             # SITE, SUPABASE, CAPABILITIES y PROJECTS
+│   ├── app.js              # Índice, preview, drawer, hash, reveals y reloj
+│   └── contact.js          # Validación y envío a Supabase / mailto
+├── supabase/
+│   └── schema.sql          # Tabla contact_messages + RLS de solo INSERT
 └── assets/
-    ├── css/
-    │   ├── base.css          # tokens, reset, tipografía, accesibilidad
-    │   ├── layout.css        # hero, secciones, manifiesto, contacto, footer
-    │   ├── components.css    # botones, filtros, tarjetas, formulario
-    │   ├── case-study.css    # overlay 40/60 y contenido del caso
-    │   └── responsive.css    # tablet y móvil
-    ├── js/
-    │   ├── boot.js           # quita .no-js antes del primer paint
-    │   ├── main.js           # arranque de módulos
-    │   ├── data/
-    │   │   ├── projects.js   # fuente única de proyectos y casos
-    │   │   └── site.js       # datos personales, email, filtros, stack
-    │   └── modules/
-    │       ├── loader.js
-    │       ├── clock.js
-    │       ├── header.js
-    │       ├── projects-index.js
-    │       ├── reveal.js
-    │       ├── motion.js
-    │       ├── case-study.js
-    │       ├── contact.js
-    │       ├── ui.js
-    │       └── utils.js
-    ├── fonts/
-    │   ├── geist-latin.woff2
-    │   └── geist-mono-latin.woff2
-    └── img/
+    ├── fonts/              # Geist y Geist Mono (WOFF2, latín)
+    └── img/                # Capturas reales de los proyectos y OG
 ```
+
+Los estilos se declaran en capas (`@layer reset, base, layout, components, motion`) para que el orden no dependa de la longitud de los archivos.
 
 ---
 
 ## Editar contenido
 
-### Datos personales y contacto
+### Datos personales y proyectos
 
-`assets/js/data/site.js`
+Todo vive en `js/data.js`.
 
-- `name`, `legalName`, `handle`
-- `role`, `shortRole`
-- `location`, `timezone`
-- `email`
-- `github`
-- `availability`
-- `description`
+- `SITE`: nombre, rol, email, GitHub, ubicación, zona horaria y descripción.
+- `CAPABILITIES`: las tres columnas del manifiesto.
+- `PROJECTS`: índice, vista previa, drawer y enlace “siguiente”.
 
-El email visible del botón de copia y el formulario usan `SITE.email`. El HTML estático conserva una copia para usuarios sin JavaScript; si cambias el correo, actualiza también:
+Para añadir un proyecto:
 
-- `index.html` → texto visible `[data-copy-label]`
-- `index.html` → `<noscript>` (enlace `mailto:`)
+1. Copia un objeto de `PROJECTS`.
+2. Cambia `id` (único, sin espacios) y `number` (`"05"`).
+3. Añade la portada y las capturas en `assets/img/`.
+4. Completa `cover`, `gallery`, `stack`, `links` y `note`.
+5. Si la imagen es pixel art, añade `coverPixel: true` o `pixel: true` en la captura.
 
-### Proyectos y casos de estudio
+El orden del array define el índice y el ciclo de “siguiente proyecto”. El número `/ 04` del drawer es estático: ajústalo en `index.html` si añades más casos.
 
-`assets/js/data/projects.js`
+### Email y enlaces
 
-Cada proyecto alimenta el índice, los filtros, el overlay y el enlace de “siguiente proyecto”. Para añadir uno:
+El sitio conserva el email visible en el HTML para funcionar sin JavaScript. Si cambias `SITE.email`, actualiza también:
 
-1. Copia un objeto del array `PROJECTS`.
-2. Cambia `id` (único, sin espacios).
-3. Ajusta `filter` a `"web"`, `"dashboards"` o `"gamedev"`.
-4. Añade las imágenes en `assets/img/`.
-5. Completa `hero`, `cover`, `sections`, `gallery`, `links` y `outcome`.
+- `index.html` → enlace y texto del footer.
+- `index.html` → `<noscript>` del índice.
 
-El orden del array define el orden del índice y del ciclo “siguiente”.
-
-### Filtros
-
-`assets/js/data/site.js` → `FILTERS`
-
-Cada filtro debe tener un `id` que coincida con el campo `filter` de los proyectos.
-
-### Metadatos, dominio y SEO
+### Metadatos y dominio
 
 El dominio publicado es `https://georgemm28d.github.io/`. Si usas un dominio propio, reemplázalo en:
 
@@ -153,109 +86,175 @@ El dominio publicado es `https://georgemm28d.github.io/`. Si usas un dominio pro
 - `robots.txt` → `Sitemap:`
 - `sitemap.xml` → `<loc>`
 - `README.md` → URL de publicación
-- `_headers` → si cambias el hash del JSON-LD, recalcula el `sha256`
-
-El hash actual del JSON-LD inline es:
-
-```text
-sha256-m/A6oBQz5q6G8KZE40Z65RtHObvSI5lR0GjshvlsRjg=
-```
-
-Si editas el bloque `<script type="application/ld+json">` de `index.html`, recalcula el hash y actualiza `script-src` en `_headers`. Si no, el navegador bloqueará ese bloque por CSP (el resto del sitio seguirá funcionando).
 
 ---
 
-## Interacciones implementadas
+## Formulario de contacto con Supabase
 
-- **Loader** con contador y barra; se omite en visitas de la misma sesión y con `prefers-reduced-motion`.
-- **Hero** con revelado enmascarado por líneas.
-- **Índice filtrable** en retícula de tarjetas con contador, `aria-pressed` y transición de opacidad.
-- **Casos de estudio** por hash: `#/proyecto/<id>`.
-  - `history.pushState` / `replaceState`
-  - botón atrás del navegador
-  - `Esc` para cerrar
-  - bloqueo de scroll
-  - `inert` en el resto del documento
-  - trampa de foco y restauración del foco al cerrar
-  - siguiente proyecto y barra de progreso
-- **Contacto**:
-  - copia de email con feedback visual, `role="status"` y toast
-  - formulario validado en vivo
-  - envío mediante `mailto:` con asunto y cuerpo preparados
-  - fallback sin JavaScript en `<noscript>`
-- **Movimiento** con `transform` y `opacity`; respeto de `prefers-reduced-motion`.
-  - entrada orquestada del hero: header, retícula, título por líneas, metadatos, acciones, stats y marquee
-  - parallax suave del arco y el título en desktop (`--parallax`, un único `rAF`)
-  - barra de progreso de lectura en el borde superior
-  - cortina de imagen para perfil, manifiesto y medios de los casos
-  - revelado escalonado de secciones, tarjetas, principios y campos del formulario
-  - contenido del caso revelado al hacer scroll dentro del overlay
-  - fallback de scroll: si un salto deja un elemento por encima del viewport, se revela igualmente para que nada quede oculto
-- **Pixel art** con `image-rendering: pixelated` en las imágenes de Orbital Cell 404-B.
+El módulo `js/contact.js` valida en el cliente y, si hay configuración, inserta la fila por REST. Si no la hay, abre el cliente de correo con el mensaje preparado: el sitio nunca deja un contacto sin salida.
+
+### 1. Crear la tabla
+
+En el SQL Editor del proyecto de Supabase, ejecuta `supabase/schema.sql`. Crea `contact_messages` con RLS activo y una única política de INSERT para `anon` y `authenticated`; SELECT, UPDATE y DELETE quedan bloqueados.
+
+### 2. Configurar el cliente
+
+En `js/data.js`:
+
+```js
+export const SUPABASE = {
+  url: "https://xxxxxxxxxxxx.supabase.co",
+  anonKey: "eyJhbGciOi...",
+  table: "contact_messages",
+};
+```
+
+La `anon key` es pública por diseño. No pegues la `service_role`.
+
+### 3. CSP
+
+`_headers` ya permite `connect-src https://*.supabase.co`. Si usas un dominio propio de Supabase, cámbialo por ese dominio.
+
+### 4. Verificar
+
+- Envía un mensaje desde el sitio.
+- En Supabase → Table Editor → `contact_messages` debe aparecer la fila.
+- Desde el cliente, un `select` con la anon key debe devolver vacío o error de permisos. Eso confirma RLS.
+
+> El envío no incluye captcha. Si el formulario recibe spam, añade Turnstile o rate limiting en una Edge Function y actualiza `connect-src` y `script-src` en `_headers`.
+
+---
+
+## Deploy
+
+### GitHub Pages (sitio actual)
+
+- Repositorio: `georgemm28d/georgemm28d.github.io`
+- Rama: `main`
+- Carpeta: `/` (raíz)
+- URL: `https://georgemm28d.github.io/`
+
+```bash
+git add .
+git commit -m "Rediseño editorial del portafolio"
+git push origin main
+```
+
+`.nojekyll` evita que Jekyll procese el sitio. GitHub Pages **ignora** `_headers`: la CSP y el cache personalizado solo aplican en Cloudflare Pages.
+
+### Cloudflare Pages
+
+1. Sube el proyecto a GitHub.
+2. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git**.
+3. Framework preset: **None**. Build command: vacío. Output directory: `/`.
+4. Deploy.
+
+O por CLI:
+
+```bash
+npx wrangler pages deploy . --project-name george-portfolio
+```
+
+`_headers` se aplica automáticamente.
+
+---
+
+## CSP
+
+`index.html` tiene dos scripts inline: el cambio de `.no-js` a `.js` y el JSON-LD. Ambos están cubiertos por hashes en `_headers`:
+
+```text
+script-src 'self'
+  'sha256-m/A6oBQz5q6G8KZE40Z65RtHObvSI5lR0GjshvlsRjg='
+  'sha256-tlTtfpdsMQSdcfX3DLM1fgx/y++BLw+48vFj+5cTJa0='
+```
+
+Si editas cualquiera de esos bloques (incluido el JSON-LD), recalcula los hashes con:
+
+```bash
+python3 - <<'EOF'
+import base64, hashlib, re
+html = open("index.html").read()
+for content in re.findall(r"<script[^>]*>(.*?)</script>", html, re.S):
+    if content.strip():
+        digest = hashlib.sha256(content.encode()).digest()
+        print("sha256-" + base64.b64encode(digest).decode())
+EOF
+```
+
+Copia los valores en `script-src` dentro de `_headers`. Sin ellos, el navegador bloquea los scripts inline.
+
+---
+
+## Interacciones
+
+- **Hero**: wordmark de borde a borde, statement en tres líneas y botones píldora. Entrada enmascarada al cargar.
+- **Índice 01–04**: filas editoriales con línea de 1 px y hover naranja.
+- **Vista previa**: imagen flotante que sigue al puntero solo en dispositivos con puntero fino.
+- **Drawer de caso**: `#/proyecto/<id>`.
+  - Grid 40/60 con info sticky y galería.
+  - `history.pushState` / `replaceState`, botón atrás y enlaces directos.
+  - `Esc` para cerrar, bloqueo de scroll, `inert` en el fondo, trampa de foco y restauración al disparador.
+  - “Siguiente proyecto” sin recargar.
+- **Formulario**: validación propia, honeypot, estados de envío, error con enlace `mailto:` y éxito.
+- **Movimiento**: `transform` y `opacity`, cubic-bezier, `IntersectionObserver` y respeto de `prefers-reduced-motion`.
+- **Reloj**: hora de `America/Bogota` en el masthead.
 
 ---
 
 ## Accesibilidad
 
-- Skip link al contenido.
-- HTML semántico y jerarquía de encabezados.
-- Foco visible con `:focus-visible`.
-- Diálogo de caso con `role="dialog"`, `aria-modal`, foco atrapado y cierre con `Esc`.
-- Estados de formulario con `aria-invalid`, `aria-describedby` y mensajes `role="status"`.
-- Imágenes decorativas con `alt=""`; imágenes de proyecto con `alt` descriptivo.
-- Contraste de metadatos ajustado a AA sobre piedra y papel.
-- `prefers-reduced-motion` desactiva loader, revelados y transiciones.
+- Skip link, HTML semántico y jerarquía de encabezados.
+- Foco visible con `:focus-visible` y foco naranja sobre fondos oscuros.
+- Drawer con `role="dialog"`, `aria-modal`, foco atrapado y cierre con `Esc`.
+- Formulario con `aria-invalid`, `aria-describedby`, `role="status"` y `aria-live`.
+- Imágenes decorativas con `alt=""`; capturas con `alt` descriptivo.
+- Contraste AA: metadatos sobre piedra y texto atenuado sobre tinta.
+- `prefers-reduced-motion` desactiva la entrada del hero, los reveals y las transiciones del drawer.
 
 ---
 
 ## Rendimiento
 
 - Sin frameworks ni librerías de animación.
-- Fuentes variables self-hosted en WOFF2 con `font-display: swap` y `preload`.
-- Imágenes WebP para interfaz y PNG para pixel art (para conservar el escalado nítido).
-- `loading="lazy"` y `decoding="async"` en imágenes fuera del primer viewport.
-- Animaciones sobre `transform`/`opacity`; listeners de scroll con `requestAnimationFrame` y `passive`.
-- Cache de assets y fuentes en `_headers`.
-
-Tamaño aproximado del sitio completo: **~1.2 MB**, incluyendo fuentes e imágenes.
+- Fuentes variables self-hosted, WOFF2, `font-display: swap` y `preload`.
+- WebP para interfaz, PNG para pixel art (conserva el escalado nítido).
+- `loading="lazy"` y `decoding="async"` fuera del primer viewport.
+- Un solo `IntersectionObserver` para los reveals y un `requestAnimationFrame` para la vista previa.
+- Cache de `/css`, `/js`, `/assets` y fuentes en `_headers`.
 
 ---
 
-## QA realizado
+## QA
 
 Probado con Chromium headless en:
 
-- **1440 × 900** — hero, índice, tarjeta hover, caso, contacto, formulario inválido/válido.
-- **820 × 1100** — tablet, manifiesto e índice.
-- **390 × 844** y **320 × 720** — móvil, índice, manifiesto, perfil, contacto, caso.
-- **Reduced motion** — loader omitido, revelados visibles.
-- **404** — escritorio y móvil.
+- **1440 × 900** — hero, manifiesto, índice, hover, drawer, galería, footer y formulario.
+- **820 × 1180** — tablet, drawer apilado y galería.
+- **390 × 844** y **320 × 720** — móvil, índice, drawer y galería.
+- **Reduced motion** — contenido visible desde el primer frame.
+- **No JavaScript** — hero, manifiesto, footer y fallback del índice.
 
 Verificado:
 
 - Sin errores de consola ni `pageerror`.
 - Sin overflow horizontal en 1440, 820, 390 y 320.
-- Filtros: 4 tarjetas → 1 visible al filtrar Game Dev; contador `01 / 04`.
-- Tarjetas: portada, número, categoría, año y estado hover/foco.
-- Caso: hash, scroll lock, `inert`, foco inicial, trampa de foco, siguiente, `Esc`, restauración de foco.
-- Hash directo `#/proyecto/orbital`.
-- Copia de email: clipboard, label, toast y status.
-- Formulario: errores por campo, foco en el primero inválido y `mailto:` preparado.
-- Movimiento: entrada orquestada, parallax, barra de progreso, cortinas de imagen y revelados del caso.
-- Saltos de scroll (barra y hash directo) sin secciones ni imágenes que queden ocultas.
-- `prefers-reduced-motion` y 404.
+- Drawer: 40/60 en escritorio, 564 / 846 px a 1440; apilado en tablet y móvil.
+- Hash directo `#/proyecto/orbital`, `Esc`, botón atrás y restauración de foco.
+- Formulario: tres errores por campo, foco en el primero inválido y `mailto:` como respaldo.
+- Contraste y foco de teclado en los controles principales.
 
 ---
 
-## Datos y procedencia de imágenes
+## Imágenes
 
-- **Jaazi Barber**: capturas reales del proyecto público `georgemm28d/jaazi-barber`, convertidas a WebP. La fotografía del hero es un recorte de esa misma captura. Enlaces y datos del negocio tomados del repositorio.
-- **Dashboard de líneas de crédito**: imágenes editoriales de referencia. Los datos son anonimizados; el proyecto es privado.
-- **Vantix**: placa editorial generada para el portafolio a partir de la identidad del laboratorio.
-- **Orbital Cell 404-B**: pixel art original generado para el portafolio como dirección visual del prototipo en desarrollo.
-- **Perfil / OG cover**: placas editoriales generadas para este sitio.
+- **Jaazi Barber**: capturas reales del proyecto público `georgemm28d/jaazi-barber`.
+- **Dashboard de líneas de crédito**: imágenes editoriales de referencia; datos anonimizados, proyecto privado.
+- **Orbital Cell 404-B**: pixel art original como dirección visual del prototipo.
+- **Vantix**: placa editorial generada a partir de la identidad del laboratorio.
+- **OG cover**: placa editorial de 1200 × 630.
 
-Si tienes capturas finales de Vantix, del dashboard o de Orbital, reemplaza los archivos en `assets/img/` manteniendo los nombres o actualiza las rutas en `projects.js`.
+Si hay material final, reemplaza los archivos en `assets/img/` manteniendo los nombres o actualiza las rutas en `js/data.js`.
 
 ---
 
@@ -264,17 +263,16 @@ Si tienes capturas finales de Vantix, del dashboard o de Orbital, reemplaza los 
 - **Geist** — SIL Open Font License 1.1.
 - **Geist Mono** — SIL Open Font License 1.1.
 
-Los archivos WOFF2 están subseteados a latín y se cargan localmente; no hay peticiones a Google Fonts.
+Subseteadas a latín y servidas localmente. No hay peticiones a Google Fonts.
 
 ---
 
 ## Pendientes antes de publicar
 
-- [ ] Confirmar o cambiar `georgemm28d@gmail.com` en `site.js`, `index.html` y `<noscript>`.
-- [x] Publicado en `https://georgemm28d.github.io/`.
-- [ ] Si hay dominio propio, actualizar `canonical`, OG, `robots.txt`, `sitemap.xml` y la URL del README.
-- [ ] Confirmar ubicación (`Chía, Colombia`) y zona horaria.
+- [ ] Configurar `SUPABASE.url` y `SUPABASE.anonKey` y ejecutar `supabase/schema.sql`.
+- [ ] Confirmar `georgemm28d@gmail.com` en `js/data.js`, `index.html` y el footer.
+- [ ] Confirmar ubicación (`Chía, Colombia`) y zona horaria (`America/Bogota`).
 - [ ] Revisar enlaces de Jaazi, Vantix y GitHub.
 - [ ] Reemplazar imágenes de referencia si hay material final.
-- [ ] Verificar el hash CSP si se edita el JSON-LD.
-- [ ] Probar el formulario en un cliente de correo real (el flujo usa `mailto:`).
+- [ ] Recalcular hashes CSP si se edita un script inline.
+- [ ] Probar el envío real a Supabase y el respaldo `mailto:` en un cliente de correo.

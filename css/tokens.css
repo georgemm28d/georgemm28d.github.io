@@ -1,0 +1,187 @@
+/* ==========================================================================
+   TOKENS — George / Portafolio
+   Sistema alineado con DESIGN.md (extraído de Conwest):
+   Geist, #FF8800, piedra #F2F2EF, superficie #1F1F1F, niebla #D2DCDA,
+   radios 8–21 px y botones píldora.
+
+   Este archivo solo declara fuentes y variables. No pinta componentes.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/geist-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ======================================================================
+     Marca — valores observados en DESIGN.md
+     ====================================================================== */
+  --brand-accent: #ff8800;
+  --brand-paper: #f2f2ef;
+  --brand-surface: #1f1f1f;
+  --brand-mist: #d2dcda;
+
+  /* ======================================================================
+     Neutros
+     ====================================================================== */
+  --ink: #1d1d1d;
+  --ink-deep: #131313;
+  --ink-soft: #262624;
+  --paper: var(--brand-paper);
+  --paper-2: #e8e7e2;
+  --paper-3: #dcdad3;
+  --white: #ffffff;
+
+  /* ======================================================================
+     Acentos y semántica
+     ====================================================================== */
+  --accent: var(--brand-accent);
+  --accent-deep: #a34e00; /* Texto pequeño AA sobre papel */
+  --accent-soft: #ffc27a;
+  --sage: #7c7b66;
+  --mist: var(--brand-mist);
+
+  --danger: #a3271a;
+  --danger-inverse: #ffb4a8;
+  --success-inverse: #c8e6a0;
+
+  /* ======================================================================
+     Texto
+     ====================================================================== */
+  --text: var(--ink);
+  --text-muted: #5f5c54;
+  --text-subtle: #6f6b61;
+  --text-inverse: #f7f5ef;
+  --text-inverse-muted: rgba(247, 245, 239, 0.64);
+  --text-inverse-subtle: rgba(247, 245, 239, 0.52);
+
+  /* ======================================================================
+     Líneas de 1 px
+     ====================================================================== */
+  --line: rgba(29, 29, 29, 0.16);
+  --line-strong: rgba(29, 29, 29, 0.32);
+  --line-inverse: rgba(247, 245, 239, 0.16);
+  --line-inverse-strong: rgba(247, 245, 239, 0.32);
+
+  /* ======================================================================
+     Tipografía
+     ====================================================================== */
+  --font-sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --text-display: clamp(2.75rem, 6vw, 6rem);
+  --text-h1: clamp(2.25rem, 4.4vw, 4.5rem);
+  --text-h2: clamp(1.75rem, 3vw, 3.25rem);
+  --text-h3: clamp(1.35rem, 1.8vw, 1.875rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.5rem);
+  --text-body: clamp(1rem, 0.98vw, 1.125rem);
+  --text-small: 0.875rem;
+  --text-micro: 0.75rem;
+  --text-nano: 0.6875rem;
+
+  --leading-mega: 0.78;
+  --leading-tight: 0.94;
+  --leading-snug: 1.08;
+  --leading-body: 1.55;
+
+  --tracking-mega: -0.062em;
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+  --tracking-body: -0.012em;
+  --tracking-label: 0.015em;
+
+  /* Relación ancho/tamaño del wordmark, medida con Geist Medium.
+     El hero la usa para calcular un tamaño que llega de borde a borde. */
+  --wordmark-ratio: 3.7;
+
+  /* ======================================================================
+     Espacio — base 4 px
+     ====================================================================== */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+  --section-space: clamp(4.5rem, 9vw, 10rem);
+  --container: 105rem;
+  --measure: 58ch;
+  --measure-wide: 72ch;
+
+  /* ======================================================================
+     Radios — DESIGN.md: 8 / 12 / 18 / 21
+     ====================================================================== */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 21px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+
+  /* ======================================================================
+     Elevación — sombras observadas en Conwest
+     ====================================================================== */
+  --shadow-card: 0 18px 42px rgba(20, 20, 20, 0.06);
+  --shadow-float: 0 22px 56px rgba(20, 20, 20, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --shadow-drawer: 0 0 80px rgba(0, 0, 0, 0.3);
+
+  /* ======================================================================
+     Movimiento
+     ====================================================================== */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 480ms;
+  --dur-4: 760ms;
+  --dur-5: 1100ms;
+
+  /* ======================================================================
+     Capas
+     ====================================================================== */
+  --z-preview: 40;
+  --z-drawer: 80;
+  --z-top: 100;
+
+  /* ======================================================================
+     Layout
+     ====================================================================== */
+  --hero-pad: clamp(1.25rem, 2.4vw, 2.75rem);
+  --drawer-bar: 64px;
+  --drawer-info: 40%;
+  --drawer-gallery: 60%;
+  --focus-width: 2px;
+  --focus-offset: 4px;
+}

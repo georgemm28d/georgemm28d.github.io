@@ -1,0 +1,190 @@
+/* ==========================================================================
+   MOTION — carga del hero, reveals al hacer scroll y drawer
+   Todo se apoya en transform y opacity. Con prefers-reduced-motion el
+   contenido aparece de inmediato, sin desplazamientos ni animaciones.
+   ========================================================================== */
+
+@layer motion {
+  /* ======================================================================
+     HERO — secuencia de entrada
+     ====================================================================== */
+  .js .hero__wordmark > span {
+    display: block;
+    transform: translateY(105%);
+  }
+
+  .js body.is-loaded .hero__wordmark > span {
+    animation: hero-wordmark var(--dur-5) var(--ease-out) 0.08s forwards;
+  }
+
+  .js .hero__masthead,
+  .js .hero__foot {
+    opacity: 0;
+  }
+
+  .js body.is-loaded .hero__masthead {
+    animation: fade-in 0.7s var(--ease-out) 0.1s forwards;
+  }
+
+  .js body.is-loaded .hero__foot {
+    animation: fade-in 0.7s var(--ease-out) 0.95s forwards;
+  }
+
+  .js .hero__statement .mask > span {
+    transform: translateY(110%);
+  }
+
+  .js body.is-loaded .hero__statement .mask > span {
+    animation: hero-line 1s var(--ease-out) forwards;
+  }
+
+  .js body.is-loaded .hero__statement .mask:nth-child(1) > span {
+    animation-delay: 0.42s;
+  }
+
+  .js body.is-loaded .hero__statement .mask:nth-child(2) > span {
+    animation-delay: 0.52s;
+  }
+
+  .js body.is-loaded .hero__statement .mask:nth-child(3) > span {
+    animation-delay: 0.62s;
+  }
+
+  .js .hero__actions {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  .js body.is-loaded .hero__actions {
+    animation: rise-in 0.8s var(--ease-out) 0.78s forwards;
+  }
+
+  @keyframes hero-wordmark {
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-line {
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ======================================================================
+     REVEALS AL HACER SCROLL
+     ====================================================================== */
+  .js [data-reveal="fade"] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity var(--dur-4) var(--ease-out),
+      transform var(--dur-4) var(--ease-out);
+  }
+
+  .js [data-reveal="fade"].is-inview {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="lines"] .mask > span {
+    transform: translateY(110%);
+    transition: transform var(--dur-5) var(--ease-out);
+  }
+
+  .js [data-reveal="lines"].is-inview .mask > span {
+    transform: none;
+  }
+
+  .js [data-reveal="lines"] .mask:nth-child(2) > span {
+    transition-delay: 0.09s;
+  }
+
+  .js [data-reveal="lines"] .mask:nth-child(3) > span {
+    transition-delay: 0.18s;
+  }
+
+  .js [data-reveal="lines"] .mask:nth-child(4) > span {
+    transition-delay: 0.27s;
+  }
+
+  /* Escalonado de filas y capacidades */
+  .js .project-row:nth-child(2) [data-reveal="fade"] {
+    transition-delay: 0.06s;
+  }
+
+  .js .project-row:nth-child(3) [data-reveal="fade"] {
+    transition-delay: 0.12s;
+  }
+
+  .js .project-row:nth-child(4) [data-reveal="fade"] {
+    transition-delay: 0.18s;
+  }
+
+  .js .capability:nth-child(2) {
+    transition-delay: 0.08s;
+  }
+
+  .js .capability:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+
+  /* ======================================================================
+     DRAWER
+     ====================================================================== */
+  .drawer__panel {
+    transition: transform var(--dur-4) var(--ease-out);
+  }
+
+  .drawer.is-open .drawer__panel {
+    transform: translateX(0);
+  }
+
+  /* ======================================================================
+     MOVIMIENTO REDUCIDO
+     ====================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero__wordmark > span,
+    .js .hero__statement .mask > span,
+    .js .hero__masthead,
+    .js .hero__foot,
+    .js .hero__actions,
+    .js [data-reveal="fade"],
+    .js [data-reveal="lines"] .mask > span {
+      opacity: 1;
+      transform: none;
+      animation: none;
+      transition: none;
+    }
+
+    .drawer__panel {
+      transition: none;
+    }
+
+    .preview,
+    .preview img {
+      transition: none;
+    }
+
+    .project-row__button::before,
+    .project-row__title,
+    .project-row__arrow,
+    .pill,
+    .pill::before,
+    .pill::after {
+      transition: none;
+    }
+  }
+}

@@ -1,12 +1,12 @@
 {
   "name": "George — Portafolio",
   "short_name": "George",
-  "description": "Desarrollador Web Full-Stack & Indie Game Dev. Plataformas, dashboards y videojuegos.",
+  "description": "Desarrollador full-stack e indie game dev. Web apps, dashboards y videojuegos.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F5F3EE",
-  "theme_color": "#F5F3EE",
+  "background_color": "#F2F2EF",
+  "theme_color": "#131313",
   "lang": "es",
   "icons": [
     {
