@@ -188,7 +188,7 @@ Copia los valores en `script-src` dentro de `_headers`. Sin ellos, el navegador 
 
 ## Interacciones
 
-- **Hero inmersivo**: el panel a pantalla completa se fija (`sticky`) y se encoge al hacer scroll —márgenes, radio de 18 px y sombra crecientes— hasta dejar ver la piedra clara. Al completar el encogimiento aparece la barra superior flotante con navegación y CTA.
+- **Hero inmersivo**: el panel a pantalla completa se fija (`sticky`) y se encoge rápidamente al hacer scroll —márgenes, radio de 18 px y sombra crecientes— hasta dejar ver la piedra clara. El wordmark gigante se desvanece hacia arriba mientras la marca reaparece en la barra superior flotante, que se muestra al completarse el encogimiento.
 - **Índice 01–04**: filas editoriales con línea de 1 px y hover naranja.
 - **Vista previa**: imagen flotante que sigue al puntero solo en dispositivos con puntero fino.
 - **Drawer de caso**: `#/proyecto/<id>`.

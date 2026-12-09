@@ -494,10 +494,14 @@ function initHeroShrink() {
     return;
   }
 
-  const EASE = 0.16;
-  const THRESHOLD = 0.58;
+  const EASE = 0.35;
+  const THRESHOLD = 0.8;
+  const SHRINK_RATIO = 0.35;
 
-  let distance = Math.max(hero.offsetHeight - window.innerHeight, 1);
+  let span = Math.min(
+    Math.max(hero.offsetHeight - window.innerHeight, 1),
+    window.innerHeight * SHRINK_RATIO
+  );
   let target = 0;
   let current = 0;
   let needsMeasure = true;
@@ -515,7 +519,7 @@ function initHeroShrink() {
   const tick = () => {
     if (needsMeasure) {
       const scrolled = -hero.getBoundingClientRect().top;
-      target = Math.min(Math.max(scrolled / distance, 0), 1);
+      target = Math.min(Math.max(scrolled / span, 0), 1);
       needsMeasure = false;
       if (first) {
         current = target;
@@ -540,7 +544,10 @@ function initHeroShrink() {
   };
 
   const onResize = () => {
-    distance = Math.max(hero.offsetHeight - window.innerHeight, 1);
+    span = Math.min(
+      Math.max(hero.offsetHeight - window.innerHeight, 1),
+      window.innerHeight * SHRINK_RATIO
+    );
     request();
   };
 

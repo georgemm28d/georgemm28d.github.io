@@ -329,6 +329,16 @@
     line-height: 1;
     letter-spacing: -0.035em;
     white-space: nowrap;
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition: opacity var(--dur-3) var(--ease-out),
+      transform var(--dur-3) var(--ease-out);
+  }
+
+  .site-header.is-visible .site-header__brand {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
   }
 
   .site-header__brand sup {
@@ -445,6 +455,12 @@
 
   html.no-js .hero__masthead {
     display: none;
+  }
+
+  html.no-js .hero__wordmark,
+  html.no-js .site-header__brand {
+    opacity: 1;
+    transform: none;
   }
 
   /* ======================================================================
@@ -573,6 +589,7 @@
   }
 
   .hero__wordmark {
+    --wordmark-out: clamp(0, calc(1 - var(--hero-progress) * 2.2), 1);
     margin-top: clamp(0.75rem, 2.2vh, 2rem);
     overflow: hidden;
     color: var(--text-inverse);
@@ -586,6 +603,8 @@
     text-indent: -0.012em;
     text-transform: uppercase;
     white-space: nowrap;
+    opacity: var(--wordmark-out);
+    transform: translateY(calc((1 - var(--wordmark-out)) * -4rem));
   }
 
   @supports not (container-type: inline-size) {
@@ -1609,5 +1628,11 @@
 
   .hero__masthead {
     opacity: 1;
+  }
+
+  .hero__wordmark,
+  .site-header__brand {
+    opacity: 1;
+    transform: none;
   }
 }
