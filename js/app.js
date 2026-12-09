@@ -494,37 +494,59 @@ function initHeroShrink() {
     return;
   }
 
+  const EASE = 0.16;
+  const THRESHOLD = 0.58;
+
+  let distance = Math.max(hero.offsetHeight - window.innerHeight, 1);
+  let target = 0;
+  let current = 0;
+  let needsMeasure = true;
+  let first = true;
   let raf = 0;
 
-  const update = () => {
-    raf = 0;
-    const distance = hero.offsetHeight - window.innerHeight;
-    if (distance <= 0) {
-      hero.style.setProperty("--hero-progress", "0");
-      header?.classList.remove("is-visible");
-      return;
+  const paint = () => {
+    hero.style.setProperty("--hero-progress", current.toFixed(4));
+    const visible = current > THRESHOLD;
+    if (header && header.classList.contains("is-visible") !== visible) {
+      header.classList.toggle("is-visible", visible);
     }
+  };
 
-    const scrolled = Math.min(Math.max(-hero.getBoundingClientRect().top, 0), distance);
-    const progress = scrolled / distance;
-
-    hero.style.setProperty("--hero-progress", progress.toFixed(4));
-    if (header) {
-      const visible = progress > 0.58;
-      if (header.classList.contains("is-visible") !== visible) {
-        header.classList.toggle("is-visible", visible);
+  const tick = () => {
+    if (needsMeasure) {
+      const scrolled = -hero.getBoundingClientRect().top;
+      target = Math.min(Math.max(scrolled / distance, 0), 1);
+      needsMeasure = false;
+      if (first) {
+        current = target;
+        first = false;
       }
     }
+
+    if (Math.abs(target - current) < 0.0005) {
+      current = target;
+      raf = 0;
+    } else {
+      current += (target - current) * EASE;
+      raf = requestAnimationFrame(tick);
+    }
+
+    paint();
   };
 
   const request = () => {
-    if (raf) return;
-    raf = requestAnimationFrame(update);
+    needsMeasure = true;
+    if (!raf) raf = requestAnimationFrame(tick);
   };
 
-  update();
+  const onResize = () => {
+    distance = Math.max(hero.offsetHeight - window.innerHeight, 1);
+    request();
+  };
+
+  tick();
   window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", request);
+  window.addEventListener("resize", onResize);
 }
 
 /* ==========================================================================

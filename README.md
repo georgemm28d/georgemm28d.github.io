@@ -197,7 +197,7 @@ Copia los valores en `script-src` dentro de `_headers`. Sin ellos, el navegador 
   - `Esc` para cerrar, bloqueo de scroll, `inert` en el fondo, trampa de foco y restauración al disparador.
   - “Siguiente proyecto” sin recargar.
 - **Formulario**: validación propia, honeypot, estados de envío, error con enlace `mailto:` y éxito.
-- **Movimiento**: `transform` y `opacity`, cubic-bezier, `IntersectionObserver`, progreso de scroll con `requestAnimationFrame` y respeto de `prefers-reduced-motion`. Con movimiento reducido el hero no se encoge y la barra queda visible desde el inicio.
+- **Movimiento**: `transform` y `opacity`, cubic-bezier, `IntersectionObserver`, progreso de scroll suavizado por interpolación en `requestAnimationFrame` y respeto de `prefers-reduced-motion`. Con movimiento reducido el hero no se encoge y la barra queda visible desde el inicio.
 - **Reloj**: hora de `America/Bogota` en el masthead.
 
 ---
