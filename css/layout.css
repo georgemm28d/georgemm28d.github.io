@@ -801,6 +801,122 @@
   }
 
   /* ======================================================================
+     MÉTODO — tres cajas que suben al entrar
+     ====================================================================== */
+  .way {
+    padding: var(--section-space) var(--gutter) calc(var(--section-space) * 0.85);
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    text-align: center;
+  }
+
+  .way__label {
+    margin-bottom: var(--space-8);
+  }
+
+  .way__title {
+    margin-inline: auto;
+    max-width: 16ch;
+    font-size: clamp(1.75rem, 7.4vw, 6.75rem);
+    font-weight: var(--weight-medium);
+    line-height: 0.96;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .way__title .mask {
+    display: block;
+  }
+
+  .way__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.6vw, 1.35rem);
+    width: min(100%, 60rem);
+    margin: clamp(3rem, 7vw, 5.5rem) auto 0;
+    text-align: left;
+  }
+
+  .way__card {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+    color: var(--text);
+  }
+
+  .way__media {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+
+  .way__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .way__media.is-pixel img {
+    image-rendering: pixelated;
+  }
+
+  .way__caption {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .way__caption-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .way__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: var(--tracking-label);
+    color: var(--accent-deep);
+  }
+
+  .way__name {
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.02em;
+  }
+
+  .way__desc {
+    color: var(--text-muted);
+    font-size: var(--text-micro);
+    line-height: var(--leading-body);
+  }
+
+  .way__statement {
+    max-width: 44ch;
+    margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+    color: var(--text-muted);
+    font-size: var(--text-lead);
+    line-height: var(--leading-snug);
+    text-wrap: balance;
+  }
+
+  .way__statement::before {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 1px;
+    margin: 0 auto var(--space-5);
+    background: var(--accent);
+  }
+
+  /* ======================================================================
      FOOTER — contacto editorial
      ====================================================================== */
   .footer {
@@ -1491,6 +1607,10 @@
     padding-top: var(--space-6);
   }
 
+  .way__caption {
+    padding: 0.7rem 0.8rem 0.85rem;
+  }
+
   .case-meta {
     max-width: 32rem;
   }
@@ -1509,6 +1629,25 @@
   .capability:first-child {
     padding-left: 0;
     border-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .way__grid {
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .way__card {
+    border-radius: var(--radius-sm);
+  }
+
+  .way__caption {
+    display: none;
+  }
+
+  .way__title {
+    max-width: none;
   }
 }
 

@@ -141,6 +141,24 @@
     transition-delay: 0.16s;
   }
 
+  /* Método: las tres cajas suben escalonadas */
+  .js .way__card[data-reveal="fade"] {
+    transform: translateY(6rem) scale(0.985);
+    transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out);
+  }
+
+  .js .way__card[data-reveal="fade"].is-inview {
+    transform: none;
+  }
+
+  .js .way__card:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+
+  .js .way__card:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+
   /* ======================================================================
      DRAWER
      ====================================================================== */
@@ -162,6 +180,7 @@
     .js .hero__foot,
     .js .hero__actions,
     .js [data-reveal="fade"],
+    .js .way__card[data-reveal="fade"],
     .js [data-reveal="lines"] .mask > span {
       opacity: 1;
       transform: none;
