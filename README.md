@@ -188,7 +188,7 @@ Copia los valores en `script-src` dentro de `_headers`. Sin ellos, el navegador 
 
 ## Interacciones
 
-- **Hero**: wordmark de borde a borde, statement en tres líneas y botones píldora. Entrada enmascarada al cargar.
+- **Hero inmersivo**: el panel a pantalla completa se fija (`sticky`) y se encoge al hacer scroll —márgenes, radio de 18 px y sombra crecientes— hasta dejar ver la piedra clara. Al completar el encogimiento aparece la barra superior flotante con navegación y CTA.
 - **Índice 01–04**: filas editoriales con línea de 1 px y hover naranja.
 - **Vista previa**: imagen flotante que sigue al puntero solo en dispositivos con puntero fino.
 - **Drawer de caso**: `#/proyecto/<id>`.
@@ -197,7 +197,7 @@ Copia los valores en `script-src` dentro de `_headers`. Sin ellos, el navegador 
   - `Esc` para cerrar, bloqueo de scroll, `inert` en el fondo, trampa de foco y restauración al disparador.
   - “Siguiente proyecto” sin recargar.
 - **Formulario**: validación propia, honeypot, estados de envío, error con enlace `mailto:` y éxito.
-- **Movimiento**: `transform` y `opacity`, cubic-bezier, `IntersectionObserver` y respeto de `prefers-reduced-motion`.
+- **Movimiento**: `transform` y `opacity`, cubic-bezier, `IntersectionObserver`, progreso de scroll con `requestAnimationFrame` y respeto de `prefers-reduced-motion`. Con movimiento reducido el hero no se encoge y la barra queda visible desde el inicio.
 - **Reloj**: hora de `America/Bogota` en el masthead.
 
 ---
@@ -229,7 +229,7 @@ Copia los valores en `script-src` dentro de `_headers`. Sin ellos, el navegador 
 
 Probado con Chromium headless en:
 
-- **1440 × 900** — hero, manifiesto, índice, hover, drawer, galería, footer y formulario.
+- **1440 × 900** — hero, encogimiento con scroll, barra superior, manifiesto, índice, hover, drawer, galería, footer y formulario.
 - **820 × 1180** — tablet, drawer apilado y galería.
 - **390 × 844** y **320 × 720** — móvil, índice, drawer y galería.
 - **Reduced motion** — contenido visible desde el primer frame.

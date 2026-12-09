@@ -179,6 +179,11 @@
      Layout
      ====================================================================== */
   --hero-pad: clamp(1.25rem, 2.4vw, 2.75rem);
+  --hero-inset: clamp(0.75rem, 2.2vw, 2rem);
+  --hero-top: clamp(84px, 11svh, 100px);
+  --hero-bottom: 24px;
+  --header-top: clamp(10px, 1.1vw, 16px);
+  --header-height: clamp(54px, 4.6vw, 64px);
   --drawer-bar: 64px;
   --drawer-info: 40%;
   --drawer-gallery: 60%;

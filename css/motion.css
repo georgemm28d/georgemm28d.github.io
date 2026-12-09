@@ -17,12 +17,12 @@
     animation: hero-wordmark var(--dur-5) var(--ease-out) 0.08s forwards;
   }
 
-  .js .hero__masthead,
+  .js .hero__masthead > *,
   .js .hero__foot {
     opacity: 0;
   }
 
-  .js body.is-loaded .hero__masthead {
+  .js body.is-loaded .hero__masthead > * {
     animation: fade-in 0.7s var(--ease-out) 0.1s forwards;
   }
 

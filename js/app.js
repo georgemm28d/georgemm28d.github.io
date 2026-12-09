@@ -482,6 +482,52 @@ function initDrawer(previewApi) {
 }
 
 /* ==========================================================================
+   Hero inmersivo — el panel se encoge y revela la barra superior
+   ========================================================================== */
+function initHeroShrink() {
+  const hero = $("[data-hero]");
+  const header = $("[data-site-header]");
+  if (!hero) return;
+
+  if (reduceMotion.matches) {
+    header?.classList.add("is-visible");
+    return;
+  }
+
+  let raf = 0;
+
+  const update = () => {
+    raf = 0;
+    const distance = hero.offsetHeight - window.innerHeight;
+    if (distance <= 0) {
+      hero.style.setProperty("--hero-progress", "0");
+      header?.classList.remove("is-visible");
+      return;
+    }
+
+    const scrolled = Math.min(Math.max(-hero.getBoundingClientRect().top, 0), distance);
+    const progress = scrolled / distance;
+
+    hero.style.setProperty("--hero-progress", progress.toFixed(4));
+    if (header) {
+      const visible = progress > 0.58;
+      if (header.classList.contains("is-visible") !== visible) {
+        header.classList.toggle("is-visible", visible);
+      }
+    }
+  };
+
+  const request = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+}
+
+/* ==========================================================================
    Reveals
    ========================================================================== */
 function initReveals() {
@@ -518,5 +564,6 @@ renderIndex();
 const previewApi = initPreview();
 const drawerApi = initDrawer(previewApi);
 
+initHeroShrink();
 initReveals();
 drawerApi?.syncFromHash();

@@ -50,48 +50,75 @@
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <header class="hero">
-    <div class="hero__grid" aria-hidden="true"></div>
-    <div class="hero__glow" aria-hidden="true"></div>
+  <header class="site-header" data-site-header>
+    <a class="site-header__brand" href="#inicio" aria-label="George — inicio">
+      George<sup>®</sup>
+    </a>
 
-    <div class="hero__inner">
-      <div class="hero__masthead">
-        <p class="hero__meta">George<sup>®</sup> — Portafolio 2026</p>
-        <p class="hero__meta hero__meta--mid">Disponible para proyectos</p>
-        <p class="hero__meta hero__meta--loc">Chía, CO · <time data-clock datetime="">--:--</time></p>
-      </div>
+    <nav class="site-header__nav" aria-label="Navegación principal">
+      <a href="#perfil">Perfil</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
 
-      <h1 class="hero__wordmark"><span>George</span></h1>
-
-      <div class="hero__base">
-        <p class="hero__statement">
-          <span class="mask"><span>Diseño y código,</span></span>
-          <span class="mask"><span>sin ruido.</span></span>
-          <span class="mask"><span>Hecho para durar.</span></span>
-        </p>
-
-        <div class="hero__actions">
-          <a class="pill pill--accent" href="#proyectos">
-            Proyectos
-            <span class="pill__icon" aria-hidden="true">↘</span>
-          </a>
-          <a class="pill pill--ghost" href="#contacto">
-            Contacto
-            <span class="pill__icon" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="hero__foot">
-        <span>Web apps · Dashboards · Game dev</span>
-        <span class="hero__line" aria-hidden="true"></span>
-        <span>Desliza ↓</span>
-      </div>
+    <div class="site-header__actions">
+      <span class="site-header__status">
+        <span class="site-header__dot" aria-hidden="true"></span>
+        Disponible
+      </span>
+      <a class="site-header__cta" href="#contacto">
+        Hablemos
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </header>
 
+  <section class="hero" id="inicio" data-hero>
+    <div class="hero__panel">
+      <div class="hero__frame">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="hero__inner">
+          <div class="hero__masthead">
+            <p class="hero__meta">George<sup>®</sup> — Portafolio 2026</p>
+            <p class="hero__meta hero__meta--mid">Disponible para proyectos</p>
+            <p class="hero__meta hero__meta--loc">Chía, CO · <time data-clock datetime="">--:--</time></p>
+          </div>
+
+          <h1 class="hero__wordmark"><span>George</span></h1>
+
+          <div class="hero__base">
+            <p class="hero__statement">
+              <span class="mask"><span>Diseño y código,</span></span>
+              <span class="mask"><span>sin ruido.</span></span>
+              <span class="mask"><span>Hecho para durar.</span></span>
+            </p>
+
+            <div class="hero__actions">
+              <a class="pill pill--accent" href="#proyectos">
+                Proyectos
+                <span class="pill__icon" aria-hidden="true">↘</span>
+              </a>
+              <a class="pill pill--ghost" href="#contacto">
+                Contacto
+                <span class="pill__icon" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__foot">
+            <span>Web apps · Dashboards · Game dev</span>
+            <span class="hero__line" aria-hidden="true"></span>
+            <span>Desliza ↓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <main id="main">
-    <section class="manifesto" aria-labelledby="manifesto-title">
+    <section class="manifesto" id="perfil" aria-labelledby="manifesto-title">
       <div class="manifesto__intro">
         <p class="section-label" data-reveal="fade">01 — Perfil</p>
 
