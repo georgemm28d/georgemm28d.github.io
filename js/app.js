@@ -494,16 +494,21 @@ function initHeroShrink() {
     return;
   }
 
-  const EASE = 0.35;
   const THRESHOLD = 0.8;
-  const SHRINK_RATIO = 0.35;
+  const DURATION = 420;
+  const ENGAGE = 0.22;
+  const RELEASE = 0.08;
 
-  let span = Math.min(
-    Math.max(hero.offsetHeight - window.innerHeight, 1),
-    window.innerHeight * SHRINK_RATIO
-  );
-  let target = 0;
+  const easeInOut = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  let span = Math.max(hero.offsetHeight - window.innerHeight, 1);
+  let engaged = false;
   let current = 0;
+  let from = 0;
+  let to = 0;
+  let start = 0;
+  let running = false;
   let needsMeasure = true;
   let first = true;
   let raf = 0;
@@ -516,26 +521,39 @@ function initHeroShrink() {
     }
   };
 
-  const tick = () => {
+  const tick = (now = performance.now()) => {
     if (needsMeasure) {
       const scrolled = -hero.getBoundingClientRect().top;
-      target = Math.min(Math.max(scrolled / span, 0), 1);
+      if (!engaged && scrolled > span * ENGAGE) engaged = true;
+      else if (engaged && scrolled < span * RELEASE) engaged = false;
+
+      const desired = engaged ? 1 : 0;
       needsMeasure = false;
-      if (first) {
-        current = target;
-        first = false;
+
+      if (first || desired !== to) {
+        from = first ? desired : current;
+        to = desired;
+        start = now;
+        running = true;
+        if (first) {
+          current = desired;
+          running = false;
+          first = false;
+        }
       }
     }
 
-    if (Math.abs(target - current) < 0.0005) {
-      current = target;
-      raf = 0;
-    } else {
-      current += (target - current) * EASE;
-      raf = requestAnimationFrame(tick);
+    if (running) {
+      const t = Math.min((now - start) / DURATION, 1);
+      current = from + (to - from) * easeInOut(t);
+      if (t >= 1) {
+        current = to;
+        running = false;
+      }
     }
 
     paint();
+    raf = running ? requestAnimationFrame(tick) : 0;
   };
 
   const request = () => {
@@ -544,10 +562,7 @@ function initHeroShrink() {
   };
 
   const onResize = () => {
-    span = Math.min(
-      Math.max(hero.offsetHeight - window.innerHeight, 1),
-      window.innerHeight * SHRINK_RATIO
-    );
+    span = Math.max(hero.offsetHeight - window.innerHeight, 1);
     request();
   };
 
