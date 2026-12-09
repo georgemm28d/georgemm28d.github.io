@@ -324,10 +324,10 @@
   }
 
   .site-header__brand {
+    display: inline-flex;
+    align-items: center;
     font-size: 1.125rem;
-    font-weight: var(--weight-medium);
     line-height: 1;
-    letter-spacing: -0.035em;
     white-space: nowrap;
     opacity: 0;
     transform: translateY(0.5rem);
@@ -341,10 +341,18 @@
     transition-delay: 0.15s;
   }
 
-  .site-header__brand sup {
-    margin-left: 0.1em;
-    font-size: 0.5em;
-    vertical-align: super;
+  /* Marca gráfica: el wordmark es una máscara y hereda el color del texto. */
+  .brand-mark {
+    display: block;
+    background: currentColor;
+    -webkit-mask: url("../assets/brand/wordmark-mask.png") center / contain
+      no-repeat;
+    mask: url("../assets/brand/wordmark-mask.png") center / contain no-repeat;
+  }
+
+  .brand-mark--bar {
+    width: 7.2rem;
+    aspect-ratio: 6.8621;
   }
 
   .site-header__nav {
@@ -590,30 +598,18 @@
 
   .hero__wordmark {
     --wordmark-out: clamp(0, calc(1 - var(--hero-progress) * 2.2), 1);
+    display: grid;
     margin-top: clamp(0.75rem, 2.2vh, 2rem);
     overflow: hidden;
     color: var(--text-inverse);
-    font-size: min(
-      calc((100cqw - 2 * var(--hero-pad)) / var(--wordmark-ratio)),
-      48svh
-    );
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-mega);
-    letter-spacing: var(--tracking-mega);
-    text-indent: -0.012em;
-    text-transform: uppercase;
-    white-space: nowrap;
+    line-height: 0;
     opacity: var(--wordmark-out);
     transform: translateY(calc((1 - var(--wordmark-out)) * -4rem));
   }
 
-  @supports not (container-type: inline-size) {
-    .hero__wordmark {
-      font-size: min(
-        calc((100vw - 2 * var(--hero-pad)) / var(--wordmark-ratio)),
-        48svh
-      );
-    }
+  .brand-mark--hero {
+    width: 100%;
+    aspect-ratio: 6.8621;
   }
 
   .hero__base {

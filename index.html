@@ -25,7 +25,8 @@
   <meta name="twitter:description" content="Diseño y código, sin ruido. Web apps, dashboards y videojuegos.">
   <meta name="twitter:image" content="https://georgemm28d.github.io/assets/img/og-cover.jpg">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
@@ -52,7 +53,7 @@
 
   <header class="site-header" data-site-header>
     <a class="site-header__brand" href="#inicio" aria-label="George — inicio">
-      George<sup>®</sup>
+      <span class="brand-mark brand-mark--bar" aria-hidden="true"></span>
     </a>
 
     <nav class="site-header__nav" aria-label="Navegación principal">
@@ -86,7 +87,9 @@
             <p class="hero__meta hero__meta--loc">Chía, CO · <time data-clock datetime="">--:--</time></p>
           </div>
 
-          <h1 class="hero__wordmark"><span>George</span></h1>
+          <h1 class="hero__wordmark" aria-label="George">
+            <span class="brand-mark brand-mark--hero" aria-hidden="true"></span>
+          </h1>
 
           <div class="hero__base">
             <p class="hero__statement">

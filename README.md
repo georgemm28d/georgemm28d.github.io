@@ -31,7 +31,6 @@ Abre `http://127.0.0.1:4173/`.
 ├── robots.txt
 ├── sitemap.xml
 ├── site.webmanifest
-├── favicon.svg
 ├── css/
 │   ├── tokens.css          # Fuentes, color, tipo, espacio, radios, easing
 │   ├── layout.css          # Reset, estructura, componentes y responsive
@@ -43,11 +42,21 @@ Abre `http://127.0.0.1:4173/`.
 ├── supabase/
 │   └── schema.sql          # Tabla contact_messages + RLS de solo INSERT
 └── assets/
+    ├── brand/              # Wordmark, monograma e iconos del sitio
     ├── fonts/              # Geist y Geist Mono (WOFF2, latín)
     └── img/                # Capturas reales de los proyectos y OG
 ```
 
 Los estilos se declaran en capas (`@layer reset, base, layout, components, motion`) para que el orden no dependa de la longitud de los archivos.
+
+### Marca
+
+Las piezas originales viven en `assets/brand/`: `wordmark-dark.jpg`, `wordmark-light.jpg`, `wordmark-stone.jpg` y `monogram-trex.jpg`. De ahí se derivan:
+
+- `wordmark-mask.png`: wordmark GEORGEMM // DEV recortado y con canal alfa. Se usa como máscara CSS con `currentColor`, así toma el color del texto en la barra y en el hero sin duplicar versiones.
+- `favicon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: monograma GM/T-Rex para el favicon, la PWA y la pantalla de inicio.
+
+La portada `assets/img/og-cover.jpg` se compone con el wordmark sobre fondo oscuro. Si cambias alguna pieza original, regenera los derivados con PIL (recorte, alfa y redimensionado).
 
 ---
 

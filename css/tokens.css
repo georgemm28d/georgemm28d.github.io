@@ -111,10 +111,6 @@
   --tracking-body: -0.012em;
   --tracking-label: 0.015em;
 
-  /* Relación ancho/tamaño del wordmark, medida con Geist Medium.
-     El hero la usa para calcular un tamaño que llega de borde a borde. */
-  --wordmark-ratio: 3.7;
-
   /* ======================================================================
      Espacio — base 4 px
      ====================================================================== */
