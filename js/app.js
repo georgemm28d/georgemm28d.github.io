@@ -474,14 +474,17 @@ function initHeroShrink() {
 
   const THRESHOLD = 0.8;
   const DURATION = 420;
-  const ENGAGE = 0.22;
-  const RELEASE = 0.08;
+  const ENGAGE = 0.3;
+  const RELEASE = 0.18;
+  const TITLE_OUT = 0.1;
+  const TITLE_BACK = 0.05;
 
   const easeInOut = (t) =>
     t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   let span = Math.max(hero.offsetHeight - window.innerHeight, 1);
   let engaged = false;
+  let titleOut = false;
   let current = 0;
   let from = 0;
   let to = 0;
@@ -502,6 +505,10 @@ function initHeroShrink() {
   const tick = (now = performance.now()) => {
     if (needsMeasure) {
       const scrolled = -hero.getBoundingClientRect().top;
+      if (!titleOut && scrolled > span * TITLE_OUT) titleOut = true;
+      else if (titleOut && scrolled < span * TITLE_BACK) titleOut = false;
+      hero.classList.toggle("is-title-out", titleOut);
+
       if (!engaged && scrolled > span * ENGAGE) engaged = true;
       else if (engaged && scrolled < span * RELEASE) engaged = false;
 
