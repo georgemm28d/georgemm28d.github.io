@@ -813,7 +813,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(0.6rem, 1.4vw, 1.2rem);
-    width: min(100%, 48rem, 88svh);
+    width: min(100%, 72rem, max(18rem, calc((100svh - 29rem) * 2)));
     text-align: left;
   }
 
@@ -907,6 +907,31 @@
     position: static;
     min-height: 0;
     padding-block: var(--section-space);
+  }
+
+  @media (max-height: 560px) {
+    .way__pin {
+      gap: 0.5rem;
+      padding-top: calc(var(--header-height) + var(--header-top) + var(--space-2));
+      padding-bottom: var(--space-3);
+    }
+
+    .way__title {
+      gap: 0.04em;
+      font-size: 1.05rem;
+    }
+
+    .way__caption {
+      display: none;
+    }
+
+    .way__statement {
+      font-size: var(--text-small);
+    }
+
+    .way__statement::before {
+      margin-bottom: var(--space-2);
+    }
   }
 
   /* ======================================================================
