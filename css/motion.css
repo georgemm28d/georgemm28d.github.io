@@ -116,15 +116,15 @@
   }
 
   /* Escalonado de filas y capacidades */
-  .js .project-row:nth-child(2) [data-reveal="fade"] {
+  .js .project-card:nth-child(2) {
     transition-delay: 0.06s;
   }
 
-  .js .project-row:nth-child(3) [data-reveal="fade"] {
+  .js .project-card:nth-child(3) {
     transition-delay: 0.12s;
   }
 
-  .js .project-row:nth-child(4) [data-reveal="fade"] {
+  .js .project-card:nth-child(4) {
     transition-delay: 0.18s;
   }
 
@@ -188,14 +188,8 @@
       transition: none;
     }
 
-    .preview,
-    .preview img {
-      transition: none;
-    }
-
-    .project-row__button::before,
-    .project-row__title,
-    .project-row__arrow,
+    .project-card__media img,
+    .project-card__arrow,
     .pill,
     .pill::before,
     .pill::after {

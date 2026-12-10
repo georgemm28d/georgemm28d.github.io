@@ -1,5 +1,5 @@
 /* ==========================================================================
-   APP — índice, vista previa, drawer de caso y reveals
+   APP — índice, drawer de caso y reveals
    ========================================================================== */
 
 import {
@@ -54,142 +54,43 @@ function renderIndex() {
 
   list.innerHTML = PROJECTS.map(
     (project) => `
-      <li class="project-row">
+      <li class="project-card" data-reveal="fade">
         <button
-          class="project-row__button"
+          class="project-card__button"
           type="button"
           data-project-id="${project.id}"
-          data-reveal="fade"
           aria-haspopup="dialog"
           aria-label="Abrir caso de estudio: ${project.title}, ${project.category}, ${project.year}"
         >
-          <span class="project-row__number">${project.number}</span>
-          <span class="project-row__title">${project.title}</span>
-          <span class="project-row__category">${project.category}</span>
-          <span class="project-row__year">${project.year}</span>
-          <span class="project-row__arrow" aria-hidden="true">↗</span>
+          <span class="project-card__media">
+            <img
+              src="${project.cover}"
+              alt=""
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            >
+          </span>
+          <span class="project-card__content">
+            <span class="project-card__tags">
+              <span class="project-card__tag">${project.category}</span>
+              <span class="project-card__tag">${project.year}</span>
+            </span>
+            <span class="project-card__text">
+              <span class="project-card__title">${project.title}</span>
+              <span class="project-card__arrow" aria-hidden="true">↗</span>
+            </span>
+          </span>
         </button>
       </li>`
   ).join("");
 }
 
 /* ==========================================================================
-   Vista previa flotante (puntero fino)
-   ========================================================================== */
-function initPreview() {
-  const preview = $("[data-preview]");
-  const image = $("[data-preview-img]", preview || document);
-  const list = $("[data-project-list]");
-  if (!preview || !image || !list) return;
-
-  const finePointer = window.matchMedia("(pointer: fine)");
-  let raf = 0;
-  let x = 0;
-  let y = 0;
-  let targetX = 0;
-  let targetY = 0;
-  let active = false;
-
-  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-
-  const position = (eventX, eventY) => {
-    const margin = preview.offsetWidth / 2 + 16;
-    targetX = clamp(eventX, margin, window.innerWidth - margin);
-    targetY = clamp(eventY, margin, window.innerHeight - margin);
-    if (reduceMotion.matches) {
-      x = targetX;
-      y = targetY;
-      apply();
-    }
-  };
-
-  const apply = () => {
-    preview.style.setProperty("--px", `${x.toFixed(1)}px`);
-    preview.style.setProperty("--py", `${y.toFixed(1)}px`);
-  };
-
-  const tick = () => {
-    x += (targetX - x) * 0.18;
-    y += (targetY - y) * 0.18;
-    apply();
-    raf = window.requestAnimationFrame(tick);
-  };
-
-  const start = () => {
-    if (active) return;
-    active = true;
-    window.cancelAnimationFrame(raf);
-    if (reduceMotion.matches) {
-      x = targetX;
-      y = targetY;
-      apply();
-      return;
-    }
-    raf = window.requestAnimationFrame(tick);
-  };
-
-  const stop = () => {
-    active = false;
-    window.cancelAnimationFrame(raf);
-    raf = 0;
-  };
-
-  const show = (project, event) => {
-    if (!finePointer.matches) return;
-    image.src = project.cover;
-    image.alt = "";
-    image.width = 800;
-    image.height = 600;
-    preview.classList.toggle("is-pixel", Boolean(project.coverPixel));
-    position(event.clientX, event.clientY);
-    preview.classList.add("is-active");
-    start();
-  };
-
-  const hide = () => {
-    preview.classList.remove("is-active");
-    stop();
-  };
-
-  list.addEventListener("pointermove", (event) => {
-    if (!active) return;
-    position(event.clientX, event.clientY);
-  });
-
-  list.addEventListener("pointerover", (event) => {
-    const button = event.target.closest("[data-project-id]");
-    if (!button) return;
-    const project = getProject(button.dataset.projectId);
-    if (project) show(project, event);
-  });
-
-  list.addEventListener("pointerout", (event) => {
-    const button = event.target.closest("[data-project-id]");
-    if (!button) return;
-    if (button.contains(event.relatedTarget)) return;
-    hide();
-  });
-
-  list.addEventListener("focusin", (event) => {
-    const button = event.target.closest("[data-project-id]");
-    if (!button) return;
-    hide();
-  });
-
-  window.addEventListener("scroll", hide, { passive: true });
-  window.addEventListener("resize", hide);
-
-  finePointer.addEventListener?.("change", (event) => {
-    if (!event.matches) hide();
-  });
-
-  return { hide };
-}
-
-/* ==========================================================================
    Drawer / caso de estudio
    ========================================================================== */
-function initDrawer(previewApi) {
+function initDrawer() {
   const drawer = $("[data-drawer]");
   if (!drawer) return;
 
@@ -316,7 +217,6 @@ function initDrawer(previewApi) {
     drawer.setAttribute("aria-hidden", "false");
     if (scroll) scroll.scrollTop = 0;
     lock();
-    previewApi?.hide?.();
 
     requestAnimationFrame(() => {
       drawer.classList.add("is-open");
@@ -413,14 +313,9 @@ function initDrawer(previewApi) {
   [fields.nextBar, fields.nextBottom].forEach((link) => {
     link?.addEventListener("click", (event) => {
       event.preventDefault();
-      closePreview();
       openCase(link.dataset.nextId, { history: "replace" });
     });
   });
-
-  function closePreview() {
-    previewApi?.hide();
-  }
 
   document.addEventListener("keydown", (event) => {
     if (!isOpen) return;
@@ -683,8 +578,7 @@ initLoadState();
 initYear();
 renderIndex();
 
-const previewApi = initPreview();
-const drawerApi = initDrawer(previewApi);
+const drawerApi = initDrawer();
 
 initHeroShrink();
 initWay();
