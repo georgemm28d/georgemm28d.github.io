@@ -784,9 +784,7 @@
     position: sticky;
     top: 0;
     display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: clamp(1rem, 2.8vh, 2rem);
+    place-items: center;
     min-height: 100svh;
     padding: calc(var(--header-height) + var(--header-top) + var(--space-4))
       var(--gutter) clamp(1.5rem, 4vh, 2.5rem);
@@ -794,14 +792,30 @@
     text-align: center;
   }
 
+  .way__label {
+    position: absolute;
+    top: calc(var(--header-height) + var(--header-top) + var(--space-4));
+    left: 50%;
+    z-index: 3;
+    transform: translateX(-50%);
+  }
+
   .way__title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
     display: grid;
     gap: 0.08em;
+    width: min(calc(100% - var(--gutter) * 2), 12em);
     margin: 0;
-    font-size: clamp(1.6rem, 4.4vw, 3.2rem);
+    font-size: clamp(2.2rem, 7.2vw, 8rem);
     font-weight: var(--weight-medium);
-    line-height: 0.96;
+    line-height: 0.92;
     letter-spacing: var(--tracking-display);
+    text-align: center;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
   }
 
   .way__line {
@@ -810,10 +824,12 @@
   }
 
   .way__grid {
+    position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(0.6rem, 1.4vw, 1.2rem);
-    width: min(100%, 72rem, max(18rem, calc((100svh - 29rem) * 2)));
+    width: min(100%, max(20rem, calc((100svh - 16rem) * 2)));
     text-align: left;
   }
 
@@ -881,8 +897,13 @@
   }
 
   .way__statement {
-    max-width: 44ch;
-    margin: 0;
+    position: absolute;
+    bottom: clamp(1.5rem, 4vh, 2.5rem);
+    left: var(--gutter);
+    right: var(--gutter);
+    z-index: 3;
+    width: min(100%, 44ch);
+    margin-inline: auto;
     color: var(--text-muted);
     font-size: var(--text-lead);
     line-height: var(--leading-snug);
@@ -904,21 +925,18 @@
   }
 
   .no-js .way__pin {
-    position: static;
-    min-height: 0;
-    padding-block: var(--section-space);
+    position: relative;
   }
 
   @media (max-height: 560px) {
     .way__pin {
-      gap: 0.5rem;
       padding-top: calc(var(--header-height) + var(--header-top) + var(--space-2));
       padding-bottom: var(--space-3);
     }
 
     .way__title {
       gap: 0.04em;
-      font-size: 1.05rem;
+      font-size: 1.5rem;
     }
 
     .way__caption {
@@ -1785,9 +1803,6 @@
   }
 
   .way__pin {
-    position: static;
-    min-height: 0;
-    padding-block: var(--section-space);
-    overflow: visible;
+    position: relative;
   }
 }
