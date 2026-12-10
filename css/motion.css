@@ -17,14 +17,6 @@
     animation: hero-wordmark var(--dur-5) var(--ease-out) 0.08s forwards;
   }
 
-  .js .hero__foot {
-    opacity: 0;
-  }
-
-  .js body.is-loaded .hero__foot {
-    animation: fade-in 0.7s var(--ease-out) 0.95s forwards;
-  }
-
   .js .hero__statement .mask > span {
     transform: translateY(110%);
   }
@@ -171,7 +163,6 @@
   @media (prefers-reduced-motion: reduce) {
     .js .hero__wordmark > span,
     .js .hero__statement .mask > span,
-    .js .hero__foot,
     .js .hero__actions,
     .js [data-reveal="fade"],
     .js .way__line,
@@ -189,7 +180,6 @@
     }
 
     .site-header__nav,
-    .site-nav-toggle,
     .site-nav-toggle span {
       transition: none;
     }
