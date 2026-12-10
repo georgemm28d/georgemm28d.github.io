@@ -539,7 +539,7 @@ function initHeroShrink() {
       }
     }
 
-    titleCurrent += (titleTarget - titleCurrent) * 0.14;
+    titleCurrent += (titleTarget - titleCurrent) * 0.32;
     if (Math.abs(titleTarget - titleCurrent) < 0.001) titleCurrent = titleTarget;
     hero.style.setProperty("--hero-title-out", titleCurrent.toFixed(3));
 
