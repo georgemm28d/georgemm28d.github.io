@@ -577,12 +577,8 @@
     overflow: hidden;
     color: var(--text-inverse);
     line-height: 0;
-    transition: opacity 0.18s var(--ease-out), transform 0.26s var(--ease-out);
-  }
-
-  .hero.is-title-out .hero__wordmark {
-    opacity: 0;
-    transform: translateY(-1.75rem);
+    opacity: calc(1 - var(--hero-title-out, 0));
+    transform: translateY(calc(var(--hero-title-out, 0) * -1.75rem));
   }
 
   .brand-mark--hero {

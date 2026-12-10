@@ -474,17 +474,18 @@ function initHeroShrink() {
 
   const THRESHOLD = 0.8;
   const DURATION = 420;
-  const ENGAGE = 0.3;
-  const RELEASE = 0.18;
-  const TITLE_OUT = 0.1;
-  const TITLE_BACK = 0.05;
+  const ENGAGE = 0.42;
+  const RELEASE = 0.3;
+  const TITLE_START = 0.05;
+  const TITLE_END = 0.28;
 
   const easeInOut = (t) =>
     t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   let span = Math.max(hero.offsetHeight - window.innerHeight, 1);
   let engaged = false;
-  let titleOut = false;
+  let titleTarget = 0;
+  let titleCurrent = 0;
   let current = 0;
   let from = 0;
   let to = 0;
@@ -505,9 +506,10 @@ function initHeroShrink() {
   const tick = (now = performance.now()) => {
     if (needsMeasure) {
       const scrolled = -hero.getBoundingClientRect().top;
-      if (!titleOut && scrolled > span * TITLE_OUT) titleOut = true;
-      else if (titleOut && scrolled < span * TITLE_BACK) titleOut = false;
-      hero.classList.toggle("is-title-out", titleOut);
+      titleTarget = Math.min(
+        1,
+        Math.max(0, (scrolled / span - TITLE_START) / (TITLE_END - TITLE_START))
+      );
 
       if (!engaged && scrolled > span * ENGAGE) engaged = true;
       else if (engaged && scrolled < span * RELEASE) engaged = false;
@@ -537,8 +539,15 @@ function initHeroShrink() {
       }
     }
 
+    titleCurrent += (titleTarget - titleCurrent) * 0.2;
+    if (Math.abs(titleTarget - titleCurrent) < 0.001) titleCurrent = titleTarget;
+    hero.style.setProperty("--hero-title-out", titleCurrent.toFixed(3));
+
     paint();
-    raf = running ? requestAnimationFrame(tick) : 0;
+    raf =
+      running || titleCurrent !== titleTarget
+        ? requestAnimationFrame(tick)
+        : 0;
   };
 
   const request = () => {
