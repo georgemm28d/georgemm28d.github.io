@@ -422,13 +422,33 @@
     height: 2.75rem;
     padding: 0;
     border: 0;
-    background: transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
     color: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .site-nav-toggle:hover,
+  .site-nav-toggle:focus,
+  .site-nav-toggle:focus-visible,
+  .site-nav-toggle:active {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    outline: none;
   }
 
   .site-nav-toggle:hover,
   .site-nav-toggle:focus-visible {
     color: var(--accent-deep);
+  }
+
+  .site-nav-toggle:focus-visible span {
+    width: 1.45rem;
   }
 
   .site-nav-toggle span {
