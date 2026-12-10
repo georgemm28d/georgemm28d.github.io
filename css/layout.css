@@ -413,32 +413,54 @@
     background: var(--accent);
   }
 
-  .site-header__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    height: 2.25rem;
-    padding: 0 0.95rem;
-    border-radius: var(--radius-pill);
-    background: var(--ink);
-    color: var(--text-inverse);
-    font-size: var(--text-small);
-    font-weight: var(--weight-medium);
+  /* Botón de menú (solo móvil, como en Conwest) */
+  .site-nav-toggle {
+    position: relative;
+    display: none;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
     transition: background-color var(--dur-2) var(--ease-out),
-      color var(--dur-2) var(--ease-out);
+      border-color var(--dur-2) var(--ease-out);
   }
 
-  .site-header__cta span {
-    transition: transform var(--dur-3) var(--ease-out);
+  .site-nav-toggle:hover,
+  .site-nav-toggle:focus-visible {
+    border-color: var(--line-strong);
+    background: var(--paper-2);
   }
 
-  .site-header__cta:hover {
-    background: var(--accent);
-    color: var(--ink);
+  .site-nav-toggle span {
+    position: absolute;
+    left: 50%;
+    width: 1.05rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: translateX(-50%);
+    transition: top var(--dur-3) var(--ease-out),
+      transform var(--dur-3) var(--ease-out);
   }
 
-  .site-header__cta:hover span {
-    transform: translate(0.15rem, -0.15rem);
+  .site-nav-toggle span:first-child {
+    top: calc(50% - 3px);
+  }
+
+  .site-nav-toggle span:last-child {
+    top: calc(50% + 3px);
+  }
+
+  .site-header.is-menu-open .site-nav-toggle span:first-child {
+    top: 50%;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  .site-header.is-menu-open .site-nav-toggle span:last-child {
+    top: 50%;
+    transform: translateX(-50%) rotate(-45deg);
   }
 
   /* Sin JavaScript la barra queda visible sobre el hero. */
@@ -454,11 +476,6 @@
   html.no-js .site-header__nav a,
   html.no-js .site-header__status {
     color: var(--text-inverse-muted);
-  }
-
-  html.no-js .site-header__cta {
-    background: var(--text-inverse);
-    color: var(--ink);
   }
 
   html.no-js .hero__wordmark,
@@ -1583,6 +1600,74 @@
     display: none;
   }
 
+  .site-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-header__nav {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-3);
+    height: calc(100svh - var(--header-top) * 2 - var(--header-height) - 0.5rem);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    box-shadow: var(--shadow-float);
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
+    letter-spacing: var(--tracking-display);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-0.5rem);
+    transition: opacity var(--dur-3) var(--ease-out),
+      transform var(--dur-3) var(--ease-out),
+      visibility 0s linear var(--dur-3);
+  }
+
+  .site-header.is-menu-open .site-header__nav {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .site-header__nav a {
+    padding: 0.4rem 0;
+    color: var(--ink);
+    font-size: 1em;
+  }
+
+  html.no-js .site-nav-toggle {
+    display: none;
+  }
+
+  html.no-js .site-header__nav {
+    position: static;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    flex-direction: row;
+    gap: 0.9rem;
+    font-size: var(--text-nano);
+    letter-spacing: var(--tracking-label);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
   .hero__base {
     flex-direction: column;
     align-items: flex-start;
@@ -1693,15 +1778,6 @@
   .site-header {
     gap: var(--space-3);
     padding: 0 var(--space-3) 0 var(--space-4);
-  }
-
-  .site-header__nav {
-    gap: 0.9rem;
-    font-size: var(--text-nano);
-  }
-
-  .site-header__cta {
-    display: none;
   }
 
   .hero__statement {

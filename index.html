@@ -56,21 +56,26 @@
       <span class="brand-mark brand-mark--bar" aria-hidden="true"></span>
     </a>
 
-    <nav class="site-header__nav" aria-label="Navegación principal">
-      <a href="#perfil">Perfil</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-
     <div class="site-header__actions">
       <span class="site-header__status">
         <span class="site-header__dot" aria-hidden="true"></span>
         Disponible
       </span>
-      <a class="site-header__cta" href="#contacto">
-        Hablemos
-        <span aria-hidden="true">↗</span>
-      </a>
+      <nav class="site-header__nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#perfil">Perfil</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button
+        class="site-nav-toggle"
+        type="button"
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label="Abrir navegación"
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 

@@ -46,6 +46,49 @@ function initLoadState() {
 }
 
 /* ==========================================================================
+   Menú de navegación móvil
+   ========================================================================== */
+function initMenu() {
+  const header = $("[data-site-header]");
+  if (!header) return;
+
+  const toggle = $(".site-nav-toggle", header);
+  const nav = $("#site-nav", header);
+  if (!toggle || !nav) return;
+
+  const mobile = window.matchMedia("(max-width: 900px)");
+
+  const setOpen = (open) => {
+    header.classList.toggle("is-menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      open ? "Cerrar navegación" : "Abrir navegación"
+    );
+  };
+
+  toggle.addEventListener("click", () => {
+    setOpen(!header.classList.contains("is-menu-open"));
+  });
+
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !header.classList.contains("is-menu-open")) {
+      return;
+    }
+    setOpen(false);
+    toggle.focus();
+  });
+
+  mobile.addEventListener?.("change", (event) => {
+    if (!event.matches) setOpen(false);
+  });
+}
+
+/* ==========================================================================
    Índice
    ========================================================================== */
 function renderIndex() {
@@ -576,6 +619,7 @@ function initReveals() {
    ========================================================================== */
 initLoadState();
 initYear();
+initMenu();
 renderIndex();
 
 const drawerApi = initDrawer();

@@ -188,6 +188,12 @@
       transition: none;
     }
 
+    .site-header__nav,
+    .site-nav-toggle,
+    .site-nav-toggle span {
+      transition: none;
+    }
+
     .project-card__media img,
     .project-card__arrow,
     .pill,

@@ -179,7 +179,7 @@
   --hero-top: clamp(84px, 11svh, 100px);
   --hero-bottom: 24px;
   --header-top: clamp(10px, 1.1vw, 16px);
-  --header-height: clamp(54px, 4.6vw, 64px);
+  --header-height: clamp(56px, 4.8vw, 68px);
   --drawer-bar: 64px;
   --drawer-info: 40%;
   --drawer-gallery: 60%;
