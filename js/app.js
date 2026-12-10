@@ -4,7 +4,6 @@
 
 import {
   PROJECTS,
-  SITE,
   getNextProject,
   getProject,
 } from "./data.js";
@@ -35,27 +34,6 @@ const sizeFor = (src, portrait) =>
 /* ==========================================================================
    Utilidades
    ========================================================================== */
-function initClock() {
-  const clock = $("[data-clock]");
-  if (!clock) return;
-
-  const formatter = new Intl.DateTimeFormat("es-CO", {
-    timeZone: SITE.timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
-
-  const update = () => {
-    const now = new Date();
-    clock.textContent = formatter.format(now);
-    clock.dateTime = now.toISOString();
-  };
-
-  update();
-  window.setInterval(update, 30000);
-}
-
 function initYear() {
   const year = $("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
@@ -677,7 +655,6 @@ function initReveals() {
    Bootstrap
    ========================================================================== */
 initLoadState();
-initClock();
 initYear();
 renderIndex();
 
