@@ -140,7 +140,7 @@
      MÉTODO — escena fijada: cada caja sube de forma individual
      ====================================================================== */
   .js .way__line {
-    opacity: var(--way-w-o, 0);
+    opacity: calc(var(--way-w-o, 0) * var(--way-fade, 1));
     transform: translateY(var(--way-w-y, 26px));
   }
 
@@ -151,7 +151,7 @@
 
   .js .way__statement {
     opacity: var(--way-st-o, 0);
-    transform: translateY(var(--way-st-y, 24px));
+    transform: translateY(calc(var(--way-st-y, 24px) + var(--way-st-lift, 0px)));
   }
 
   /* ======================================================================

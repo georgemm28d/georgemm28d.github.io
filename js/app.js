@@ -591,6 +591,15 @@ function initWay() {
   };
 
   const paint = (p) => {
+    const fade = 1 - clamp01((p - 0.55) / 0.2);
+    const lift = (() => {
+      const t = clamp01((p - 0.55) / 0.4);
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    })();
+    way.style.setProperty("--way-fade", fade.toFixed(3));
+    way.style.setProperty("--way-lift", `${(-lift * window.innerHeight * 0.7).toFixed(1)}px`);
+    way.style.setProperty("--way-st-lift", `${(-lift * window.innerHeight * 0.45).toFixed(1)}px`);
+
     lines.forEach((line, index) => {
       const t = easeOut(clamp01((p + 0.06 - index * 0.03) / 0.16));
       line.style.setProperty("--way-w-o", t.toFixed(3));
