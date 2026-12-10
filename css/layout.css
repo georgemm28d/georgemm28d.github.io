@@ -1668,6 +1668,10 @@
     min-height: 330vh;
   }
 
+  .no-js .way {
+    min-height: 0;
+  }
+
   .way__pin {
     gap: clamp(0.9rem, 2.2vh, 1.4rem);
   }
