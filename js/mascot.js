@@ -56,6 +56,7 @@ export function initHeroMascot() {
   let angryTimer = null;
   let motionBound = false;
   let hasSensorData = false;
+  let isInView = true;
   let isDizzy = false;
   let isAngry = false;
   let pokeCount = 0;
@@ -112,7 +113,7 @@ export function initHeroMascot() {
   };
 
   const triggerDizzy = (durationMs = 3600) => {
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || !isInView) return;
     if (isAngry) {
       isAngry = false;
       mascot.classList.remove("is-angry");
@@ -166,6 +167,10 @@ export function initHeroMascot() {
   };
 
   const addShakeEnergy = (amount) => {
+    if (!isInView) {
+      shakeEnergy = 0;
+      return;
+    }
     const now = performance.now();
     const dt = (now - lastEnergyDecay) * 0.001;
     lastEnergyDecay = now;
@@ -273,7 +278,7 @@ export function initHeroMascot() {
   };
 
   const handleDeviceMotion = (event) => {
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || !isInView) return;
 
     let ax = 0;
     let ay = 0;
@@ -332,7 +337,7 @@ export function initHeroMascot() {
   };
 
   const handleDeviceOrientation = (event) => {
-    if (reducedMotion.matches || event.gamma === null || event.beta === null) return;
+    if (reducedMotion.matches || !isInView || event.gamma === null || event.beta === null) return;
     hasSensorData = true;
     pointer.active = false;
     lastInteraction = performance.now();
@@ -417,6 +422,7 @@ export function initHeroMascot() {
   window.addEventListener(
     "pointermove",
     (event) => {
+      if (!isInView) return;
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
@@ -441,6 +447,7 @@ export function initHeroMascot() {
   window.addEventListener(
     "touchmove",
     (event) => {
+      if (!isInView) return;
       const touch = event.touches[0];
       if (!touch) return;
       pointer.x = touch.clientX;
@@ -513,6 +520,21 @@ export function initHeroMascot() {
       scheduleBlink();
     }, nextIn);
   };
+
+  if ("IntersectionObserver" in window) {
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isInView = Boolean(entries[0]?.isIntersecting);
+        if (!isInView) {
+          shakeEnergy = 0;
+          lastPointerX = null;
+          lastPointerDir = 0;
+        }
+      },
+      { threshold: 0.15 }
+    );
+    visibilityObserver.observe(mascot);
+  }
 
   if (!reducedMotion.matches) {
     scheduleBlink();
