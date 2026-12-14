@@ -3,8 +3,8 @@ export const SITE = {
   role: "Desarrollador Full-Stack",
   email: "georgemm28d@gmail.com",
   github: "https://github.com/georgemm28d",
-  location: "Chía, Colombia",
-  timezone: "America/Bogota",
+  location: "Valencia, Carabobo",
+  timezone: "America/Caracas",
   availability: "Disponible para proyectos",
 };
 
