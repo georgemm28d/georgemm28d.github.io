@@ -1,7 +1,7 @@
-import { PROJECTS } from "./data.js?v=35";
-import { initHeroCanvas } from "./hero-canvas.js?v=35";
-import { initHeroMascot } from "./mascot.js?v=35";
-import { initBinaryText } from "./binary-text.js?v=35";
+import { PROJECTS } from "./data.js?v=36";
+import { initHeroCanvas } from "./hero-canvas.js?v=36";
+import { initHeroMascot } from "./mascot.js?v=36";
+import { initBinaryText } from "./binary-text.js?v=36";
 
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -49,7 +49,7 @@ function renderProjects() {
     const card = document.createElement("a");
     card.className = "project-card card-reveal-card";
     card.href = project.url;
-    if (!project.url.startsWith("mailto:")) {
+    if (/^https?:\/\//i.test(project.url)) {
       card.target = "_blank";
       card.rel = "noopener noreferrer";
     }

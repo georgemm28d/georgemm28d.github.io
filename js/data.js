@@ -19,7 +19,7 @@ export const PROJECTS = [
     slug: "jaazi-barber",
     title: "Jaazi Barber",
     location: "Chía · 2025",
-    url: "https://jaazi-barber.pages.dev",
+    url: "proyectos/jaazi-barber.html",
     description:
       "Reservas públicas, agenda privada y panel de ingresos en tiempo real con Supabase y PostgreSQL RLS.",
     image: "assets/img/jaazi-poster.webp",

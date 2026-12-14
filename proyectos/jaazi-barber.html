@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaazi Barber — Caso de estudio | GEORGEMM//DEV</title>
+  <meta name="description" content="Caso de estudio de Jaazi Barber: plataforma de reservas en 3 pasos, autogestión por teléfono y panel privado de agenda e ingresos en Supabase y Cloudflare Pages.">
+  <meta name="author" content="George">
+  <meta name="theme-color" content="#120D21">
+  <link rel="canonical" href="https://georgemm28d.github.io/proyectos/jaazi-barber.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:url" content="https://georgemm28d.github.io/proyectos/jaazi-barber.html">
+  <meta property="og:title" content="Jaazi Barber — Caso de estudio | GEORGEMM//DEV">
+  <meta property="og:description" content="Reservas públicas en 3 pasos, autogestión sin contraseñas y panel privado de agenda e ingresos.">
+  <meta property="og:image" content="https://georgemm28d.github.io/assets/img/jaazi-poster.webp">
+
+  <link rel="icon" type="image/png" href="../assets/brand/mascot-base.png?v=9">
+  <link rel="apple-touch-icon" href="../assets/brand/mascot-base.png?v=9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/tokens.css?v=36">
+  <link rel="stylesheet" href="../css/layout.css?v=36">
+  <link rel="stylesheet" href="../css/motion.css?v=36">
+  <link rel="stylesheet" href="../css/project.css?v=36">
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <div class="site-shell" id="top">
+    <header class="site-header site-header--scrolled" data-site-header>
+      <a class="site-mark" href="../index.html" aria-label="GEORGEMM//DEV — Inicio">
+        <img class="site-logo" src="../assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
+      </a>
+
+      <div class="site-header__controls">
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="../index.html#metodo">Método</a>
+          <a href="../index.html#proyectos" class="active">Proyectos</a>
+          <a href="../index.html#destacado">Destacado</a>
+          <a href="../index.html#contacto">Contacto</a>
+        </nav>
+
+        <button
+          class="site-nav-toggle"
+          type="button"
+          aria-label="Abrir navegación"
+          aria-expanded="false"
+          aria-controls="site-nav-overlay"
+          data-nav-toggle
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="site-nav-overlay" id="site-nav-overlay" hidden aria-hidden="true" data-nav-overlay>
+      <div class="site-nav-overlay__backdrop" data-nav-close></div>
+      <div class="site-nav-overlay__panel" role="dialog" aria-modal="true" aria-label="Navegación del sitio">
+        <nav class="site-nav-overlay__primary" aria-label="Menú principal">
+          <a href="../index.html" data-nav-link>Inicio</a>
+          <a href="../index.html#metodo" data-nav-link>Método</a>
+          <a href="../index.html#proyectos" data-nav-link>Proyectos</a>
+          <a href="../index.html#destacado" data-nav-link>Caso destacado</a>
+          <a href="../index.html#contacto" data-nav-link>Contacto</a>
+        </nav>
+
+        <nav class="site-nav-overlay__secondary" aria-label="Enlaces externos">
+          <a href="https://github.com/georgemm28d" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:georgemm28d@gmail.com">georgemm28d@gmail.com</a>
+          <span class="site-nav-overlay__status"><span class="status-dot" aria-hidden="true"></span>Disponible · Valencia, Carabobo</span>
+        </nav>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- Project Hero -->
+      <section class="case-hero">
+        <div class="case-hero__inner">
+          <div class="case-hero__top">
+            <a class="case-hero__back" href="../index.html#proyectos">← Volver a proyectos</a>
+            <div class="case-hero__badges">
+              <span class="section-code" aria-hidden="true">// PROYECTO 01</span>
+              <span class="project-card__tag project-card__tag--sector">Web App</span>
+              <span class="project-card__tag project-card__tag--award">En producción</span>
+              <span class="project-card__tag project-card__tag--status">Supabase</span>
+            </div>
+          </div>
+
+          <div class="case-hero__title-row">
+            <h1 class="case-hero__title">Jaazi Barber</h1>
+            <div>
+              <p class="case-hero__lead">
+                Plataforma completa de reservas públicas y agenda privada para Jaazi Barber en Barbería Monarch. El cliente agenda, cambia o cancela en segundos sin llamar; el barbero controla su día, bloqueos e ingresos desde el móvil.
+              </p>
+              <div class="case-hero__actions">
+                <a class="button-link button-link--hero-primary" href="https://jaazi-barber.pages.dev/" target="_blank" rel="noopener noreferrer">
+                  Ver sitio en vivo
+                  <span class="button-link__arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="button-link button-link--hero-ghost" href="https://jaazi-barber.pages.dev/panel-demo.html" target="_blank" rel="noopener noreferrer">
+                  Probar demo del panel
+                  <span class="button-link__arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="button-link button-link--hero-ghost" href="https://github.com/georgemm28d/jaazi-barber" target="_blank" rel="noopener noreferrer">
+                  Código en GitHub
+                  <span class="button-link__arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-hero__meta">
+            <div>
+              <span class="case-meta__label">AÑO</span>
+              <span class="case-meta__value">2025</span>
+            </div>
+            <div>
+              <span class="case-meta__label">ROL</span>
+              <span class="case-meta__value">Diseño UI, Frontend, SQL/RLS y Despliegue</span>
+            </div>
+            <div>
+              <span class="case-meta__label">ESTADO</span>
+              <span class="case-meta__value">En producción · Barbería Monarch (Chía)</span>
+            </div>
+            <div>
+              <span class="case-meta__label">CALIDAD</span>
+              <span class="case-meta__value">CLS 0.0009 · 0 errores W3C y axe-core AA</span>
+            </div>
+          </div>
+
+          <figure class="case-hero__frame">
+            <img
+              src="../assets/img/preview-desktop.webp"
+              alt="Vista de escritorio principal del sitio web de Jaazi Barber"
+              loading="eager"
+              decoding="async"
+            >
+          </figure>
+        </div>
+      </section>
+
+      <!-- Section 1: Qué soluciona -->
+      <section class="case-section">
+        <div class="case-section__inner">
+          <div class="case-section__head">
+            <span class="section-code" aria-hidden="true">// 01 QUÉ SOLUCIONA</span>
+            <h2 class="case-section__title">Adiós a coordinar citas a mano por chat</h2>
+          </div>
+
+          <div class="case-story">
+            <article class="case-card">
+              <span class="case-card__kicker">EL PROBLEMA</span>
+              <h3 class="case-card__heading">Una agenda dependiente de mensajes y memoria</h3>
+              <p class="case-card__text">
+                Jaazi atiende exclusivamente con cita previa. Antes de la plataforma, cada reserva, cambio de horario o cancelación requería una conversación manual por WhatsApp: no existía una vista compartida de disponibilidad ni una forma rápida de bloquear horas libres sin arriesgar solapamientos.
+              </p>
+              <ul class="case-list">
+                <li>Clientes esperando respuesta para saber qué horarios quedaban libres.</li>
+                <li>Cambios de última hora difíciles de rastrear entre chats.</li>
+                <li>Sin visibilidad consolidada del día, citas completadas ni ingresos estimados.</li>
+              </ul>
+            </article>
+
+            <article class="case-card case-card--dark">
+              <span class="case-card__kicker">LA SOLUCIÓN</span>
+              <h3 class="case-card__heading">Autoservicio en 3 pasos + control móvil en tiempo real</h3>
+              <p class="case-card__text">
+                Construí un producto de principio a fin dividido en dos experiencias conectadas a la misma base de datos PostgreSQL, sin fricción para el cliente y con control operativo total para el barbero.
+              </p>
+              <ul class="case-list">
+                <li><strong>Reserva en 3 pasos:</strong> servicio → día y hora real → datos, con confirmación instantánea y archivo de calendario <code>.ics</code>.</li>
+                <li><strong>Autogestión sin cuentas:</strong> el cliente consulta, reprograma o cancela ingresando solo su número de teléfono.</li>
+                <li><strong>Panel privado:</strong> vista del día, métricas semanales, bloqueos de horas/días sin solapamientos e ingresos estimados.</li>
+                <li><strong>Alertas automáticas:</strong> avisos por correo al barbero en cada alta o cambio mediante triggers SQL + Resend.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="case-metrics">
+            <div class="case-metric">
+              <span class="case-metric__num">3 pasos</span>
+              <span class="case-metric__label">Flujo completo para agendar sin crear cuenta ni contraseña</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric__num">300 KB</span>
+              <span class="case-metric__label">Peso total de la portada móvil en solo 16 peticiones</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric__num">0</span>
+              <span class="case-metric__label">Violaciones WCAG 2.1 AA (axe-core) y 0 errores W3C</span>
+            </div>
+            <div class="case-metric">
+              <span class="case-metric__num">0.0009</span>
+              <span class="case-metric__label">Cumulative Layout Shift (CLS) verificado en producción</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Galería de Imágenes -->
+      <section class="case-section case-section--band">
+        <div class="case-section__inner">
+          <div class="case-section__head">
+            <span class="section-code" aria-hidden="true">// 02 INTERFACES Y FLUJOS</span>
+            <h2 class="case-section__title">Diseñado para ser rápido y claro en cada pantalla</h2>
+          </div>
+
+          <div class="case-gallery">
+            <figure class="case-shot case-shot--wide">
+              <div class="case-shot__media">
+                <img
+                  src="../assets/img/shot-home-dark.webp"
+                  alt="Portada de Jaazi Barber en modo oscuro con fotografía editorial del barbero"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="case-shot__caption">
+                <strong>Portada en modo oscuro</strong>
+                <span>Dirección de arte editorial, servicios claros y acceso inmediato a agendar</span>
+              </figcaption>
+            </figure>
+
+            <figure class="case-shot">
+              <div class="case-shot__media">
+                <img
+                  src="../assets/img/shot-booking-calendar.webp"
+                  alt="Calendario de reservas de Jaazi Barber mostrando horarios disponibles en tiempo real"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="case-shot__caption">
+                <strong>Calendario y disponibilidad real</strong>
+                <span>Cálculo exacto de huecos según duración del servicio y bloqueos</span>
+              </figcaption>
+            </figure>
+
+            <figure class="case-shot">
+              <div class="case-shot__media">
+                <img
+                  src="../assets/img/preview-panel.webp"
+                  alt="Panel privado de Jaazi Barber con agenda del día, métricas e ingresos estimados"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="case-shot__caption">
+                <strong>Panel privado del barbero</strong>
+                <span>Agenda del día, métricas semanales, historial e ingresos estimados</span>
+              </figcaption>
+            </figure>
+
+            <figure class="case-shot case-shot--span-7">
+              <div class="case-shot__media">
+                <img
+                  src="../assets/img/shot-review.webp"
+                  alt="Pantalla para revisar, cambiar o cancelar una cita usando solo el número de teléfono"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="case-shot__caption">
+                <strong>Revisión y reprogramación sin contraseñas</strong>
+                <span>Búsqueda directa por teléfono con cambio de fecha/hora o cancelación</span>
+              </figcaption>
+            </figure>
+
+            <figure class="case-shot case-shot--span-5">
+              <div class="case-shot__media case-shot__media--phone">
+                <img
+                  src="../assets/img/preview-mobile.webp"
+                  alt="Vista móvil del sitio Jaazi Barber optimizada para usar con una mano"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="case-shot__caption">
+                <strong>Experiencia móvil</strong>
+                <span>Objetivos táctiles de 44 px y flujo pensado para una mano</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Tecnología usada -->
+      <section class="case-section">
+        <div class="case-section__inner">
+          <div class="case-section__head">
+            <span class="section-code" aria-hidden="true">// 03 TECNOLOGÍA Y ARQUITECTURA</span>
+            <h2 class="case-section__title">Stack ligero con lógica blindada en PostgreSQL</h2>
+          </div>
+
+          <div class="case-tech-grid">
+            <div class="case-tech-group">
+              <h3 class="case-tech-group__title">FRONTEND</h3>
+              <div class="case-tech-pills">
+                <span class="case-tech-pill">HTML5 semántico</span>
+                <span class="case-tech-pill">CSS3 nativo</span>
+                <span class="case-tech-pill">JavaScript ES6</span>
+                <span class="case-tech-pill">Cero dependencias</span>
+                <span class="case-tech-pill">AVIF / WebP</span>
+              </div>
+            </div>
+
+            <div class="case-tech-group">
+              <h3 class="case-tech-group__title">BACKEND Y DATOS</h3>
+              <div class="case-tech-pills">
+                <span class="case-tech-pill">Supabase</span>
+                <span class="case-tech-pill">PostgreSQL</span>
+                <span class="case-tech-pill">Funciones RPC SQL</span>
+                <span class="case-tech-pill">Vista public_busy</span>
+              </div>
+            </div>
+
+            <div class="case-tech-group">
+              <h3 class="case-tech-group__title">SEGURIDAD Y AVISOS</h3>
+              <div class="case-tech-pills">
+                <span class="case-tech-pill">Row Level Security</span>
+                <span class="case-tech-pill">SECURITY DEFINER</span>
+                <span class="case-tech-pill">Supabase Auth + Vault</span>
+                <span class="case-tech-pill">pg_net + Resend</span>
+              </div>
+            </div>
+
+            <div class="case-tech-group">
+              <h3 class="case-tech-group__title">DESPLIEGUE Y SEO</h3>
+              <div class="case-tech-pills">
+                <span class="case-tech-pill">Cloudflare Pages</span>
+                <span class="case-tech-pill">JSON-LD BarberShop</span>
+                <span class="case-tech-pill">WCAG 2.1 AA</span>
+                <span class="case-tech-pill">Archivo .ics</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-decisions">
+            <article class="case-decision">
+              <span class="case-decision__num">01 // PRIVACIDAD POR DISEÑO</span>
+              <h3>La agenda nunca se lee desde el cliente</h3>
+              <p>
+                El frontend jamás consulta la tabla <code>bookings</code>. La disponibilidad proviene de la vista <code>public_busy</code> (solo fecha y horas ocupadas, sin nombres ni teléfonos), y el rol anónimo tiene lectura bloqueada mediante RLS.
+              </p>
+            </article>
+
+            <article class="case-decision">
+              <span class="case-decision__num">02 // INTEGRIDAD TRANSACCIONAL</span>
+              <h3>PostgreSQL es la única fuente de verdad</h3>
+              <p>
+                Las funciones <code>create_booking</code> y <code>reschedule_booking</code> validan en una sola transacción la jornada laboral, zona horaria, antelación mínima de 1 hora, bloqueos y solapamientos. El cliente solo refleja lo que la base confirma.
+              </p>
+            </article>
+
+            <article class="case-decision">
+              <span class="case-decision__num">03 // CERO FRICCIÓN</span>
+              <h3>Teléfono en lugar de cuentas y contraseñas</h3>
+              <p>
+                Para consultar o modificar una cita el cliente solo ingresa su teléfono (10 a 15 dígitos) a través de <code>lookup_bookings</code>, sin exponer correos ni notas privadas y evitando barreras de registro.
+              </p>
+            </article>
+
+            <article class="case-decision">
+              <span class="case-decision__num">04 // RENDIMIENTO PURO</span>
+              <h3>Sin bundler ni <code>node_modules</code></h3>
+              <p>
+                HTML, CSS y JavaScript vanilla con fuentes autoalojadas y Supabase vía REST. Control total sobre cada kilobyte servido: 300 KB en portada móvil, accesibilidad verificada con axe-core y correo automático vía triggers + Vault.
+              </p>
+            </article>
+          </div>
+
+          <div class="case-next">
+            <div>
+              <span class="case-next__label">¿Quieres ver el resto del trabajo?</span>
+              <strong class="case-next__title">Explora todos los proyectos del portafolio</strong>
+            </div>
+            <div class="case-next__actions">
+              <a class="button-link button-link--secondary" href="../index.html#proyectos">← Volver a proyectos</a>
+              <a class="button-link button-link--primary" href="../index.html#contacto">
+                Hablemos de tu proyecto
+                <span class="button-link__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fixed Curtain-Reveal Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__content">
+        <address class="site-footer__office">
+          <span class="site-footer__label">Base</span>
+          <span>
+            Valencia, Carabobo<br>
+            Zona horaria GMT-4<br>
+            Disponible para proyectos
+          </span>
+        </address>
+
+        <div class="site-footer__links">
+          <ul class="footer-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../index.html#metodo">Método</a></li>
+            <li><a href="../index.html#proyectos">Proyectos</a></li>
+            <li><a href="../index.html#destacado">Destacado</a></li>
+            <li><a href="../index.html#contacto">Contacto</a></li>
+          </ul>
+
+          <ul class="footer-links footer-links--social">
+            <li><a href="https://github.com/georgemm28d" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:georgemm28d@gmail.com">Correo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <div class="site-footer__bottom-contact">
+          <a href="mailto:georgemm28d@gmail.com">georgemm28d@gmail.com</a>
+          <a href="https://github.com/georgemm28d" target="_blank" rel="noopener noreferrer">github.com/georgemm28d</a>
+        </div>
+
+        <a class="site-footer__brand" href="../index.html" aria-label="GEORGEMM//DEV — Inicio">
+          <img src="../assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
+        </a>
+
+        <div class="site-footer__legal">
+          <span>Full-Stack &amp; Software Dev</span>
+          <span>&copy; 2026 George</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/app.js?v=36"></script>
+</body>
+</html>
