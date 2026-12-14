@@ -1,630 +1,374 @@
-/* ==========================================================================
-   APP — índice, drawer de caso y reveals
-   ========================================================================== */
+import { PROJECTS } from "./data.js?v=11";
+import { initHeroCanvas } from "./hero-canvas.js?v=11";
+import { initHeroMascot } from "./mascot.js?v=11";
 
-import {
-  PROJECTS,
-  getNextProject,
-  getProject,
-} from "./data.js";
-import "./contact.js";
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const $ = (selector, scope = document) => scope.querySelector(selector);
-const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smootherstep = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+const cosineEase = (t) => 0.5 - Math.cos(t * Math.PI) / 2;
 
-/* Tamaños intrínsecos para reservar espacio y evitar layout shift. */
-const IMAGE_SIZES = {
-  "assets/img/shot-home-dark.webp": [1440, 1000],
-  "assets/img/shot-booking-calendar.webp": [1440, 1000],
-  "assets/img/preview-panel.webp": [1280, 900],
-  "assets/img/shot-review.webp": [1440, 1000],
-  "assets/img/preview-mobile.webp": [390, 844],
-  "assets/img/dashboard-detail.webp": [1600, 1000],
-  "assets/img/dashboard-wide.webp": [1600, 1000],
-  "assets/img/orbital-gameplay.png": [1600, 1000],
-  "assets/img/orbital-title.png": [1600, 1000],
-  "assets/img/vantix-detail.webp": [1600, 1000],
-  "assets/img/vantix-wide.webp": [1600, 1000],
-};
+const HERO_PHASE_CLASSES = [
+  "site-header--home-hero-intro",
+  "site-header--home-hero-logo-exit",
+  "site-header--home-hero-frame-shrink",
+  "site-header--home-hero-nav-enter",
+  "site-header--home-hero-nav-surface",
+];
 
-const sizeFor = (src, portrait) =>
-  IMAGE_SIZES[src] || (portrait ? [390, 844] : [1600, 1000]);
+function splitWordsIntoSpans(element, className) {
+  const text = element.textContent.trim();
+  const words = text.split(/\s+/);
+  element.textContent = "";
+  const spans = [];
 
-/* ==========================================================================
-   Utilidades
-   ========================================================================== */
-function initYear() {
-  const year = $("[data-year]");
-  if (year) year.textContent = String(new Date().getFullYear());
-}
-
-function initLoadState() {
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => document.body.classList.add("is-loaded"));
+  words.forEach((word, index) => {
+    const span = document.createElement("span");
+    span.className = className;
+    span.style.setProperty("--word-index", String(index));
+    span.textContent = word;
+    element.appendChild(span);
+    if (index < words.length - 1) {
+      element.appendChild(document.createTextNode(" "));
+    }
+    spans.push(span);
   });
+
+  return spans;
 }
 
-/* ==========================================================================
-   Menú de navegación móvil
-   ========================================================================== */
-function initMenu() {
-  const header = $("[data-site-header]");
-  if (!header) return;
+function renderProjects() {
+  const grid = document.querySelector("[data-project-grid]");
+  if (!grid) return;
 
-  const toggle = $(".site-nav-toggle", header);
-  const nav = $("#site-nav", header);
-  if (!toggle || !nav) return;
+  const fragment = document.createDocumentFragment();
 
-  const mobile = window.matchMedia("(max-width: 900px)");
+  PROJECTS.forEach((project, index) => {
+    const card = document.createElement("a");
+    card.className = "project-card card-reveal-card";
+    card.href = project.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+    card.style.setProperty("--card-index", String(index));
 
-  const setOpen = (open) => {
-    header.classList.toggle("is-menu-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute(
-      "aria-label",
-      open ? "Cerrar navegación" : "Abrir navegación"
-    );
+    const tagsHtml = project.tags
+      .map(
+        (tag) =>
+          `<span class="project-card__tag project-card__tag--${tag.variant}">${tag.label}</span>`
+      )
+      .join("");
+
+    card.innerHTML = `
+      <div class="project-card__media">
+        <img src="${project.image}" alt="${project.title} in ${project.location}" loading="lazy" decoding="async">
+      </div>
+      <div class="project-card__content">
+        <div class="project-card__tags">${tagsHtml}</div>
+        <div class="project-card__text">
+          <div class="project-card__footer">
+            <h3>${project.title}</h3>
+            <span class="project-card__location">${project.location}</span>
+          </div>
+          <p class="project-card__description">${project.description}</p>
+        </div>
+        <span class="project-card__arrow" aria-hidden="true">→</span>
+      </div>
+    `;
+
+    fragment.appendChild(card);
+  });
+
+  grid.appendChild(fragment);
+}
+
+function initNavigationOverlay() {
+  const header = document.querySelector("[data-site-header]");
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const overlay = document.querySelector("[data-nav-overlay]");
+  if (!header || !toggle || !overlay) return;
+
+  let closeTimer = null;
+  let isOpen = false;
+
+  const setOpen = () => {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+    isOpen = true;
+    overlay.hidden = false;
+    overlay.setAttribute("aria-hidden", "false");
+    toggle.setAttribute("aria-expanded", "true");
+    header.classList.add("site-header--menu-open");
+    document.body.style.overflow = "hidden";
+
+    requestAnimationFrame(() => {
+      overlay.classList.remove("is-closing");
+      overlay.classList.add("is-open");
+    });
+  };
+
+  const setClosed = (immediate = false) => {
+    if (!isOpen) return;
+    isOpen = false;
+    toggle.setAttribute("aria-expanded", "false");
+    header.classList.remove("site-header--menu-open");
+    document.body.style.overflow = "";
+
+    const delay = immediate || REDUCED_MOTION.matches ? 0 : 160;
+    overlay.classList.remove("is-open");
+    overlay.classList.add("is-closing");
+
+    closeTimer = window.setTimeout(() => {
+      overlay.hidden = true;
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.classList.remove("is-closing");
+      closeTimer = null;
+    }, delay);
   };
 
   toggle.addEventListener("click", () => {
-    setOpen(!header.classList.contains("is-menu-open"));
-  });
-
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setOpen(false);
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !header.classList.contains("is-menu-open")) {
-      return;
+    if (isOpen) {
+      setClosed(false);
+    } else {
+      setOpen();
     }
-    setOpen(false);
-    toggle.focus();
   });
 
-  mobile.addEventListener?.("change", (event) => {
-    if (!event.matches) setOpen(false);
+  overlay.querySelectorAll("[data-nav-close], [data-nav-link]").forEach((el) => {
+    el.addEventListener("click", () => setClosed(false));
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen) {
+      setClosed(true);
+      toggle.focus();
+    }
   });
 }
 
-/* ==========================================================================
-   Índice
-   ========================================================================== */
-function renderIndex() {
-  const list = $("[data-project-list]");
-  if (!list) return;
-
-  list.innerHTML = PROJECTS.map(
-    (project) => `
-      <li class="project-card" data-reveal="fade">
-        <button
-          class="project-card__button"
-          type="button"
-          data-project-id="${project.id}"
-          aria-haspopup="dialog"
-          aria-label="Abrir caso de estudio: ${project.title}, ${project.category}, ${project.year}"
-        >
-          <span class="project-card__media">
-            <img
-              src="${project.cover}"
-              alt=""
-              width="800"
-              height="600"
-              loading="lazy"
-              decoding="async"
-            >
-          </span>
-          <span class="project-card__content">
-            <span class="project-card__tags">
-              <span class="project-card__tag">${project.category}</span>
-              <span class="project-card__tag">${project.year}</span>
-            </span>
-            <span class="project-card__text">
-              <span class="project-card__title">${project.title}</span>
-              <span class="project-card__arrow" aria-hidden="true">↗</span>
-            </span>
-          </span>
-        </button>
-      </li>`
-  ).join("");
+function getHeroPhase(progress) {
+  if (progress < 0.12) return "intro";
+  if (progress < 0.34) return "logo-exit";
+  if (progress < 0.62) return "frame-shrink";
+  if (progress < 0.78) return "nav-enter";
+  return "nav-surface";
 }
 
-/* ==========================================================================
-   Drawer / caso de estudio
-   ========================================================================== */
-function initDrawer() {
-  const drawer = $("[data-drawer]");
-  if (!drawer) return;
+function initHeroScrollAndHeader() {
+  const heroSection = document.querySelector("[data-hero-shrink]");
+  const header = document.querySelector("[data-site-header]");
+  if (!heroSection || !header) return;
 
-  const panel = $(".drawer__panel", drawer);
-  const scroll = $("[data-case-scroll]", drawer);
-  const closeButton = $("[data-drawer-close]", drawer);
-  const main = $("#main");
-  const footer = $(".footer");
-  const skipLink = $(".skip-link");
+  let smoothed = 0;
+  let currentPhase = "intro";
+  let rafId = null;
 
-  const fields = {
-    number: $("[data-case-number]", drawer),
-    category: $("[data-case-category]", drawer),
-    title: $("[data-case-title]", drawer),
-    summary: $("[data-case-summary]", drawer),
-    role: $("[data-case-role]", drawer),
-    year: $("[data-case-year]", drawer),
-    status: $("[data-case-status]", drawer),
-    stack: $("[data-case-stack]", drawer),
-    links: $("[data-case-links]", drawer),
-    gallery: $("[data-case-gallery]", drawer),
-    note: $("[data-case-note]", drawer),
-    nextName: $("[data-case-next-name]", drawer),
-    nextBottom: $("[data-case-next-bottom]", drawer),
-    nextBar: $("[data-drawer-next]", drawer),
-    nextBarLabel: $("[data-drawer-next-label]", drawer),
+  const applyPhase = (phase) => {
+    if (phase === currentPhase) return;
+    currentPhase = phase;
+    HERO_PHASE_CLASSES.forEach((cls) => header.classList.remove(cls));
+    header.classList.add(`site-header--home-hero-${phase}`);
+
+    const snappedProgress =
+      phase === "frame-shrink" || phase === "nav-enter" || phase === "nav-surface" ? 1 : 0;
+    heroSection.style.setProperty("--hero-scroll-progress", String(snappedProgress));
   };
 
-  let activeId = null;
-  let isOpen = false;
-  let historyOwned = false;
-  let lastTrigger = null;
-  let closeTimer = 0;
+  const update = () => {
+    rafId = null;
+    header.classList.toggle("site-header--scrolled", window.scrollY > 18);
 
-  const focusables = () =>
-    $$(
-      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      panel
-    ).filter((element) => element.offsetParent !== null);
+    const rect = heroSection.getBoundingClientRect();
+    const scrollDistance = Math.max(heroSection.offsetHeight - window.innerHeight, 1);
+    const activeRange = Math.max(scrollDistance * (1 - 0.18), 1);
+    const traveled = Math.max(-rect.top, 0);
+    const target = clamp(traveled / activeRange, 0, 1);
 
-  function render(project) {
-    const next = getNextProject(project.id);
-
-    fields.number.textContent = project.number;
-    fields.category.textContent = project.category;
-    fields.title.textContent = project.title;
-    fields.summary.textContent = project.summary;
-    fields.role.textContent = project.role;
-    fields.year.textContent = project.year;
-    fields.status.textContent = project.status;
-    fields.note.textContent = project.note;
-    fields.nextName.textContent = next.title;
-
-    fields.stack.innerHTML = project.stack
-      .map((item) => `<li>${item}</li>`)
-      .join("");
-
-    fields.links.innerHTML = project.links
-      .map((link) => {
-        const attrs = link.external
-          ? ' target="_blank" rel="noopener noreferrer"'
-          : "";
-        return `<a href="${link.href}"${attrs}><span>${link.label}</span><span aria-hidden="true">↗</span></a>`;
-      })
-      .join("");
-
-    fields.gallery.innerHTML = project.gallery
-      .map((image, index) => {
-        const [width, height] = sizeFor(image.src, image.portrait);
-        const classes = [
-          "case-figure",
-          image.portrait ? "is-portrait" : "",
-          image.pixel ? "is-pixel" : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
-
-        return `
-          <figure class="${classes}">
-            <div class="case-figure__media">
-              <img
-                src="${image.src}"
-                alt="${image.alt}"
-                width="${width}"
-                height="${height}"
-                loading="${index === 0 ? "eager" : "lazy"}"
-                decoding="async"
-              >
-            </div>
-            <figcaption>
-              <span>${image.caption}</span>
-              <span class="case-figure__index">${String(index + 1).padStart(2, "0")} / ${String(project.gallery.length).padStart(2, "0")}</span>
-            </figcaption>
-          </figure>`;
-      })
-      .join("");
-
-    const nextHref = `#/proyecto/${next.id}`;
-    fields.nextBar.href = nextHref;
-    fields.nextBottom.href = nextHref;
-    fields.nextBarLabel.textContent = next.title;
-
-    fields.nextBar.dataset.nextId = next.id;
-    fields.nextBottom.dataset.nextId = next.id;
-  }
-
-  function lock() {
-    document.documentElement.classList.add("is-locked");
-    main.inert = true;
-    footer.inert = true;
-    if (skipLink) skipLink.inert = true;
-  }
-
-  function unlock() {
-    document.documentElement.classList.remove("is-locked");
-    main.inert = false;
-    footer.inert = false;
-    if (skipLink) skipLink.inert = false;
-  }
-
-  function show(project) {
-    window.clearTimeout(closeTimer);
-    drawer.hidden = false;
-    drawer.setAttribute("aria-hidden", "false");
-    if (scroll) scroll.scrollTop = 0;
-    lock();
-
-    requestAnimationFrame(() => {
-      drawer.classList.add("is-open");
-      closeButton?.focus({ preventScroll: true });
-    });
-
-    isOpen = true;
-    activeId = project.id;
-  }
-
-  function openCase(id, { history = "push" } = {}) {
-    const project = getProject(id);
-    if (!project) return;
-
-    const wasOpen = isOpen;
-    if (!wasOpen) {
-      lastTrigger =
-        document.activeElement?.closest?.("[data-project-id]") || null;
-    }
-
-    render(project);
-
-    if (!wasOpen) {
-      show(project);
+    if (REDUCED_MOTION.matches) {
+      smoothed = target;
     } else {
-      activeId = project.id;
-      if (scroll) scroll.scrollTop = 0;
-      panel.focus({ preventScroll: true });
-    }
-
-    const url = `#/proyecto/${project.id}`;
-    if (history === "push") {
-      window.history.pushState({ case: project.id }, "", url);
-      historyOwned = true;
-    } else if (history === "replace") {
-      window.history.replaceState({ case: project.id }, "", url);
-    }
-  }
-
-  function closeCase({ history = true } = {}) {
-    if (!isOpen) return;
-
-    isOpen = false;
-    activeId = null;
-    drawer.classList.remove("is-open");
-    drawer.setAttribute("aria-hidden", "true");
-    unlock();
-
-    if (lastTrigger) {
-      lastTrigger.focus({ preventScroll: true });
-      lastTrigger = null;
-    }
-
-    const hadState = Boolean(window.history.state?.case);
-
-    if (history && historyOwned && hadState) {
-      window.history.back();
-      historyOwned = false;
-    } else if (history) {
-      window.history.replaceState(
-        null,
-        "",
-        window.location.pathname + window.location.search
-      );
-      historyOwned = false;
-    }
-
-    closeTimer = window.setTimeout(() => {
-      if (!isOpen) drawer.hidden = true;
-    }, reduceMotion.matches ? 0 : 800);
-  }
-
-  function syncFromHash() {
-    const match = window.location.hash.match(/^#\/proyecto\/([\w-]+)$/);
-    if (match && getProject(match[1])) {
-      openCase(match[1], { history: false });
-    } else {
-      closeCase({ history: false });
-    }
-  }
-
-  $$("[data-project-list]").forEach((list) => {
-    list.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-project-id]");
-      if (!button) return;
-      openCase(button.dataset.projectId, { history: "push" });
-    });
-  });
-
-  $$("[data-drawer-close]").forEach((button) => {
-    button.addEventListener("click", () => closeCase());
-  });
-
-  [fields.nextBar, fields.nextBottom].forEach((link) => {
-    link?.addEventListener("click", (event) => {
-      event.preventDefault();
-      openCase(link.dataset.nextId, { history: "replace" });
-    });
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (!isOpen) return;
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeCase();
-      return;
-    }
-
-    if (event.key !== "Tab") return;
-
-    const items = focusables();
-    if (!items.length) return;
-
-    const first = items[0];
-    const last = items[items.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-
-  window.addEventListener("popstate", syncFromHash);
-
-  closeButton?.addEventListener("focus", () => {
-    if (!isOpen) closeButton.blur();
-  });
-
-  panel.setAttribute("tabindex", "-1");
-
-  return { syncFromHash, openCase };
-}
-
-/* ==========================================================================
-   Hero inmersivo — el panel se encoge y revela la barra superior
-   ========================================================================== */
-function initHeroShrink() {
-  const hero = $("[data-hero]");
-  const header = $("[data-site-header]");
-  if (!hero) return;
-
-  if (reduceMotion.matches) {
-    header?.classList.add("is-visible");
-    return;
-  }
-
-  const THRESHOLD = 0.8;
-  const DURATION = 420;
-  const ENGAGE = 0.42;
-  const RELEASE = 0.3;
-  const TITLE_OUT = 0.06;
-  const TITLE_BACK = 0.02;
-
-  const easeInOut = (t) =>
-    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-  let span = Math.max(hero.offsetHeight - window.innerHeight, 1);
-  let engaged = false;
-  let titleOut = false;
-  let titleTarget = 0;
-  let titleCurrent = 0;
-  let current = 0;
-  let from = 0;
-  let to = 0;
-  let start = 0;
-  let running = false;
-  let needsMeasure = true;
-  let first = true;
-  let raf = 0;
-
-  const paint = () => {
-    hero.style.setProperty("--hero-progress", current.toFixed(4));
-    const visible = current > THRESHOLD;
-    if (header && header.classList.contains("is-visible") !== visible) {
-      header.classList.toggle("is-visible", visible);
-    }
-  };
-
-  const tick = (now = performance.now()) => {
-    if (needsMeasure) {
-      const scrolled = -hero.getBoundingClientRect().top;
-      if (!titleOut && scrolled > span * TITLE_OUT) titleOut = true;
-      else if (titleOut && scrolled < span * TITLE_BACK) titleOut = false;
-      titleTarget = titleOut ? 1 : 0;
-
-      if (!engaged && scrolled > span * ENGAGE) engaged = true;
-      else if (engaged && scrolled < span * RELEASE) engaged = false;
-
-      const desired = engaged ? 1 : 0;
-      needsMeasure = false;
-
-      if (first || desired !== to) {
-        from = first ? desired : current;
-        to = desired;
-        start = now;
-        running = true;
-        if (first) {
-          current = desired;
-          running = false;
-          first = false;
-        }
+      smoothed += (target - smoothed) * 0.16;
+      if (Math.abs(target - smoothed) < 0.002) {
+        smoothed = target;
       }
     }
 
-    if (running) {
-      const t = Math.min((now - start) / DURATION, 1);
-      current = from + (to - from) * easeInOut(t);
-      if (t >= 1) {
-        current = to;
-        running = false;
-      }
-    }
+    applyPhase(getHeroPhase(smoothed));
 
-    titleCurrent += (titleTarget - titleCurrent) * 0.32;
-    if (Math.abs(titleTarget - titleCurrent) < 0.001) titleCurrent = titleTarget;
-    hero.style.setProperty("--hero-title-out", titleCurrent.toFixed(3));
-
-    paint();
-    raf =
-      running || titleCurrent !== titleTarget
-        ? requestAnimationFrame(tick)
-        : 0;
-  };
-
-  const request = () => {
-    needsMeasure = true;
-    if (!raf) raf = requestAnimationFrame(tick);
-  };
-
-  const onResize = () => {
-    span = Math.max(hero.offsetHeight - window.innerHeight, 1);
-    request();
-  };
-
-  tick();
-  window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", onResize);
-}
-
-/* ==========================================================================
-   Método — escena fijada: cada caja sube según el progreso de scroll
-   ========================================================================== */
-function initWay() {
-  const way = $("[data-way]");
-  if (!way || reduceMotion.matches) return;
-
-  const lines = $$("[data-way-line]", way);
-  const cards = $$("[data-way-card]", way);
-  const statement = $("[data-way-statement]", way);
-
-  const clamp01 = (value) => Math.min(1, Math.max(0, value));
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-
-  let top = 0;
-  let span = 1;
-  let target = 0;
-  let current = 0;
-  let raf = 0;
-
-  const measure = () => {
-    top = way.getBoundingClientRect().top + window.scrollY;
-    span = Math.max(way.offsetHeight - window.innerHeight, 1);
-  };
-
-  const paint = (p) => {
-    const fade = 1 - clamp01((p - 0.55) / 0.2);
-    const lift = (() => {
-      const t = clamp01((p - 0.55) / 0.4);
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    })();
-    way.style.setProperty("--way-fade", fade.toFixed(3));
-    way.style.setProperty("--way-lift", `${(-lift * window.innerHeight * 0.7).toFixed(1)}px`);
-    way.style.setProperty("--way-st-lift", `${(-lift * window.innerHeight * 0.45).toFixed(1)}px`);
-
-    lines.forEach((line, index) => {
-      const t = easeOut(clamp01((p + 0.06 - index * 0.03) / 0.16));
-      line.style.setProperty("--way-w-o", t.toFixed(3));
-      line.style.setProperty("--way-w-y", `${((1 - t) * 26).toFixed(1)}px`);
-    });
-
-    cards.forEach((card, index) => {
-      const start = 0.06 + index * 0.11;
-      const t = easeOut(clamp01((p - start) / 0.32));
-      card.style.setProperty(
-        "--way-y",
-        `${((1 - t) * window.innerHeight * 0.62).toFixed(1)}px`
-      );
-      card.style.setProperty("--way-o", clamp01(t * 1.5).toFixed(3));
-      card.style.setProperty("--way-s", (0.985 + 0.015 * t).toFixed(4));
-    });
-
-    if (statement) {
-      const t = easeOut(clamp01((p - 0.62) / 0.18));
-      statement.style.setProperty("--way-st-o", t.toFixed(3));
-      statement.style.setProperty("--way-st-y", `${((1 - t) * 24).toFixed(1)}px`);
+    if (Math.abs(target - smoothed) >= 0.002 && !REDUCED_MOTION.matches) {
+      rafId = requestAnimationFrame(update);
     }
   };
 
-  const tick = () => {
-    current += (target - current) * 0.18;
-    if (Math.abs(target - current) < 0.001) current = target;
-    paint(current);
-    raf = current !== target ? requestAnimationFrame(tick) : 0;
+  const schedule = () => {
+    if (rafId === null) {
+      rafId = requestAnimationFrame(update);
+    }
   };
 
-  const request = () => {
-    target = clamp01((window.scrollY - top) / span);
-    if (!raf) raf = requestAnimationFrame(tick);
-  };
-
-  const onResize = () => {
-    measure();
-    target = current = clamp01((window.scrollY - top) / span);
-    paint(current);
-  };
-
-  measure();
-  target = current = clamp01((window.scrollY - top) / span);
-  paint(current);
-
-  window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", onResize);
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  update();
 }
 
-/* ==========================================================================
-   Reveals
-   ========================================================================== */
-function initReveals() {
-  const elements = $$("[data-reveal]:not(.is-inview)");
-  if (!elements.length) return;
+function initConwestWayScroll() {
+  const section = document.querySelector("[data-conwest-way]");
+  const headline = document.querySelector("[data-conwest-way-headline]");
+  const row = document.querySelector("[data-conwest-way-row]");
+  const copy = document.querySelector("[data-conwest-way-copy]");
+  const statement = document.querySelector("[data-conwest-way-statement]");
+  if (!section || !headline || !row || !copy || !statement) return;
 
-  if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-    elements.forEach((element) => element.classList.add("is-inview"));
+  const headlineWords = splitWordsIntoSpans(headline, "conwest-way__word");
+  splitWordsIntoSpans(statement, "animated-word");
+  const cards = Array.from(section.querySelectorAll("[data-conwest-way-card]"));
+
+  let rafId = null;
+
+  const update = () => {
+    rafId = null;
+    if (REDUCED_MOTION.matches) return;
+
+    const vh = window.innerHeight || 900;
+    const rect = section.getBoundingClientRect();
+    const enterOffset = vh * 0.86;
+    const scrollSpan = Math.max(rect.height - vh, 1);
+    const tailTrim = Math.min(vh * 0.45, scrollSpan * 0.22);
+    const totalTrack = Math.max(scrollSpan + enterOffset - tailTrim, 1);
+    const rawPos = enterOffset - rect.top;
+    const progress = clamp(rawPos / totalTrack, 0, 1);
+
+    const wordCount = headlineWords.length;
+    const wordStep = Math.min(0.07, Math.max(0.045, 0.2 / wordCount));
+    const wordWindow = Math.min(0.2, Math.max(0.14, 0.42 / wordCount));
+    let maxWordOpacity = 0;
+
+    headlineWords.forEach((wordEl, idx) => {
+      const p = smootherstep(clamp((progress - (0.04 + idx * wordStep)) / wordWindow, 0, 1));
+      if (p > maxWordOpacity) maxWordOpacity = p;
+      wordEl.style.setProperty("--conwest-way-word-opacity", p.toFixed(4));
+      wordEl.style.setProperty("--conwest-way-word-y", `${lerp(34, 0, p).toFixed(2)}px`);
+    });
+
+    const titleFadeOut = smootherstep(clamp((progress - 0.72) / 0.07, 0, 1));
+    const titleOpacity = maxWordOpacity * (1 - titleFadeOut);
+    headline.style.setProperty("--conwest-way-title-opacity", titleOpacity.toFixed(4));
+    headline.setAttribute("data-conwest-way-title-visible", maxWordOpacity > 0.02 ? "true" : "false");
+
+    const rowSettle = cosineEase(clamp((progress - 0.22) / 0.46, 0, 1));
+    const rowParallax = (progress * 2 - 1) * -18 * (1 - rowSettle);
+    row.style.setProperty("--conwest-way-row-y", `${rowParallax.toFixed(2)}px`);
+
+    cards.forEach((cardEl, idx) => {
+      const p = cosineEase(clamp((progress - (0.2 + idx * 0.045)) / 0.43, 0, 1));
+      const startY = vh * (1.02 + idx * 0.075);
+      const y = lerp(startY, 0, p);
+      const opacity = smootherstep(clamp(p * 1.18, 0, 1));
+      const scale = lerp(0.982, 1, p);
+
+      cardEl.style.setProperty("--card-y", `${y.toFixed(2)}px`);
+      cardEl.style.setProperty("--card-opacity", opacity.toFixed(4));
+      cardEl.style.setProperty("--card-scale", scale.toFixed(4));
+    });
+
+    const liftStart = totalTrack * 0.735;
+    let rowLift = 0;
+    if (rawPos > liftStart) {
+      const rowHeight = row.getBoundingClientRect().height || vh * 0.76;
+      const liftMultiplier = clamp(0.68 + Math.max(0, rowHeight / vh - 0.9) * 1.28, 0.68, 1.36);
+      rowLift = -(rawPos - liftStart) * liftMultiplier;
+    }
+    row.style.setProperty("--conwest-way-media-row-lift", `${rowLift.toFixed(2)}px`);
+
+    const copyProgress = smootherstep(clamp((progress - 0.82) / 0.08, 0, 1));
+    copy.style.setProperty("--conwest-way-copy-opacity", copyProgress.toFixed(4));
+    copy.style.setProperty("--conwest-way-copy-y", `${lerp(28, 0, copyProgress).toFixed(2)}px`);
+    copy.setAttribute("data-conwest-way-copy-visible", copyProgress > 0.08 ? "true" : "false");
+  };
+
+  const schedule = () => {
+    if (rafId === null) {
+      rafId = requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  update();
+}
+
+function initWordAndScrollReveals() {
+  document.querySelectorAll("[data-animate-words]").forEach((el) => {
+    splitWordsIntoSpans(el, "animated-word");
+
+    if (el.dataset.animateWords === "hero") {
+      requestAnimationFrame(() => {
+        el.classList.add("is-type-revealed");
+      });
+    }
+  });
+
+  if (REDUCED_MOTION.matches || !("IntersectionObserver" in window)) {
+    document
+      .querySelectorAll("[data-animate-words], [data-reveal-support], [data-card-reveal-group]")
+      .forEach((el) => {
+        el.classList.add("is-type-revealed", "is-revealed");
+      });
     return;
   }
 
-  const observer = new IntersectionObserver(
+  const wordObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-inview");
-        observer.unobserve(entry.target);
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-type-revealed");
+        }
       });
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    { threshold: 0.12, rootMargin: "0px 0px -12% 0px" }
   );
 
-  elements.forEach((element) => observer.observe(element));
+  document.querySelectorAll('[data-animate-words="scroll"]').forEach((el) => {
+    wordObserver.observe(el);
+  });
+
+  const blockObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.01, rootMargin: "0px 0px -2% 0px" }
+  );
+
+  const revealTargets = document.querySelectorAll("[data-reveal-support], .card-reveal-card");
+  revealTargets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add("is-revealed");
+    } else {
+      blockObserver.observe(el);
+    }
+  });
 }
 
-/* ==========================================================================
-   Bootstrap
-   ========================================================================== */
-initLoadState();
-initYear();
-initMenu();
-renderIndex();
+function bootstrap() {
+  initHeroCanvas();
+  initHeroMascot();
+  renderProjects();
+  initNavigationOverlay();
+  initHeroScrollAndHeader();
+  initConwestWayScroll();
+  initWordAndScrollReveals();
+}
 
-const drawerApi = initDrawer();
-
-initHeroShrink();
-initWay();
-initReveals();
-drawerApi?.syncFromHash();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootstrap, { once: true });
+} else {
+  bootstrap();
+}

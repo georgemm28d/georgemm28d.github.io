@@ -1,419 +1,350 @@
-<!doctype html>
-<html lang="es" class="no-js">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>George — Full-Stack & Indie Game Dev</title>
-  <meta name="description" content="Portafolio de George, desarrollador web full-stack e indie game dev. Web apps, dashboards y videojuegos con criterio editorial y obsesión por el detalle.">
-  <meta name="author" content="George">
-  <meta name="theme-color" content="#131313">
-  <meta name="color-scheme" content="light">
-  <link rel="canonical" href="https://georgemm28d.github.io/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_CO">
-  <meta property="og:url" content="https://georgemm28d.github.io/">
-  <meta property="og:title" content="George — Full-Stack & Indie Game Dev">
-  <meta property="og:description" content="Diseño y código, sin ruido. Web apps, dashboards y videojuegos con criterio editorial.">
-  <meta property="og:image" content="https://georgemm28d.github.io/assets/img/og-cover.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="George — Diseño y código, sin ruido.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="George — Full-Stack & Indie Game Dev">
-  <meta name="twitter:description" content="Diseño y código, sin ruido. Web apps, dashboards y videojuegos.">
-  <meta name="twitter:image" content="https://georgemm28d.github.io/assets/img/og-cover.jpg">
-
-  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conwest | Real Estate Development in Metro Vancouver</title>
+  <meta name="description" content="Real People. Real Projects. Real Solutions. For 40 years, Conwest has been a constant in Metro Vancouver’s industrial development landscape.">
+  <meta name="theme-color" content="#120D21">
+  <link rel="icon" type="image/png" href="assets/brand/mascot-base.png">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=20261210b">
-  <link rel="stylesheet" href="css/layout.css?v=20261210b">
-  <link rel="stylesheet" href="css/motion.css?v=20261210b">
-
-  <script>document.documentElement.classList.replace("no-js", "js");</script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "George",
-      "jobTitle": "Desarrollador Web Full-Stack & Indie Game Dev",
-      "url": "https://github.com/georgemm28d",
-      "sameAs": ["https://github.com/georgemm28d"],
-      "knowsAbout": ["Desarrollo web", "Supabase", "JavaScript", "Godot", "Pixel Art", "Diseño de interfaces"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Chía", "addressCountry": "CO" }
-    }
-  </script>
+  <link rel="stylesheet" href="css/tokens.css?v=11">
+  <link rel="stylesheet" href="css/layout.css?v=11">
+  <link rel="stylesheet" href="css/motion.css?v=11">
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="site-shell" id="top">
+    <header class="site-header site-header--home-hero-active site-header--home-hero-intro" data-site-header>
+      <a class="site-header__hero-wordmark" href="#top" aria-label="GEORGEMM//DEV Home">
+        <img src="assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
+      </a>
 
-  <header class="site-header" data-site-header>
-    <a class="site-header__brand" href="#inicio" aria-label="George — inicio">
-      <span class="brand-mark brand-mark--bar" aria-hidden="true"></span>
-    </a>
+      <a class="site-mark" href="#top" aria-label="GEORGEMM//DEV Home">
+        <img class="site-logo" src="assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
+      </a>
 
-    <div class="site-header__actions">
-      <span class="site-header__status">
-        <span class="site-header__dot" aria-hidden="true"></span>
-        Disponible
-      </span>
-      <nav class="site-header__nav" id="site-nav" aria-label="Navegación principal">
-        <a href="#perfil">Perfil</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-      <button
-        class="site-nav-toggle"
-        type="button"
-        aria-controls="site-nav"
-        aria-expanded="false"
-        aria-label="Abrir navegación"
-      >
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
+      <div class="site-header__controls">
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Careers</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+          class="site-nav-toggle"
+          type="button"
+          aria-label="Open site navigation"
+          aria-expanded="false"
+          aria-controls="site-nav-overlay"
+          data-nav-toggle
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="site-nav-overlay" id="site-nav-overlay" hidden aria-hidden="true" data-nav-overlay>
+      <div class="site-nav-overlay__backdrop" data-nav-close></div>
+      <div class="site-nav-overlay__panel" role="dialog" aria-modal="true" aria-label="Site Navigation">
+        <nav class="site-nav-overlay__primary" aria-label="Main Menu">
+          <a href="#top" data-nav-link>Home</a>
+          <a href="#about" data-nav-link>About</a>
+          <a href="#projects" data-nav-link>Projects</a>
+          <a href="#contact" data-nav-link>Careers</a>
+          <a href="#contact" data-nav-link>Contact</a>
+          <a href="https://conwest.com/customer-care" target="_blank" rel="noopener noreferrer" data-nav-link>Customer Care</a>
+          <a href="https://conwest.com/conwest-cares" target="_blank" rel="noopener noreferrer" data-nav-link>Conwest Cares</a>
+        </nav>
+
+        <nav class="site-nav-overlay__secondary" aria-label="Social Links">
+          <a href="https://ca.linkedin.com/company/conwest-developments" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/conwestdevelopments/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/conwestdevelopments" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.youtube.com/@conwestdevelopments" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </nav>
+      </div>
     </div>
-  </header>
 
-  <section class="hero" id="inicio" data-hero>
-    <div class="hero__panel">
-      <div class="hero__frame">
-        <div class="hero__grid" aria-hidden="true"></div>
-        <div class="hero__glow" aria-hidden="true"></div>
+    <main>
+      <!-- Section 1: Immersive Hero -->
+      <section class="hero-section hero-section--immersive-shrink hero-section--has-media" data-hero-shrink style="--hero-scroll-progress: 0;">
+        <div class="hero-panel">
+          <div class="hero-media-wrap">
+            <div class="hero-media">
+              <canvas
+                class="hero-media-canvas"
+                data-hero-canvas
+                aria-hidden="true"
+              ></canvas>
 
-        <div class="hero__inner">
-          <h1 class="hero__wordmark" aria-label="George">
-            <span class="brand-mark brand-mark--hero" aria-hidden="true"></span>
-          </h1>
+              <div class="hero-mascot-stage">
+                <div class="hero-mascot" data-hero-mascot role="img" aria-label="Mascota interactiva de George">
+                  <div class="hero-mascot__head" data-mascot-head>
+                    <svg class="hero-mascot__svg" viewBox="0 0 738 668" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <clipPath id="mascot-eye-left-clip">
+                          <path d="M19 378 L93 384 C88 418 66 441 34 441 C22 441 18 424 19 378 Z"/>
+                        </clipPath>
+                        <clipPath id="mascot-eye-right-clip">
+                          <path d="M176 385 L368 369 C362 421 324 454 270 454 C216 454 182 426 176 385 Z"/>
+                        </clipPath>
+                        <filter id="mascot-shadow" x="-15%" y="-15%" width="130%" height="135%">
+                          <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000000" flood-opacity="0.52"/>
+                        </filter>
+                      </defs>
 
-          <div class="hero__base">
-            <p class="hero__statement">
-              <span class="mask"><span>Diseño y código,</span></span>
-              <span class="mask"><span>sin ruido.</span></span>
-              <span class="mask"><span>Hecho para durar.</span></span>
-            </p>
+                      <g filter="url(#mascot-shadow)">
+                        <!-- Original high-res mascot artwork with cleaned golden eyes -->
+                        <image href="assets/brand/mascot-base.png?v=9" x="0" y="0" width="738" height="668"/>
 
-            <div class="hero__actions">
-              <a class="pill pill--accent" href="#proyectos">
-                Proyectos
-                <span class="pill__icon" aria-hidden="true">↘</span>
-              </a>
-              <a class="pill pill--ghost" href="#contacto">
-                Contacto
-                <span class="pill__icon" aria-hidden="true">↗</span>
-              </a>
+                        <!-- Interactive Left Pupil & Blink -->
+                        <g data-mascot-eye="left" clip-path="url(#mascot-eye-left-clip)">
+                          <g data-mascot-pupil data-max-x="18" data-max-y="14">
+                            <ellipse cx="56" cy="395" rx="18" ry="20" fill="#0A0812"/>
+                            <ellipse cx="47" cy="390" rx="6.5" ry="4.5" transform="rotate(-12 47 390)" fill="#FFFFFF"/>
+                          </g>
+                          <rect class="hero-mascot__eyelid" data-mascot-eyelid x="12" y="370" width="88" height="78" fill="#221938"/>
+                        </g>
+
+                        <!-- Interactive Right Pupil & Blink -->
+                        <g data-mascot-eye="right" clip-path="url(#mascot-eye-right-clip)">
+                          <g data-mascot-pupil data-max-x="48" data-max-y="18">
+                            <ellipse cx="298" cy="392" rx="28" ry="27" fill="#0A0812"/>
+                            <ellipse cx="281" cy="389" rx="10.5" ry="6.5" transform="rotate(-10 281 389)" fill="#FFFFFF"/>
+                          </g>
+                          <rect class="hero-mascot__eyelid" data-mascot-eyelid x="170" y="362" width="206" height="98" fill="#221938"/>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-copy hero-copy--overlay">
+                <div class="hero-copy__main page-reveal page-reveal--1">
+                  <h1 class="headline-xl animated-words" data-animate-words="hero">Real People. Real Projects. Real Solutions.</h1>
+                </div>
+
+                <div class="hero-copy__side page-reveal page-reveal--2">
+                  <div class="hero-actions">
+                    <a class="button-link button-link--primary" href="#projects">View Projects</a>
+                    <a class="button-link button-link--secondary" href="#about">About</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <main id="main">
-    <section class="way" id="metodo" aria-labelledby="way-title" data-way>
-      <div class="way__pin">
-        <p class="section-label way__label">01 — Método</p>
+      <!-- Section 2: Conwest Way Editorial Sticky Scroll -->
+      <section class="editorial-section editorial-section--conwest-way" id="about" data-conwest-way>
+        <div class="conwest-way__pin">
+          <div class="conwest-way__stage">
+            <h2 class="conwest-way__headline" data-conwest-way-headline>Real People. Real Projects. Real Solutions.</h2>
 
-        <h2 class="way__title" id="way-title">
-          <span class="way__line" data-way-line>Personas reales.</span>
-          <span class="way__line" data-way-line>Proyectos reales.</span>
-          <span class="way__line" data-way-line>Soluciones reales.</span>
-        </h2>
+            <div class="conwest-way__media-row" data-conwest-way-row>
+              <figure class="conwest-way__media-card" data-conwest-way-card="0" aria-label="Conwest team member seated at the kitchen table">
+                <img
+                  src="https://conwest.com/photos/finals/Conwest-Final-1E2A6940-1920.jpg"
+                  srcset="https://conwest.com/photos/finals/Conwest-Final-1E2A6940-480.jpg 480w, https://conwest.com/photos/finals/Conwest-Final-1E2A6940-960.jpg 960w, https://conwest.com/photos/finals/Conwest-Final-1E2A6940-1440.jpg 1440w, https://conwest.com/photos/finals/Conwest-Final-1E2A6940-1920.jpg 1920w"
+                  sizes="(min-width: 1024px) 30vw, 88vw"
+                  alt="Conwest team member seated at the kitchen table"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </figure>
 
-        <div class="way__grid">
-          <figure class="way__card" data-way-card>
-            <div class="way__media">
+              <figure class="conwest-way__media-card" data-conwest-way-card="1" aria-label="Conwest team member reviewing plans at a meeting table">
+                <img
+                  src="https://conwest.com/photos/finals/Conwest-Final-1E2A6221-1920.jpg"
+                  srcset="https://conwest.com/photos/finals/Conwest-Final-1E2A6221-480.jpg 480w, https://conwest.com/photos/finals/Conwest-Final-1E2A6221-960.jpg 960w, https://conwest.com/photos/finals/Conwest-Final-1E2A6221-1440.jpg 1440w, https://conwest.com/photos/finals/Conwest-Final-1E2A6221-1920.jpg 1920w"
+                  sizes="(min-width: 1024px) 30vw, 88vw"
+                  alt="Conwest team member reviewing plans at a meeting table"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </figure>
+
+              <figure class="conwest-way__media-card" data-conwest-way-card="2" aria-label="Conwest team member in the office kitchen">
+                <img
+                  src="https://conwest.com/photos/finals/Conwest-Final-1E2A6924-1920.jpg"
+                  srcset="https://conwest.com/photos/finals/Conwest-Final-1E2A6924-480.jpg 480w, https://conwest.com/photos/finals/Conwest-Final-1E2A6924-960.jpg 960w, https://conwest.com/photos/finals/Conwest-Final-1E2A6924-1440.jpg 1440w, https://conwest.com/photos/finals/Conwest-Final-1E2A6924-1920.jpg 1920w"
+                  sizes="(min-width: 1024px) 30vw, 88vw"
+                  alt="Conwest team member in the office kitchen"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </figure>
+            </div>
+
+            <div class="conwest-way__copy" data-conwest-way-copy>
+              <p class="conwest-way__statement animated-words" data-conwest-way-statement>For 40 years, we have been a constant in Metro Vancouver’s industrial development landscape. That longevity reflects work grounded in long-term thinking and a deep commitment to the businesses and communities we serve. We build with the future in mind, creating spaces that will continue to matter years from now.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Industry-Leading Team Band -->
+      <section class="home-band home-band--team">
+        <div class="editorial-section editorial-section--hero-support hero-support-reveal" data-reveal-support>
+          <div class="hero-support-reveal__media">
+            <div class="media-placeholder">
               <img
-                src="assets/img/profile-plate.webp"
-                alt="Placa editorial del perfil de George"
-                width="1100"
-                height="1320"
+                src="https://conwest.com/photos/finals/Conwest-Final-1E2A7531-1920.jpg"
+                srcset="https://conwest.com/photos/finals/Conwest-Final-1E2A7531-480.jpg 480w, https://conwest.com/photos/finals/Conwest-Final-1E2A7531-960.jpg 960w, https://conwest.com/photos/finals/Conwest-Final-1E2A7531-1440.jpg 1440w, https://conwest.com/photos/finals/Conwest-Final-1E2A7531-1920.jpg 1920w"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                alt="Conwest team members collaborating on industrial development plans"
                 loading="lazy"
                 decoding="async"
               >
             </div>
-            <figcaption class="way__caption">
-              <span class="way__caption-top">
-                <span class="way__num" aria-hidden="true">01</span>
-                <span class="way__name">Personas</span>
-              </span>
-              <span class="way__desc">Trato directo, sin intermediarios.</span>
-            </figcaption>
-          </figure>
+          </div>
 
-          <figure class="way__card" data-way-card>
-            <div class="way__media">
-              <img
-                src="assets/img/preview-mobile.webp"
-                alt="Interfaz móvil de Jaazi Barber"
-                width="390"
-                height="844"
-                loading="lazy"
-                decoding="async"
-              >
+          <div class="hero-support-reveal__copy">
+            <p class="eyebrow">Industry-Leading Team</p>
+            <p class="hero-support-statement animated-words" data-animate-words="scroll">People have always powered who we are. Built on determination, grit, and a willingness to roll up our sleeves, our team creates industrial spaces that leave a lasting mark on communities, businesses, and the people who use our spaces every day.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sections 4, 5 & 6: Portfolio, Featured Project & CTA Band -->
+      <div class="home-band home-band--portfolio">
+        <!-- Section 4: Project Portfolio Grid -->
+        <section class="project-grid-section" id="projects">
+          <div class="project-grid-section__inner">
+            <div class="project-grid-section__header">
+              <h2 class="headline-lg">Project Portfolio</h2>
             </div>
-            <figcaption class="way__caption">
-              <span class="way__caption-top">
-                <span class="way__num" aria-hidden="true">02</span>
-                <span class="way__name">Proyectos</span>
-              </span>
-              <span class="way__desc">Código real, en producción.</span>
-            </figcaption>
-          </figure>
 
-          <figure class="way__card" data-way-card>
-            <div class="way__media is-pixel">
-              <img
-                src="assets/img/orbital-title.png"
-                alt="Pantalla de título de Orbital Cell 404-B"
-                width="1600"
-                height="1000"
-                loading="lazy"
-                decoding="async"
-              >
+            <div class="project-grid card-reveal-group" data-project-grid data-card-reveal-group></div>
+
+            <div class="project-grid-section__cta">
+              <a class="button-link button-link--secondary" href="https://conwest.com/projects" target="_blank" rel="noopener noreferrer">View all projects</a>
             </div>
-            <figcaption class="way__caption">
-              <span class="way__caption-top">
-                <span class="way__num" aria-hidden="true">03</span>
-                <span class="way__name">Soluciones</span>
-              </span>
-              <span class="way__desc">Detalle que perdura.</span>
-            </figcaption>
-          </figure>
-        </div>
+          </div>
+        </section>
 
-        <p class="way__statement" data-way-statement>
-          Sin intermediarios: hablas conmigo, y lo que acordamos es lo que se construye.
-        </p>
+        <!-- Section 5: Featured Project Showcase -->
+        <section class="featured-project-section" aria-label="Featured Project">
+          <div class="featured-project-section__inner">
+            <a class="featured-project-card" href="https://conwest.com/projects/nordel-point" target="_blank" rel="noopener noreferrer">
+              <div class="featured-project-card__media">
+                <img
+                  src="https://cdn.sanity.io/images/14itrilf/development/7b354c010c53ab756f3a044d5e210764b0232f66-2400x1800.webp?w=1920&fit=max&auto=format"
+                  srcset="https://cdn.sanity.io/images/14itrilf/development/7b354c010c53ab756f3a044d5e210764b0232f66-2400x1800.webp?w=480&fit=max&auto=format 480w, https://cdn.sanity.io/images/14itrilf/development/7b354c010c53ab756f3a044d5e210764b0232f66-2400x1800.webp?w=960&fit=max&auto=format 960w, https://cdn.sanity.io/images/14itrilf/development/7b354c010c53ab756f3a044d5e210764b0232f66-2400x1800.webp?w=1440&fit=max&auto=format 1440w, https://cdn.sanity.io/images/14itrilf/development/7b354c010c53ab756f3a044d5e210764b0232f66-2400x1800.webp?w=1920&fit=max&auto=format 1920w"
+                  sizes="100vw"
+                  alt="Nordel Point warehouse and distribution centre in Delta"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+
+              <div class="featured-project-card__content">
+                <div class="featured-project-card__top">
+                  <div class="project-card__tags">
+                    <span class="project-card__tag project-card__tag--sector">Industrial</span>
+                    <span class="project-card__tag project-card__tag--status">Complete</span>
+                    <span class="project-card__tag project-card__tag--market">Fully Leased</span>
+                  </div>
+                  <p class="featured-project-card__blurb">A state-of-the-art warehouse and distribution centre in Delta.</p>
+                </div>
+
+                <div class="featured-project-card__footer">
+                  <h2>Nordel Point</h2>
+                  <span class="project-card__arrow" aria-hidden="true">→</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Section 6: Bottom CTA Panel -->
+        <section class="cta-section" id="contact">
+          <div class="cta-section__inner">
+            <div class="cta-section__panel">
+              <div class="cta-section__copy">
+                <p class="cta-section__kicker">Let’s Work Together.</p>
+                <h2 class="cta-section__statement">Whether you are exploring opportunities, or considering a career at Conwest, we would be glad to hear from you.</h2>
+                <div class="cta-section__actions">
+                  <a class="button-link button-link--primary" href="mailto:info@conwest.com">Contact Us</a>
+                  <a class="button-link button-link--secondary" href="https://conwest.com/careers" target="_blank" rel="noopener noreferrer">View Opportunities</a>
+                </div>
+              </div>
+
+              <div class="cta-section__media">
+                <video
+                  class="cta-media-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Conwest team in conversation"
+                >
+                  <source src="https://cdn.sanity.io/files/14itrilf/development/5a9b97303e27131b545d281357977153e40a4324.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </main>
+  </div>
 
-    <section class="manifesto" id="perfil" aria-labelledby="manifesto-title">
-      <div class="manifesto__intro">
-        <p class="section-label" data-reveal="fade">02 — Perfil</p>
+  <!-- Section 7: Fixed Curtain-Reveal Footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__content">
+        <address class="site-footer__office">
+          <span class="site-footer__label">Head Office</span>
+          <a href="https://goo.gl/maps/kScr2sbqXvLYdLZL7" target="_blank" rel="noopener noreferrer">
+            Unit 401<br>
+            1930 Pandora Street<br>
+            Vancouver, BC V5L 0C7
+          </a>
+        </address>
 
-        <div>
-          <h2 class="manifesto__statement" id="manifesto-title" data-reveal="lines">
-            <span class="mask"><span>Construyo productos</span></span>
-            <span class="mask"><span>que se entienden</span></span>
-            <span class="mask"><span>sin manual.</span></span>
-          </h2>
+        <div class="site-footer__links">
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://conwest.com/customer-care" target="_blank" rel="noopener noreferrer">Customer Care</a></li>
+            <li><a href="https://conwest.com/conwest-cares" target="_blank" rel="noopener noreferrer">Conwest Cares</a></li>
+          </ul>
 
-          <p class="manifesto__text" data-reveal="fade">
-            Soy George, desarrollador full-stack e indie game dev. Trabajo entre
-            la interfaz y la base de datos: productos donde la jerarquía visual,
-            el rendimiento y los permisos cuentan la misma historia. Menos
-            adornos, más decisiones que se sostienen.
-          </p>
+          <ul class="footer-links footer-links--social">
+            <li><a href="https://ca.linkedin.com/company/conwest-developments" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/conwestdevelopments/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.facebook.com/conwestdevelopments" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://www.youtube.com/@conwestdevelopments" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
         </div>
       </div>
 
-      <div class="capabilities">
-        <article class="capability" data-reveal="fade">
-          <h3>Web Apps</h3>
-          <p>
-            Productos completos: autenticación, base de datos, permisos y una
-            interfaz que explica sola lo que hace.
-          </p>
-          <p class="capability__stack">HTML · CSS · JavaScript · Supabase · Cloudflare</p>
-        </article>
+      <div class="site-footer__bottom">
+        <div class="site-footer__bottom-contact">
+          <a href="tel:6042933477">604-293-3477</a>
+          <a href="mailto:info@conwest.com">info@conwest.com</a>
+        </div>
 
-        <article class="capability" data-reveal="fade">
-          <h3>Dashboards</h3>
-          <p>
-            Densidad con jerarquía. Cada número con dueño, cada estado visible y
-            cada acción con rastro.
-          </p>
-          <p class="capability__stack">PostgreSQL · RLS · Visualización · Accesibilidad</p>
-        </article>
+        <a class="site-footer__brand" href="#top" aria-label="GEORGEMM//DEV Home">
+          <img src="assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
+        </a>
 
-        <article class="capability" data-reveal="fade">
-          <h3>Game Dev</h3>
-          <p>
-            Godot 4, GDScript y pixel art nativo. Sistemas legibles incluso
-            cuando la pantalla se llena de caos.
-          </p>
-          <p class="capability__stack">Godot 4 · GDScript · LibreSprite · PC y móvil</p>
-        </article>
+        <nav class="site-footer__legal" aria-label="Legal">
+          <a href="https://conwest.com/terms-privacy/" target="_blank" rel="noopener noreferrer">Terms &amp; Privacy</a>
+          <span>&copy; 2026 Conwest Developments</span>
+        </nav>
       </div>
-    </section>
-
-    <section class="index" id="proyectos" aria-labelledby="index-title">
-      <div class="index__head">
-        <h2 class="index__title" id="index-title" data-reveal="lines">
-          <span class="mask"><span>Proyectos</span></span>
-        </h2>
-        <p class="index__meta" data-reveal="fade">04 seleccionados / 2025 — 2026</p>
-      </div>
-
-      <ol class="project-grid" data-project-list></ol>
-
-      <noscript>
-        <p class="index__noscript">
-          El índice interactivo necesita JavaScript. Los casos completos están
-          disponibles escribiendo a
-          <a href="mailto:georgemm28d@gmail.com">georgemm28d@gmail.com</a>.
-        </p>
-      </noscript>
-    </section>
-
-  </main>
-
-  <footer class="footer" id="contacto">
-    <div class="footer__main">
-      <div>
-        <p class="section-label">04 — Contacto</p>
-        <h2 class="footer__title">¿Construimos algo?</h2>
-        <p class="footer__text">
-          Cuéntame qué tienes en mente: una web app, un panel interno o un juego.
-          Respondo con una propuesta concreta.
-        </p>
-        <a class="footer__mail" href="mailto:georgemm28d@gmail.com">georgemm28d@gmail.com</a>
-      </div>
-
-      <form class="contact-form" data-contact-form novalidate>
-        <div class="field" data-field="name">
-          <label for="contact-name">Nombre</label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            autocomplete="name"
-            required
-            minlength="2"
-            maxlength="80"
-            placeholder="Tu nombre"
-            aria-describedby="contact-name-error"
-          >
-          <p class="field__error" id="contact-name-error" data-error-for="name" hidden></p>
-        </div>
-
-        <div class="field" data-field="email">
-          <label for="contact-email">Correo</label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            maxlength="160"
-            placeholder="tu@correo.com"
-            aria-describedby="contact-email-error"
-          >
-          <p class="field__error" id="contact-email-error" data-error-for="email" hidden></p>
-        </div>
-
-        <div class="field" data-field="message">
-          <label for="contact-message">Mensaje</label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows="4"
-            required
-            minlength="10"
-            maxlength="2000"
-            placeholder="Qué necesitas, para cuándo y con qué presupuesto trabajas."
-            aria-describedby="contact-message-error"
-          ></textarea>
-          <p class="field__error" id="contact-message-error" data-error-for="message" hidden></p>
-        </div>
-
-        <div class="field--hp" aria-hidden="true">
-          <label for="contact-company">Empresa</label>
-          <input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off">
-        </div>
-
-        <div class="form-status" data-form-status role="status" aria-live="polite"></div>
-
-        <button class="pill pill--accent contact-form__submit" type="submit" data-submit>
-          <span data-submit-label>Enviar mensaje</span>
-          <span class="pill__icon" aria-hidden="true">↗</span>
-        </button>
-      </form>
-    </div>
-
-    <div class="footer__bottom">
-      <p>© <span data-year>2026</span> George · Chía, Colombia</p>
-      <nav aria-label="Enlaces de contacto">
-        <a href="https://github.com/georgemm28d" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:georgemm28d@gmail.com">Email</a>
-        <a href="#main">Volver arriba ↑</a>
-      </nav>
     </div>
   </footer>
 
-  <div class="drawer" data-drawer hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="case-title">
-    <div class="drawer__panel" tabindex="-1">
-      <div class="drawer__bar">
-        <button class="drawer__close" type="button" data-drawer-close>
-          <span aria-hidden="true">←</span>
-          Índice
-        </button>
-        <span class="drawer__count"><span data-case-number>01</span> / 04</span>
-        <a class="drawer__next" data-drawer-next href="#proyectos">
-          <span data-drawer-next-label>Siguiente</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="drawer__scroll" data-case-scroll>
-        <div class="drawer__grid">
-          <aside class="case-info">
-            <p class="case-kicker">
-              <span>Caso de estudio</span>
-              <span aria-hidden="true">·</span>
-              <span data-case-category></span>
-            </p>
-
-            <h2 class="case-title" id="case-title" data-case-title tabindex="-1"></h2>
-            <p class="case-summary" data-case-summary></p>
-
-            <dl class="case-meta">
-              <div>
-                <dt>Rol</dt>
-                <dd data-case-role></dd>
-              </div>
-              <div>
-                <dt>Año</dt>
-                <dd data-case-year></dd>
-              </div>
-              <div>
-                <dt>Estado</dt>
-                <dd data-case-status></dd>
-              </div>
-            </dl>
-
-            <div class="case-block">
-              <h3>Stack</h3>
-              <ul class="case-stack" data-case-stack></ul>
-            </div>
-
-            <div class="case-block">
-              <h3>Enlaces</h3>
-              <div class="case-links" data-case-links></div>
-            </div>
-
-            <p class="case-note" data-case-note></p>
-
-            <a class="case-next" data-case-next-bottom href="#proyectos">
-              <span>Siguiente proyecto</span>
-              <strong class="case-next__name">
-                <span data-case-next-name></span>
-                <span aria-hidden="true">→</span>
-              </strong>
-            </a>
-          </aside>
-
-          <div class="case-gallery" data-case-gallery></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=11"></script>
 </body>
 </html>

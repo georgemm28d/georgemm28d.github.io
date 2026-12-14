@@ -1,32 +1,23 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 — George</title>
-  <meta name="description" content="Página no encontrada. Vuelve al portafolio de George.">
-  <meta name="theme-color" content="#131313">
-  <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Conwest</title>
+  <meta name="theme-color" content="#1F1F1F">
+  <link rel="icon" type="image/png" href="/assets/brand/mascot-base.png">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/layout.css">
 </head>
-<body>
-  <main class="error-page" id="main">
-    <div class="error-page__inner">
-      <span class="error-page__code">404 — Fuera de órbita</span>
-      <h1>Esta página no existe.</h1>
-      <p>
-        El enlace cambió, el archivo se movió o alguien escribió mal la
-        coordenada. Vuelve al inicio para seguir explorando.
-      </p>
-      <a class="pill pill--accent" href="/">
-        Volver al inicio
-        <span class="pill__icon" aria-hidden="true">↖</span>
-      </a>
-      <p class="error-page__meta">George / Portafolio 2026</p>
-    </div>
+<body class="not-found-page">
+  <main class="not-found-shell">
+    <a class="not-found-brand" href="/" aria-label="GEORGEMM//DEV Home">
+      <img src="/assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
+    </a>
+    <p class="eyebrow">404</p>
+    <h1 class="headline-lg">Page not found.</h1>
+    <p class="not-found-copy">The page you are looking for does not exist or has been moved.</p>
+    <a class="button-link button-link--primary" href="/">Return Home</a>
   </main>
 </body>
 </html>

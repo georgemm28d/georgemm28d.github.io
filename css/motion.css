@@ -1,195 +1,505 @@
 /* ==========================================================================
-   MOTION — carga del hero, reveals al hacer scroll y drawer
-   Todo se apoya en transform y opacity. Con prefers-reduced-motion el
-   contenido aparece de inmediato, sin desplazamientos ni animaciones.
+   Keyframes (exact Conwest definitions)
    ========================================================================== */
-
-@layer motion {
-  /* ======================================================================
-     HERO — secuencia de entrada
-     ====================================================================== */
-  .js .hero__wordmark > span {
-    display: block;
-    transform: translateY(105%);
+@keyframes about-awards-ticker-scroll {
+  0% {
+    transform: translate(0);
   }
-
-  .js body.is-loaded .hero__wordmark > span {
-    animation: hero-wordmark var(--dur-5) var(--ease-out) 0.08s forwards;
+  to {
+    transform: translate(-50%);
   }
+}
 
-  .js .hero__statement .mask > span {
-    transform: translateY(110%);
+@keyframes hero-mask-in {
+  0% {
+    clip-path: inset(34% 8% 34% 8% round 22px);
+    opacity: 0.76;
+    transform: translateY(18px) scale(0.982);
   }
-
-  .js body.is-loaded .hero__statement .mask > span {
-    animation: hero-line 1s var(--ease-out) forwards;
+  62% {
+    clip-path: inset(0 0 0 0 round 18px);
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
-
-  .js body.is-loaded .hero__statement .mask:nth-child(1) > span {
-    animation-delay: 0.42s;
+  to {
+    clip-path: inset(0 0 0 0 round 18px);
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
+}
 
-  .js body.is-loaded .hero__statement .mask:nth-child(2) > span {
-    animation-delay: 0.52s;
+@keyframes hero-media-settle {
+  0% {
+    transform: scale(1.14);
   }
-
-  .js body.is-loaded .hero__statement .mask:nth-child(3) > span {
-    animation-delay: 0.62s;
+  to {
+    transform: scale(1.06);
   }
+}
 
-  .js .hero__actions {
+@keyframes hero-copy-in {
+  0% {
     opacity: 0;
-    transform: translateY(0.75rem);
+    transform: translateY(18px);
   }
-
-  .js body.is-loaded .hero__actions {
-    animation: rise-in 0.8s var(--ease-out) 0.78s forwards;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
 
-  @keyframes hero-wordmark {
-    to {
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes hero-line {
-    to {
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fade-in {
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes rise-in {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* ======================================================================
-     REVEALS AL HACER SCROLL
-     ====================================================================== */
-  .js [data-reveal="fade"] {
+@keyframes page-reveal {
+  0% {
     opacity: 0;
-    transform: translateY(2rem);
-    transition: opacity var(--dur-4) var(--ease-out),
-      transform var(--dur-4) var(--ease-out);
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes word-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(0.62em) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes copy-block-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(0.58em) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nav-load-item {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Global Transitions & Motion States
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  .media-placeholder,
+  .project-card,
+  .featured-project-card {
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
   }
 
-  .js [data-reveal="fade"].is-inview {
+  .button-link {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform 0.12s var(--ease-out);
+  }
+
+  /* Hero Intro Reveals */
+  .page-reveal--2 {
+    opacity: 0;
+    animation: page-reveal 0.96s var(--ease-out) forwards;
+    animation-delay: 0.28s;
+  }
+
+  .page-reveal:has(.animated-words) {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .animated-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.62em) scale(0.985);
+  }
+
+  .animated-words.is-type-revealed .animated-word,
+  [data-conwest-way-copy-visible="true"] .animated-word {
+    animation: word-reveal var(--word-reveal-duration, 0.76s) var(--ease-out) forwards;
+    animation-delay: calc(
+      var(--word-reveal-base-delay, 80ms)
+      + (var(--word-index, 0) * var(--word-reveal-stagger, 32ms))
+    );
+  }
+
+  /* Hero Scroll-Shrink Transitions (.42s var(--ease-in-out)) */
+  .hero-panel,
+  .hero-media-wrap,
+  .hero-media,
+  .hero-copy--overlay {
+    transition:
+      padding 0.42s var(--ease-in-out),
+      height 0.42s var(--ease-in-out),
+      min-height 0.42s var(--ease-in-out),
+      border-radius 0.42s var(--ease-in-out),
+      box-shadow 0.42s var(--ease-in-out),
+      left 0.42s var(--ease-in-out),
+      right 0.42s var(--ease-in-out),
+      bottom 0.42s var(--ease-in-out);
+  }
+
+  /* Header Phase Transitions */
+  .site-header {
+    transition:
+      transform 0.22s var(--ease-out),
+      background-color 0.26s var(--ease-out),
+      backdrop-filter 0.26s var(--ease-out),
+      border-color 0.26s var(--ease-out),
+      box-shadow 0.26s var(--ease-out);
+  }
+
+  @starting-style {
+    .site-header--scrolled.site-header--home-hero-nav-surface {
+      transform: translateY(-4px);
+    }
+  }
+
+  .site-header .site-logo,
+  .site-header .site-mark,
+  .site-header__hero-wordmark,
+  .site-header .site-header__controls,
+  .site-header .site-nav,
+  .site-header .site-nav-toggle,
+  .site-header .site-nav-toggle span {
+    transition:
+      transform 0.26s var(--ease-in-out),
+      opacity 0.18s var(--ease-out),
+      visibility 0.18s var(--ease-out),
+      border-color 0.22s var(--ease-out),
+      background-color 0.22s var(--ease-out),
+      box-shadow 0.22s var(--ease-out);
+  }
+
+  .site-header--menu-open .site-nav {
+    transition-duration: 0.16s;
+    transition-timing-function: var(--ease-out);
+  }
+
+  /* Navigation Overlay Panel Fade */
+  .site-nav-overlay .site-nav-overlay__panel {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.16s var(--ease-out);
+  }
+
+  .site-nav-overlay.is-open .site-nav-overlay__panel {
+    opacity: 1;
+    transition-duration: 0.24s;
+  }
+
+  .site-nav-overlay.is-closing .site-nav-overlay__panel {
+    opacity: 0;
+    transition-duration: 0.16s;
+  }
+
+  /* Section 3: Industry-Leading Team Scroll Reveal */
+  .hero-support-reveal__media,
+  .hero-support-reveal__copy {
+    opacity: 0;
+    transform: translateY(22px) scale(0.992);
+    transition:
+      opacity 0.98s var(--ease-out),
+      transform 0.98s var(--ease-out);
+  }
+
+  .hero-support-reveal__copy {
+    transition-delay: 0.12s;
+  }
+
+  .hero-support-reveal__copy:has(.animated-words) {
     opacity: 1;
     transform: none;
   }
 
-  .js [data-reveal="lines"] .mask > span {
-    transform: translateY(110%);
-    transition: transform var(--dur-5) var(--ease-out);
+  .hero-support-reveal__media .media-placeholder {
+    clip-path: inset(0 0 10% 0 round 14px);
+    transition: clip-path 0.86s var(--ease-out);
   }
 
-  .js [data-reveal="lines"].is-inview .mask > span {
-    transform: none;
+  .hero-support-reveal.is-revealed .hero-support-reveal__media,
+  .hero-support-reveal.is-revealed .hero-support-reveal__copy {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
-  .js [data-reveal="lines"] .mask:nth-child(2) > span {
-    transition-delay: 0.09s;
+  .hero-support-reveal.is-revealed .hero-support-reveal__media .media-placeholder {
+    clip-path: inset(0 0 0 0 round 18px);
   }
 
-  .js [data-reveal="lines"] .mask:nth-child(3) > span {
+  /* Section 4: Project Cards Scroll Reveal */
+  .card-reveal-card {
+    opacity: 0;
+    transform: translateY(18px) scale(0.992);
+    transition:
+      opacity var(--card-reveal-duration) var(--ease-out),
+      transform var(--card-reveal-duration) var(--ease-out);
+    transition-delay: calc(var(--card-index, 0) * var(--card-reveal-stagger));
+  }
+
+  .card-reveal-group.is-revealed .card-reveal-card,
+  .card-reveal-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Header Hero Phase Visibility
+   ========================================================================== */
+.site-header--home-hero-intro .site-header__hero-wordmark {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.site-header--home-hero-intro .site-mark,
+.site-header--home-hero-intro .site-header__controls,
+.site-header--home-hero-logo-exit .site-mark,
+.site-header--home-hero-logo-exit .site-header__controls,
+.site-header--home-hero-frame-shrink .site-mark,
+.site-header--home-hero-frame-shrink .site-header__controls {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.site-header--home-hero-logo-exit .site-header__hero-wordmark,
+.site-header--home-hero-frame-shrink .site-header__hero-wordmark,
+.site-header--home-hero-nav-enter .site-header__hero-wordmark,
+.site-header--home-hero-nav-surface .site-header__hero-wordmark {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.site-header--home-hero-nav-enter .site-mark,
+.site-header--home-hero-nav-enter .site-header__controls,
+.site-header--home-hero-nav-surface .site-mark,
+.site-header--home-hero-nav-surface .site-header__controls {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Project Card & Featured Card Hover (Desktop Fine Pointer)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .project-card__media {
+    transition: clip-path var(--project-card-return-duration) var(--project-card-return-ease);
+  }
+
+  .project-card__media img {
+    transition: transform var(--project-card-return-duration) var(--project-card-return-ease);
+  }
+
+  .project-card__media::after {
+    transition: opacity 0.18s var(--ease-out);
+  }
+
+  .project-card__content {
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  .project-card__text {
+    transition: top var(--project-card-return-duration) var(--project-card-return-ease);
+  }
+
+  .project-card__footer {
+    transition: transform var(--project-card-return-duration) var(--project-card-return-ease);
+  }
+
+  .project-card__footer h3 {
+    transition:
+      font-size var(--project-card-return-duration) var(--project-card-return-ease),
+      letter-spacing var(--project-card-return-duration) var(--project-card-return-ease);
+  }
+
+  .project-card__location {
+    transition: color var(--duration-base) var(--ease-out);
+  }
+
+  .project-card__description {
+    transition:
+      opacity 0.36s var(--ease-out),
+      transform 0.36s var(--project-card-hover-ease);
+  }
+
+  .project-card__arrow {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform 0.18s var(--ease-out);
+  }
+
+  .project-card:hover .project-card__media,
+  .project-card:focus-visible .project-card__media {
+    clip-path: inset(
+      var(--project-card-hover-inset)
+      var(--project-card-hover-inset)
+      var(--project-card-hover-media-bottom)
+      var(--project-card-hover-inset)
+      round var(--project-card-hover-media-radius)
+    );
+    transition: clip-path var(--project-card-hover-duration) var(--project-card-hover-ease);
+  }
+
+  .project-card:hover .project-card__media img,
+  .project-card:focus-visible .project-card__media img {
+    transform: translate3d(0, -1.25%, 0) scale(1.02);
+    transition: transform var(--project-card-hover-duration) var(--project-card-hover-ease);
+  }
+
+  .project-card:hover .project-card__media::after,
+  .project-card:focus-visible .project-card__media::after {
+    opacity: 0;
+  }
+
+  .project-card:hover .project-card__content,
+  .project-card:focus-visible .project-card__content {
+    color: var(--tone-strong);
+  }
+
+  .project-card:hover .project-card__text,
+  .project-card:focus-visible .project-card__text {
+    top: calc(var(--project-card-hover-media-height) + var(--project-card-hover-gap));
+    transition: top var(--project-card-hover-duration) var(--project-card-hover-ease);
+  }
+
+  .project-card:hover .project-card__footer h3,
+  .project-card:focus-visible .project-card__footer h3 {
+    font-size: clamp(1rem, 1.05vw, 1.18rem);
+    letter-spacing: 0;
+    transition:
+      font-size var(--project-card-hover-duration) var(--project-card-hover-ease),
+      letter-spacing var(--project-card-hover-duration) var(--project-card-hover-ease);
+  }
+
+  .project-card:hover .project-card__location,
+  .project-card:focus-visible .project-card__location {
+    color: var(--tone-muted);
+  }
+
+  .project-card:hover .project-card__description,
+  .project-card:focus-visible .project-card__description {
+    opacity: 1;
+    transform: translateY(0);
     transition-delay: 0.18s;
   }
 
-  .js [data-reveal="lines"] .mask:nth-child(4) > span {
-    transition-delay: 0.27s;
+  .project-card:hover .project-card__arrow,
+  .project-card:focus-visible .project-card__arrow {
+    background: var(--color-brand-accent);
+    color: var(--color-brand-black);
+    transform: scale(1.04);
   }
 
-  /* Escalonado de filas y capacidades */
-  .js .project-card:nth-child(2) {
-    transition-delay: 0.06s;
+  .project-card:active .project-card__arrow,
+  .featured-project-card:active .project-card__arrow {
+    transform: scale(0.94);
   }
 
-  .js .project-card:nth-child(3) {
-    transition-delay: 0.12s;
+  /* Featured Project Card */
+  .featured-project-card__media img {
+    transition: transform 0.52s var(--ease-out);
   }
 
-  .js .project-card:nth-child(4) {
-    transition-delay: 0.18s;
+  .featured-project-card:hover,
+  .featured-project-card:focus-visible {
+    transform: translateY(-2px) scale(1.006);
+    transition-duration: 0.18s;
+    z-index: 1;
+    outline: none;
   }
 
-  .js .capability:nth-child(2) {
-    transition-delay: 0.08s;
+  .featured-project-card:hover .featured-project-card__media img,
+  .featured-project-card:focus-visible .featured-project-card__media img {
+    transform: scale(1.045);
   }
 
-  .js .capability:nth-child(3) {
-    transition-delay: 0.16s;
+  .featured-project-card:hover .project-card__arrow,
+  .featured-project-card:focus-visible .project-card__arrow {
+    background: var(--color-brand-accent);
+    color: var(--color-brand-black);
+    transform: scale(1.04);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Fallback
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  /* ======================================================================
-     MÉTODO — escena fijada: cada caja sube de forma individual
-     ====================================================================== */
-  .js .way__line {
-    opacity: calc(var(--way-w-o, 0) * var(--way-fade, 1));
-    transform: translateY(var(--way-w-y, 26px));
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  .js .way__card {
-    opacity: var(--way-o, 0);
-    transform: translate3d(0, var(--way-y, 62vh), 0) scale(var(--way-s, 0.985));
+  .animated-word,
+  .page-reveal--2,
+  .hero-support-reveal__media,
+  .hero-support-reveal__copy,
+  .card-reveal-card,
+  .conwest-way__headline,
+  .conwest-way__word,
+  .conwest-way__media-card,
+  .conwest-way__copy {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 
-  .js .way__statement {
-    opacity: var(--way-st-o, 0);
-    transform: translateY(calc(var(--way-st-y, 24px) + var(--way-st-lift, 0px)));
+  .editorial-section--conwest-way {
+    min-height: auto;
+    padding: 72px var(--site-content-margin);
   }
 
-  /* ======================================================================
-     DRAWER
-     ====================================================================== */
-  .drawer__panel {
-    transition: transform var(--dur-4) var(--ease-out);
+  .conwest-way__pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    padding-inline: 0;
   }
 
-  .drawer.is-open .drawer__panel {
-    transform: translateX(0);
+  .conwest-way__stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
   }
 
-  /* ======================================================================
-     MOVIMIENTO REDUCIDO
-     ====================================================================== */
-  @media (prefers-reduced-motion: reduce) {
-    .js .hero__wordmark > span,
-    .js .hero__statement .mask > span,
-    .js .hero__actions,
-    .js [data-reveal="fade"],
-    .js .way__line,
-    .js .way__card,
-    .js .way__statement,
-    .js [data-reveal="lines"] .mask > span {
-      opacity: 1;
-      transform: none;
-      animation: none;
-      transition: none;
-    }
-
-    .drawer__panel {
-      transition: none;
-    }
-
-    .site-header__nav,
-    .site-nav-toggle span {
-      transition: none;
-    }
-
-    .project-card__media img,
-    .project-card__arrow,
-    .pill,
-    .pill::before,
-    .pill::after {
-      transition: none;
-    }
+  .conwest-way__media-row,
+  .conwest-way__copy {
+    position: relative;
+    inset: auto;
   }
 }

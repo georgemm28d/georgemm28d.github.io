@@ -1,0 +1,323 @@
+export function initHeroMascot() {
+  const mascot = document.querySelector("[data-hero-mascot]");
+  if (!mascot) return;
+
+  const head = mascot.querySelector("[data-mascot-head]");
+  const pupils = Array.from(mascot.querySelectorAll("[data-mascot-pupil]"));
+  const eyelids = Array.from(mascot.querySelectorAll("[data-mascot-eyelid]"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const pointer = {
+    x: window.innerWidth * 0.5,
+    y: window.innerHeight * 0.5,
+    active: false,
+  };
+
+  // Spring physics for head (handles both cursor parallax and mobile shake)
+  const headState = {
+    x: 0,
+    y: 0,
+    rot: 0,
+    tx: 0,
+    ty: 0,
+    trot: 0,
+    vx: 0,
+    vy: 0,
+    vrot: 0,
+    sx: 0,
+    sy: 0,
+    srot: 0,
+  };
+
+  // Spring physics for pupils (eye tracking + shake recoil)
+  const pupilStates = pupils.map((el) => ({
+    el,
+    maxX: Number(el.dataset.maxX || 18),
+    maxY: Number(el.dataset.maxY || 14),
+    x: 0,
+    y: 0,
+    tx: 0,
+    ty: 0,
+    vx: 0,
+    vy: 0,
+  }));
+
+  let rafId = null;
+  let blinkTimer = null;
+  let motionBound = false;
+  let lastShakeBoop = 0;
+
+  // Low-pass gravity filter for devices that only expose accelerationIncludingGravity
+  const gravity = { x: 0, y: 0, z: 0, initialized: false };
+
+  const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
+
+  const triggerBlink = () => {
+    if (reducedMotion.matches || eyelids.length === 0) return;
+    mascot.classList.add("is-blinking");
+    window.setTimeout(() => {
+      mascot.classList.remove("is-blinking");
+    }, 145);
+  };
+
+  const triggerBoop = () => {
+    if (reducedMotion.matches) return;
+    mascot.classList.remove("is-booped");
+    void mascot.offsetWidth;
+    mascot.classList.add("is-booped");
+    triggerBlink();
+  };
+
+  const updatePointerTargets = () => {
+    if (!pointer.active) return;
+    const rect = mascot.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.5;
+    const dx = pointer.x - cx;
+    const dy = pointer.y - cy;
+
+    const normX = clamp(dx / (window.innerWidth * 0.45), -1, 1);
+    const normY = clamp(dy / (window.innerHeight * 0.45), -1, 1);
+    headState.tx = normX * 11;
+    headState.ty = normY * 8;
+    headState.trot = normX * 4.5;
+
+    pupilStates.forEach((p) => {
+      const eyeGroup = p.el.closest("[data-mascot-eye]");
+      const eyeRect = (eyeGroup || mascot).getBoundingClientRect();
+      const ex = eyeRect.left + eyeRect.width * 0.5;
+      const ey = eyeRect.top + eyeRect.height * 0.5;
+      const edx = pointer.x - ex;
+      const edy = pointer.y - ey;
+      const dist = Math.hypot(edx, edy);
+      const angle = Math.atan2(edy, edx);
+      const strength = Math.min(1, dist / 140);
+
+      p.tx = Math.cos(angle) * p.maxX * strength;
+      p.ty = Math.sin(angle) * p.maxY * strength;
+    });
+  };
+
+  const tick = () => {
+    rafId = null;
+    if (reducedMotion.matches) return;
+
+    updatePointerTargets();
+
+    // Smooth pointer/tilt tracking
+    headState.x += (headState.tx - headState.x) * 0.09;
+    headState.y += (headState.ty - headState.y) * 0.09;
+    headState.rot += (headState.trot - headState.rot) * 0.09;
+
+    // Elastic spring return for shake displacement
+    const stiffness = 0.14;
+    const damping = 0.82;
+    headState.vx = (headState.vx - headState.sx * stiffness) * damping;
+    headState.vy = (headState.vy - headState.sy * stiffness) * damping;
+    headState.vrot = (headState.vrot - headState.srot * stiffness) * damping;
+    headState.sx += headState.vx;
+    headState.sy += headState.vy;
+    headState.srot += headState.vrot;
+
+    const totalX = clamp(headState.x + headState.sx, -56, 56);
+    const totalY = clamp(headState.y + headState.sy, -44, 44);
+    const totalRot = clamp(headState.rot + headState.srot, -24, 24);
+
+    if (head) {
+      head.style.transform = `translate3d(${totalX.toFixed(2)}px, ${totalY.toFixed(2)}px, 0) rotate(${totalRot.toFixed(2)}deg)`;
+    }
+
+    let moving =
+      Math.abs(headState.tx - headState.x) > 0.05 ||
+      Math.abs(headState.ty - headState.y) > 0.05 ||
+      Math.abs(headState.sx) > 0.08 ||
+      Math.abs(headState.sy) > 0.08 ||
+      Math.abs(headState.vx) > 0.08 ||
+      Math.abs(headState.vy) > 0.08;
+
+    pupilStates.forEach((p) => {
+      p.vx = (p.vx + (p.tx - p.x) * 0.18) * 0.72;
+      p.vy = (p.vy + (p.ty - p.y) * 0.18) * 0.72;
+      p.x = clamp(p.x + p.vx, -p.maxX * 1.15, p.maxX * 1.15);
+      p.y = clamp(p.y + p.vy, -p.maxY * 1.15, p.maxY * 1.15);
+      p.el.setAttribute("transform", `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+
+      if (
+        Math.abs(p.tx - p.x) > 0.05 ||
+        Math.abs(p.ty - p.y) > 0.05 ||
+        Math.abs(p.vx) > 0.05 ||
+        Math.abs(p.vy) > 0.05
+      ) {
+        moving = true;
+      }
+    });
+
+    if (moving) {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const scheduleTick = () => {
+    if (rafId === null && !reducedMotion.matches) {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const handleDeviceMotion = (event) => {
+    if (reducedMotion.matches) return;
+
+    let ax = 0;
+    let ay = 0;
+    let az = 0;
+
+    if (event.acceleration && event.acceleration.x !== null) {
+      ax = event.acceleration.x || 0;
+      ay = event.acceleration.y || 0;
+      az = event.acceleration.z || 0;
+    } else if (event.accelerationIncludingGravity) {
+      const gx = event.accelerationIncludingGravity.x || 0;
+      const gy = event.accelerationIncludingGravity.y || 0;
+      const gz = event.accelerationIncludingGravity.z || 0;
+      if (!gravity.initialized) {
+        gravity.x = gx;
+        gravity.y = gy;
+        gravity.z = gz;
+        gravity.initialized = true;
+        return;
+      }
+      const alpha = 0.82;
+      gravity.x = alpha * gravity.x + (1 - alpha) * gx;
+      gravity.y = alpha * gravity.y + (1 - alpha) * gy;
+      gravity.z = alpha * gravity.z + (1 - alpha) * gz;
+      ax = gx - gravity.x;
+      ay = gy - gravity.y;
+      az = gz - gravity.z;
+    }
+
+    const magnitude = Math.hypot(ax, ay, az);
+    if (magnitude < 1.35) return;
+
+    // Apply physical impulse to head & pupils
+    headState.vx = clamp(headState.vx + ax * 2.4, -36, 36);
+    headState.vy = clamp(headState.vy - ay * 2.2, -30, 30);
+    headState.vrot = clamp(headState.vrot + ax * 1.45, -18, 18);
+
+    pupilStates.forEach((p) => {
+      p.vx = clamp(p.vx - ax * 1.6, -p.maxX, p.maxX);
+      p.vy = clamp(p.vy + ay * 1.2, -p.maxY, p.maxY);
+    });
+
+    const now = performance.now();
+    if (magnitude > 12 && now - lastShakeBoop > 650) {
+      lastShakeBoop = now;
+      triggerBoop();
+    }
+
+    scheduleTick();
+  };
+
+  const handleDeviceOrientation = (event) => {
+    if (reducedMotion.matches || event.gamma === null || event.beta === null) return;
+    pointer.active = false;
+
+    // Gentle tilt-based gaze on mobile
+    const normX = clamp(event.gamma / 32, -1, 1);
+    const normY = clamp((event.beta - 45) / 35, -1, 1);
+
+    headState.tx = normX * 14;
+    headState.ty = normY * 10;
+    headState.trot = normX * 7;
+
+    pupilStates.forEach((p) => {
+      p.tx = normX * p.maxX;
+      p.ty = normY * p.maxY;
+    });
+
+    scheduleTick();
+  };
+
+  const bindMotionSensors = () => {
+    if (motionBound) return;
+    motionBound = true;
+    window.addEventListener("devicemotion", handleDeviceMotion, { passive: true });
+    window.addEventListener("deviceorientation", handleDeviceOrientation, { passive: true });
+  };
+
+  const requestMotionPermissionIfNeeded = async () => {
+    if (motionBound) return;
+    try {
+      if (
+        typeof DeviceMotionEvent !== "undefined" &&
+        typeof DeviceMotionEvent.requestPermission === "function"
+      ) {
+        const res = await DeviceMotionEvent.requestPermission();
+        if (res === "granted") {
+          bindMotionSensors();
+        }
+      } else {
+        bindMotionSensors();
+      }
+    } catch {
+      // Ignore permission rejection or non-HTTPS context gracefully
+    }
+  };
+
+  // Auto-bind on Android/browsers that don't require explicit iOS permission
+  if (
+    typeof DeviceMotionEvent !== "undefined" &&
+    typeof DeviceMotionEvent.requestPermission !== "function"
+  ) {
+    bindMotionSensors();
+  }
+
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.active = true;
+      scheduleTick();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "touchmove",
+    (event) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      pointer.x = touch.clientX;
+      pointer.y = touch.clientY;
+      pointer.active = true;
+      scheduleTick();
+    },
+    { passive: true }
+  );
+
+  // Tap/click triggers boop + requests iOS accelerometer permission
+  mascot.addEventListener("click", () => {
+    requestMotionPermissionIfNeeded();
+    headState.vy -= 8;
+    headState.vrot += (Math.random() > 0.5 ? 1 : -1) * 6;
+    triggerBoop();
+    scheduleTick();
+  });
+
+  const scheduleBlink = () => {
+    const nextIn = 3400 + Math.random() * 3400;
+    blinkTimer = window.setTimeout(() => {
+      if (!document.hidden) triggerBlink();
+      scheduleBlink();
+    }, nextIn);
+  };
+
+  if (!reducedMotion.matches) {
+    scheduleBlink();
+  }
+
+  window.addEventListener("beforeunload", () => {
+    if (blinkTimer) clearTimeout(blinkTimer);
+  });
+}
