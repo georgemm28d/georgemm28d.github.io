@@ -45,8 +45,14 @@ export function initHeroMascot() {
   let rafId = null;
   let blinkTimer = null;
   let idleTimer = null;
+  let dizzyTimer = null;
   let motionBound = false;
   let hasSensorData = false;
+  let isDizzy = false;
+  let shakeEnergy = 0;
+  let lastEnergyDecay = performance.now();
+  let lastPointerX = null;
+  let lastPointerDir = 0;
   let lastShakeBoop = 0;
   let lastScrollY = window.scrollY;
   let lastInteraction = 0;
@@ -92,6 +98,37 @@ export function initHeroMascot() {
     void mascot.offsetWidth;
     mascot.classList.add("is-booped");
     triggerBlink();
+  };
+
+  const triggerDizzy = (durationMs = 3600) => {
+    if (reducedMotion.matches) return;
+    isDizzy = true;
+    shakeEnergy = 0;
+    mascot.classList.add("is-dizzy");
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate([35, 45, 35]);
+      } catch {
+        // Ignore vibration block
+      }
+    }
+    if (dizzyTimer) clearTimeout(dizzyTimer);
+    dizzyTimer = window.setTimeout(() => {
+      isDizzy = false;
+      mascot.classList.remove("is-dizzy");
+      triggerBlink();
+      dizzyTimer = null;
+    }, durationMs);
+  };
+
+  const addShakeEnergy = (amount) => {
+    const now = performance.now();
+    const dt = (now - lastEnergyDecay) * 0.001;
+    lastEnergyDecay = now;
+    shakeEnergy = Math.max(0, shakeEnergy - dt * 22) + amount;
+    if (shakeEnergy >= 46 && !isDizzy) {
+      triggerDizzy(3600);
+    }
   };
 
   const updatePointerTargets = () => {
@@ -239,7 +276,10 @@ export function initHeroMascot() {
     });
 
     const now = performance.now();
-    if (magnitude > 12 && now - lastShakeBoop > 650) {
+    if (magnitude > 9.5) {
+      addShakeEnergy(magnitude * 0.85);
+    }
+    if (magnitude > 12 && !isDizzy && now - lastShakeBoop > 650) {
       lastShakeBoop = now;
       triggerBoop();
     }
@@ -337,6 +377,18 @@ export function initHeroMascot() {
       pointer.y = event.clientY;
       pointer.active = true;
       lastInteraction = performance.now();
+
+      // Detect rapid horizontal cursor shaking on desktop to trigger dizzy too
+      if (lastPointerX !== null) {
+        const dx = event.clientX - lastPointerX;
+        const dir = dx > 14 ? 1 : dx < -14 ? -1 : 0;
+        if (dir !== 0 && dir !== lastPointerDir) {
+          lastPointerDir = dir;
+          addShakeEnergy(11);
+        }
+      }
+      lastPointerX = event.clientX;
+
       scheduleTick();
     },
     { passive: true }
@@ -356,14 +408,17 @@ export function initHeroMascot() {
     { passive: true }
   );
 
-  // Tap/click triggers boop + requests iOS accelerometer permission
+  // Tap/click triggers boop + requests iOS accelerometer permission (rapid taps also make it dizzy)
   mascot.addEventListener("click", () => {
     requestMotionPermissionIfNeeded();
     dismissHint();
     lastInteraction = performance.now();
     headState.vy -= 8;
     headState.vrot += (Math.random() > 0.5 ? 1 : -1) * 6;
-    triggerBoop();
+    addShakeEnergy(14);
+    if (!isDizzy) {
+      triggerBoop();
+    }
     scheduleTick();
   });
 

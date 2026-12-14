@@ -469,6 +469,96 @@ address {
   animation: mascot-boop 0.42s cubic-bezier(0.23, 1, 0.32, 1), mascot-float 5.2s ease-in-out 0.42s infinite;
 }
 
+/* Dizzy State (triggered by strong shake) */
+.hero-mascot__pupil {
+  transition: opacity 0.14s var(--ease-out);
+}
+
+.hero-mascot__spiral {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s var(--ease-out);
+}
+
+.hero-mascot__spiral path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-mascot__dizzy-stars {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.hero-mascot.is-dizzy .hero-mascot__pupil {
+  opacity: 0;
+}
+
+.hero-mascot.is-dizzy .hero-mascot__spiral {
+  opacity: 1;
+}
+
+.hero-mascot.is-dizzy .hero-mascot__spiral--left path {
+  animation: mascot-spiral-spin 0.85s linear infinite;
+}
+
+.hero-mascot.is-dizzy .hero-mascot__spiral--right path {
+  animation: mascot-spiral-spin-rev 0.85s linear infinite;
+}
+
+.hero-mascot.is-dizzy .hero-mascot__dizzy-stars {
+  opacity: 1;
+  animation: mascot-stars-bob 1.2s ease-in-out infinite;
+}
+
+.hero-mascot.is-dizzy .hero-mascot__svg {
+  animation: mascot-dizzy-wobble 0.9s ease-in-out infinite;
+}
+
+@keyframes mascot-spiral-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mascot-spiral-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mascot-dizzy-wobble {
+  0%, 100% {
+    transform: rotate(-4deg) translateY(0px);
+  }
+  25% {
+    transform: rotate(5deg) translateY(-5px);
+  }
+  50% {
+    transform: rotate(-5deg) translateY(3px);
+  }
+  75% {
+    transform: rotate(4deg) translateY(-4px);
+  }
+}
+
+@keyframes mascot-stars-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
 @keyframes mascot-float {
   0%, 100% {
     transform: translateY(-6%);
