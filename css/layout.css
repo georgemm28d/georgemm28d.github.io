@@ -567,12 +567,19 @@ address {
   transition: opacity 0.16s var(--ease-out);
 }
 
+.hero-mascot__angry-lid {
+  transform-box: fill-box;
+  transform: translateY(-110%);
+  pointer-events: none;
+  transition: transform 0.18s var(--ease-out);
+}
+
 .hero-mascot__angry-fx {
   opacity: 0;
   pointer-events: none;
   transform-box: fill-box;
   transform-origin: center;
-  transform: translateY(-14px);
+  transform: scale(0.75);
   transition: opacity 0.14s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
@@ -585,9 +592,13 @@ address {
   opacity: 0.62;
 }
 
+.hero-mascot.is-angry .hero-mascot__angry-lid {
+  transform: translateY(0%);
+}
+
 .hero-mascot.is-angry .hero-mascot__angry-fx {
   opacity: 1;
-  transform: translateY(0);
+  transform: scale(1);
 }
 
 .hero-mascot.is-angry .hero-mascot__anger-vein {

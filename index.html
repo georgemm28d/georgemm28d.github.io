@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=20">
-  <link rel="stylesheet" href="css/layout.css?v=20">
-  <link rel="stylesheet" href="css/motion.css?v=20">
+  <link rel="stylesheet" href="css/tokens.css?v=21">
+  <link rel="stylesheet" href="css/layout.css?v=21">
+  <link rel="stylesheet" href="css/motion.css?v=21">
 </head>
 <body>
   <div class="site-shell" id="top">
@@ -102,7 +102,7 @@
                         <!-- Original high-res mascot artwork with cleaned golden eyes -->
                         <image href="assets/brand/mascot-base.png?v=9" x="0" y="0" width="738" height="668"/>
 
-                        <!-- Interactive Left Pupil, Dizzy Spiral & Blink -->
+                        <!-- Interactive Left Pupil, Dizzy Spiral, Angry Lid & Blink -->
                         <g data-mascot-eye="left" clip-path="url(#mascot-eye-left-clip)">
                           <rect class="hero-mascot__angry-tint" x="12" y="370" width="88" height="78" fill="#FF3B1F"/>
                           <g class="hero-mascot__pupil" data-mascot-pupil data-max-x="18" data-max-y="14">
@@ -118,10 +118,14 @@
                               stroke-linecap="round"
                             />
                           </g>
+                          <g class="hero-mascot__angry-lid">
+                            <path d="M10 366 L100 366 L100 416 L10 378 Z" fill="#221938"/>
+                            <path d="M10 378 L100 416" stroke="#0A0812" stroke-width="11" stroke-linecap="round"/>
+                          </g>
                           <rect class="hero-mascot__eyelid" data-mascot-eyelid x="12" y="370" width="88" height="78" fill="#221938"/>
                         </g>
 
-                        <!-- Interactive Right Pupil, Dizzy Spiral & Blink -->
+                        <!-- Interactive Right Pupil, Dizzy Spiral, Angry Lid & Blink -->
                         <g data-mascot-eye="right" clip-path="url(#mascot-eye-right-clip)">
                           <rect class="hero-mascot__angry-tint" x="170" y="362" width="206" height="98" fill="#FF3B1F"/>
                           <g class="hero-mascot__pupil" data-mascot-pupil data-max-x="48" data-max-y="18">
@@ -137,18 +141,15 @@
                               stroke-linecap="round"
                             />
                           </g>
+                          <g class="hero-mascot__angry-lid">
+                            <path d="M168 358 L376 358 L376 374 L168 424 Z" fill="#221938"/>
+                            <path d="M168 424 L376 374" stroke="#0A0812" stroke-width="12" stroke-linecap="round"/>
+                          </g>
                           <rect class="hero-mascot__eyelid" data-mascot-eyelid x="170" y="362" width="206" height="98" fill="#221938"/>
                         </g>
 
-                        <!-- Angry Eyebrows & Anime Vein Mark -->
+                        <!-- Pulsing Comic Anger Vein (💢) on upper forehead -->
                         <g class="hero-mascot__angry-fx" aria-hidden="true">
-                          <!-- Furrowed V-brows -->
-                          <path d="M16 346 L108 398" stroke="#0A0812" stroke-width="24" stroke-linecap="round"/>
-                          <path d="M16 346 L108 398" stroke="#362457" stroke-width="10" stroke-linecap="round"/>
-                          <path d="M372 342 L176 404" stroke="#0A0812" stroke-width="28" stroke-linecap="round"/>
-                          <path d="M372 342 L176 404" stroke="#362457" stroke-width="11" stroke-linecap="round"/>
-
-                          <!-- Pulsing Comic Anger Vein (💢) on upper forehead -->
                           <g class="hero-mascot__anger-vein" transform="translate(362 210)">
                             <path d="M-26 -10 Q-10 -10 -10 -26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
                             <path d="M26 -10 Q10 -10 10 -26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
