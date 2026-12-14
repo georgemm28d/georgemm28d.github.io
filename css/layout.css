@@ -559,6 +559,70 @@ address {
   }
 }
 
+/* Angry State (triggered by repeated pokes on the face) */
+.hero-mascot__angry-tint {
+  opacity: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity 0.16s var(--ease-out);
+}
+
+.hero-mascot__angry-fx {
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateY(-14px);
+  transition: opacity 0.14s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+.hero-mascot__anger-vein {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-mascot.is-angry .hero-mascot__angry-tint {
+  opacity: 0.62;
+}
+
+.hero-mascot.is-angry .hero-mascot__angry-fx {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-mascot.is-angry .hero-mascot__anger-vein {
+  animation: mascot-vein-pulse 0.36s ease-in-out infinite;
+}
+
+.hero-mascot.is-angry .hero-mascot__svg {
+  animation: mascot-angry-shake 0.18s linear infinite;
+  filter: drop-shadow(0 0 24px rgba(255, 59, 31, 0.45));
+}
+
+@keyframes mascot-angry-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-4px, 2px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(4px, -2px, 0) rotate(2deg);
+  }
+  75% {
+    transform: translate3d(-3px, -2px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes mascot-vein-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+
 @keyframes mascot-float {
   0%, 100% {
     transform: translateY(-6%);

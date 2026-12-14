@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=19">
-  <link rel="stylesheet" href="css/layout.css?v=19">
-  <link rel="stylesheet" href="css/motion.css?v=19">
+  <link rel="stylesheet" href="css/tokens.css?v=20">
+  <link rel="stylesheet" href="css/layout.css?v=20">
+  <link rel="stylesheet" href="css/motion.css?v=20">
 </head>
 <body>
   <div class="site-shell" id="top">
@@ -104,6 +104,7 @@
 
                         <!-- Interactive Left Pupil, Dizzy Spiral & Blink -->
                         <g data-mascot-eye="left" clip-path="url(#mascot-eye-left-clip)">
+                          <rect class="hero-mascot__angry-tint" x="12" y="370" width="88" height="78" fill="#FF3B1F"/>
                           <g class="hero-mascot__pupil" data-mascot-pupil data-max-x="18" data-max-y="14">
                             <ellipse cx="56" cy="395" rx="18" ry="20" fill="#0A0812"/>
                             <ellipse cx="47" cy="390" rx="6.5" ry="4.5" transform="rotate(-12 47 390)" fill="#FFFFFF"/>
@@ -122,6 +123,7 @@
 
                         <!-- Interactive Right Pupil, Dizzy Spiral & Blink -->
                         <g data-mascot-eye="right" clip-path="url(#mascot-eye-right-clip)">
+                          <rect class="hero-mascot__angry-tint" x="170" y="362" width="206" height="98" fill="#FF3B1F"/>
                           <g class="hero-mascot__pupil" data-mascot-pupil data-max-x="48" data-max-y="18">
                             <ellipse cx="298" cy="392" rx="28" ry="27" fill="#0A0812"/>
                             <ellipse cx="281" cy="389" rx="10.5" ry="6.5" transform="rotate(-10 281 389)" fill="#FFFFFF"/>
@@ -136,6 +138,23 @@
                             />
                           </g>
                           <rect class="hero-mascot__eyelid" data-mascot-eyelid x="170" y="362" width="206" height="98" fill="#221938"/>
+                        </g>
+
+                        <!-- Angry Eyebrows & Anime Vein Mark -->
+                        <g class="hero-mascot__angry-fx" aria-hidden="true">
+                          <!-- Furrowed V-brows -->
+                          <path d="M16 346 L108 398" stroke="#0A0812" stroke-width="24" stroke-linecap="round"/>
+                          <path d="M16 346 L108 398" stroke="#362457" stroke-width="10" stroke-linecap="round"/>
+                          <path d="M372 342 L176 404" stroke="#0A0812" stroke-width="28" stroke-linecap="round"/>
+                          <path d="M372 342 L176 404" stroke="#362457" stroke-width="11" stroke-linecap="round"/>
+
+                          <!-- Pulsing Comic Anger Vein (💢) on upper forehead -->
+                          <g class="hero-mascot__anger-vein" transform="translate(362 210)">
+                            <path d="M-26 -10 Q-10 -10 -10 -26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M26 -10 Q10 -10 10 -26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M-26 10 Q-10 10 -10 26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M26 10 Q10 10 10 26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
+                          </g>
                         </g>
 
                         <!-- Dizzy orbiting stars above head -->
@@ -373,6 +392,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/app.js?v=19"></script>
+  <script type="module" src="js/app.js?v=20"></script>
 </body>
 </html>

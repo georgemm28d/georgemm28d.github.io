@@ -46,9 +46,13 @@ export function initHeroMascot() {
   let blinkTimer = null;
   let idleTimer = null;
   let dizzyTimer = null;
+  let angryTimer = null;
   let motionBound = false;
   let hasSensorData = false;
   let isDizzy = false;
+  let isAngry = false;
+  let pokeCount = 0;
+  let lastPokeTime = 0;
   let shakeEnergy = 0;
   let lastEnergyDecay = performance.now();
   let lastPointerX = null;
@@ -102,6 +106,11 @@ export function initHeroMascot() {
 
   const triggerDizzy = (durationMs = 3600) => {
     if (reducedMotion.matches) return;
+    if (isAngry) {
+      isAngry = false;
+      mascot.classList.remove("is-angry");
+      if (angryTimer) clearTimeout(angryTimer);
+    }
     isDizzy = true;
     shakeEnergy = 0;
     mascot.classList.add("is-dizzy");
@@ -118,6 +127,32 @@ export function initHeroMascot() {
       mascot.classList.remove("is-dizzy");
       triggerBlink();
       dizzyTimer = null;
+    }, durationMs);
+  };
+
+  const triggerAngry = (durationMs = 3200) => {
+    if (reducedMotion.matches) return;
+    if (isDizzy) {
+      isDizzy = false;
+      mascot.classList.remove("is-dizzy");
+      if (dizzyTimer) clearTimeout(dizzyTimer);
+    }
+    isAngry = true;
+    pokeCount = 0;
+    mascot.classList.add("is-angry");
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate([25, 30, 55]);
+      } catch {
+        // Ignore vibration block
+      }
+    }
+    if (angryTimer) clearTimeout(angryTimer);
+    angryTimer = window.setTimeout(() => {
+      isAngry = false;
+      mascot.classList.remove("is-angry");
+      triggerBlink();
+      angryTimer = null;
     }, durationMs);
   };
 
@@ -408,15 +443,26 @@ export function initHeroMascot() {
     { passive: true }
   );
 
-  // Tap/click triggers boop + requests iOS accelerometer permission (rapid taps also make it dizzy)
+  // Repeated pokes on the face make the mascot angry; also requests iOS sensor permission
   mascot.addEventListener("click", () => {
     requestMotionPermissionIfNeeded();
     dismissHint();
-    lastInteraction = performance.now();
+    const now = performance.now();
+    lastInteraction = now;
+
+    if (now - lastPokeTime > 1600) {
+      pokeCount = 1;
+    } else {
+      pokeCount += 1;
+    }
+    lastPokeTime = now;
+
     headState.vy -= 8;
     headState.vrot += (Math.random() > 0.5 ? 1 : -1) * 6;
-    addShakeEnergy(14);
-    if (!isDizzy) {
+
+    if (pokeCount >= 5) {
+      triggerAngry(3200);
+    } else if (!isDizzy && !isAngry) {
       triggerBoop();
     }
     scheduleTick();
