@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=25">
-  <link rel="stylesheet" href="css/layout.css?v=25">
-  <link rel="stylesheet" href="css/motion.css?v=25">
+  <link rel="stylesheet" href="css/tokens.css?v=26">
+  <link rel="stylesheet" href="css/layout.css?v=26">
+  <link rel="stylesheet" href="css/motion.css?v=26">
 </head>
 <body>
   <div class="site-shell" id="top">
@@ -99,6 +99,12 @@
                         <clipPath id="mascot-angry-eye-right-clip">
                           <path d="M190 404 L226 384 L262 362 L298 340 L334 320 L370 324 L370 366 L334 425 L298 444 L262 448 L226 440 L190 408 Z"/>
                         </clipPath>
+                        <clipPath id="mascot-dizzy-eye-left-clip">
+                          <path d="M19 366 L40 342 L61 338 L82 331 L103 322 L125 357 L125 395 L103 435 L82 451 L61 455 L40 450 L19 424 Z"/>
+                        </clipPath>
+                        <clipPath id="mascot-dizzy-eye-right-clip">
+                          <path d="M205 370 L241 319 L277 330 L313 338 L349 345 L385 368 L385 406 L349 430 L313 434 L277 442 L241 454 L205 406 Z"/>
+                        </clipPath>
                         <filter id="mascot-shadow" x="-15%" y="-15%" width="130%" height="135%">
                           <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000000" flood-opacity="0.52"/>
                         </filter>
@@ -128,8 +134,39 @@
                         </g>
 
                         <!-- Expression Sprites -->
-                        <image class="hero-mascot__sprite hero-mascot__sprite--dizzy" href="assets/brand/mascot-dizzy.png?v=25" x="0" y="0" width="738" height="668" preserveAspectRatio="xMidYMid meet"/>
+                        <image class="hero-mascot__sprite hero-mascot__sprite--dizzy" href="assets/brand/mascot-dizzy.png?v=26" x="0" y="0" width="738" height="668" preserveAspectRatio="xMidYMid meet"/>
                         <image class="hero-mascot__sprite hero-mascot__sprite--angry" href="assets/brand/mascot-angry.png?v=25" x="0" y="0" width="738" height="668" preserveAspectRatio="xMidYMid meet"/>
+
+                        <!-- Spinning Spiral Eyes for Dizzy State -->
+                        <g class="hero-mascot__eyes--dizzy" aria-hidden="true">
+                          <g clip-path="url(#mascot-dizzy-eye-left-clip)">
+                            <g transform="translate(82 392)">
+                              <g class="hero-mascot__dizzy-spiral hero-mascot__dizzy-spiral--left">
+                                <path
+                                  d="M0 0 C4 -6 13 -5 13 3 C13 13 -2 19 -12 13 C-24 6 -23 -13 -9 -22 C8 -32 30 -25 33 -5 C35 17 17 35 -7 35 C-31 35 -46 14 -43 -11"
+                                  fill="none"
+                                  stroke="#0A0812"
+                                  stroke-width="7.5"
+                                  stroke-linecap="round"
+                                />
+                              </g>
+                            </g>
+                          </g>
+
+                          <g clip-path="url(#mascot-dizzy-eye-right-clip)">
+                            <g transform="translate(268 394)">
+                              <g class="hero-mascot__dizzy-spiral hero-mascot__dizzy-spiral--right">
+                                <path
+                                  d="M0 0 C5 -8 16 -6 16 4 C16 17 -3 24 -16 17 C-31 8 -30 -17 -12 -29 C10 -42 39 -33 43 -7 C46 22 22 46 -9 46 C-40 46 -59 18 -55 -14"
+                                  fill="none"
+                                  stroke="#0A0812"
+                                  stroke-width="9"
+                                  stroke-linecap="round"
+                                />
+                              </g>
+                            </g>
+                          </g>
+                        </g>
 
                         <!-- Interactive Pupils for Angry State (clipped to V-shaped angry eyes) -->
                         <g class="hero-mascot__eyes--angry">
@@ -147,14 +184,15 @@
                           </g>
                         </g>
 
-                        <!-- Angry Anime Vein Mark -->
+                        <!-- Angry Anime Vein Mark (position group separated from scale animation) -->
                         <g class="hero-mascot__angry-fx" aria-hidden="true">
-                          <!-- Pulsing Comic Anger Vein (💢) on upper forehead -->
-                          <g class="hero-mascot__anger-vein" transform="translate(362 210)">
-                            <path d="M-26 -10 Q-10 -10 -10 -26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
-                            <path d="M26 -10 Q10 -10 10 -26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
-                            <path d="M-26 10 Q-10 10 -10 26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
-                            <path d="M26 10 Q10 10 10 26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
+                          <g transform="translate(340 250)">
+                            <g class="hero-mascot__anger-vein">
+                              <path d="M-24 -9 Q-9 -9 -9 -24" fill="none" stroke="#FF3B1F" stroke-width="9" stroke-linecap="round"/>
+                              <path d="M24 -9 Q9 -9 9 -24" fill="none" stroke="#FF3B1F" stroke-width="9" stroke-linecap="round"/>
+                              <path d="M-24 9 Q-9 9 -9 24" fill="none" stroke="#FF3B1F" stroke-width="9" stroke-linecap="round"/>
+                              <path d="M24 9 Q9 9 9 24" fill="none" stroke="#FF3B1F" stroke-width="9" stroke-linecap="round"/>
+                            </g>
                           </g>
                         </g>
 

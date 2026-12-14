@@ -472,13 +472,15 @@ address {
 /* Expression Sprites */
 .hero-mascot__sprite,
 .hero-mascot__eyes,
-.hero-mascot__eyes--angry {
+.hero-mascot__eyes--angry,
+.hero-mascot__eyes--dizzy {
   transition: opacity 0.12s var(--ease-out);
 }
 
 .hero-mascot__sprite--dizzy,
 .hero-mascot__sprite--angry,
-.hero-mascot__eyes--angry {
+.hero-mascot__eyes--angry,
+.hero-mascot__eyes--dizzy {
   opacity: 0;
   pointer-events: none;
 }
@@ -490,8 +492,40 @@ address {
   opacity: 0;
 }
 
-.hero-mascot.is-angry .hero-mascot__eyes--angry {
+.hero-mascot.is-angry .hero-mascot__eyes--angry,
+.hero-mascot.is-dizzy .hero-mascot__eyes--dizzy {
   opacity: 1;
+}
+
+.hero-mascot__dizzy-spiral {
+  transform-box: view-box;
+  transform-origin: 0px 0px;
+}
+
+.hero-mascot.is-dizzy .hero-mascot__dizzy-spiral--left {
+  animation: mascot-spiral-spin 0.85s linear infinite;
+}
+
+.hero-mascot.is-dizzy .hero-mascot__dizzy-spiral--right {
+  animation: mascot-spiral-spin-rev 0.85s linear infinite;
+}
+
+@keyframes mascot-spiral-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mascot-spiral-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
 }
 
 /* Dizzy State (triggered by strong shake) */
@@ -547,20 +581,16 @@ address {
 .hero-mascot__angry-fx {
   opacity: 0;
   pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: translateY(-14px);
-  transition: opacity 0.14s var(--ease-out), transform 0.18s var(--ease-out);
+  transition: opacity 0.14s var(--ease-out);
 }
 
 .hero-mascot__anger-vein {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-box: view-box;
+  transform-origin: 0px 0px;
 }
 
 .hero-mascot.is-angry .hero-mascot__angry-fx {
   opacity: 1;
-  transform: translateY(0);
 }
 
 .hero-mascot.is-angry .hero-mascot__anger-vein {
