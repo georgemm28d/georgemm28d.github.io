@@ -76,25 +76,25 @@ const FRAGMENT_SHADER = `
     float contourWave = abs(fract(field * 8.0) - 0.5);
     float contour = smoothstep(0.03, 0.008, contourWave) * 0.045;
 
-    // Palette: deep mascot indigo-purple + editorial sage/mint green + warm orange accent
+    // Palette: deep mascot indigo-purple + phosphor binary green + warm orange accent
     vec3 baseDark = vec3(0.071, 0.051, 0.129);
     vec3 slateMid = vec3(0.145, 0.106, 0.255);
-    vec3 mistTint = vec3(0.680, 0.890, 0.800);
+    vec3 mistTint = vec3(0.200, 1.000, 0.400);
     vec3 warmAccent = vec3(1.0, 0.533, 0.0);
 
     vec3 col = mix(baseDark, slateMid, smoothstep(0.20, 0.84, field));
 
-    // Base green-tinted grid + interactive orange/green highlight under cursor
-    float gridIntensity = 0.075 + pointerWide * 0.17 + pointerFocus * 0.34;
-    vec3 gridColor = mix(mistTint, warmAccent, pointerFocus * 0.58);
+    // Base phosphor-green grid + interactive orange/green highlight under cursor
+    float gridIntensity = 0.068 + pointerWide * 0.14 + pointerFocus * 0.28;
+    vec3 gridColor = mix(mistTint, warmAccent, pointerFocus * 0.55);
     col += gridColor * line * gridIntensity;
 
     // Illuminated nodes near cursor
-    col += mix(mistTint, warmAccent, 0.50) * node * (0.045 + pointerFocus * 0.44);
+    col += mix(mistTint, warmAccent, 0.45) * node * (0.045 + pointerFocus * 0.42);
 
     // Subtle ambient glow following cursor
-    col += warmAccent * pointerFocus * 0.12;
-    col += mistTint * pointerWide * 0.065;
+    col += warmAccent * pointerFocus * 0.11;
+    col += mistTint * pointerWide * 0.055;
 
     // Subtle contours + film grain
     col += mistTint * contour;

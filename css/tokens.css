@@ -15,12 +15,13 @@
 }
 
 :root {
-  /* Brand Palette (Deep Purple + Editorial Green + Orange Accent) */
+  /* Brand Palette (Deep Purple + Phosphor Green + Orange Accent) */
   --color-brand-black: #19132B;
   --color-brand-accent: #FF8800;
   --color-brand-yellow: #FFCA3A;
-  --color-brand-sage: #3D7A62;
-  --color-brand-mist: #D0E3D9;
+  --color-brand-green: #33FF66;
+  --color-brand-sage: #133822;
+  --color-brand-mist: #D2F0DC;
   --color-brand-grit: #C8C3D6;
 
   /* Semantic Skins & Surfaces */
