@@ -824,6 +824,28 @@ address {
   place-items: center;
 }
 
+.section-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Silkscreen", "Geist Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--color-brand-green);
+  background: var(--color-brand-sage);
+  border: 1px solid rgba(51, 255, 102, 0.35);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.section-code--way {
+  position: absolute;
+  top: clamp(92px, 12vh, 124px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
 .conwest-way__headline {
   position: relative;
   z-index: 1;
@@ -870,9 +892,11 @@ address {
   width: 100%;
   aspect-ratio: 2 / 3;
   max-height: 76vh;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 20px 48px rgba(18, 13, 33, 0.14);
   opacity: var(--card-opacity, 0);
   transform: translate3d(0, var(--card-y, 110vh), 0) scale(var(--card-scale, 0.982));
   will-change: transform, opacity;
@@ -1479,9 +1503,17 @@ address {
     transform: translateY(-6%);
   }
 
+  .conwest-way__headline {
+    font-size: clamp(2.4rem, 10.5vw, 3.6rem);
+  }
+
   .conwest-way__media-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .conwest-way__media-card {
+    aspect-ratio: 3 / 4;
   }
 
   .conwest-way__statement {
