@@ -577,10 +577,7 @@ address {
 .hero-mascot__angry-fx {
   opacity: 0;
   pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.75);
-  transition: opacity 0.14s var(--ease-out), transform 0.18s var(--ease-out);
+  transition: opacity 0.14s var(--ease-out);
 }
 
 .hero-mascot__anger-vein {
@@ -598,7 +595,6 @@ address {
 
 .hero-mascot.is-angry .hero-mascot__angry-fx {
   opacity: 1;
-  transform: scale(1);
 }
 
 .hero-mascot.is-angry .hero-mascot__anger-vein {

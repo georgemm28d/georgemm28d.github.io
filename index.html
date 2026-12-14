@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=21">
-  <link rel="stylesheet" href="css/layout.css?v=21">
-  <link rel="stylesheet" href="css/motion.css?v=21">
+  <link rel="stylesheet" href="css/tokens.css?v=22">
+  <link rel="stylesheet" href="css/layout.css?v=22">
+  <link rel="stylesheet" href="css/motion.css?v=22">
 </head>
 <body>
   <div class="site-shell" id="top">
@@ -119,10 +119,10 @@
                             />
                           </g>
                           <g class="hero-mascot__angry-lid">
-                            <path d="M10 366 L100 366 L100 416 L10 378 Z" fill="#221938"/>
-                            <path d="M10 378 L100 416" stroke="#0A0812" stroke-width="11" stroke-linecap="round"/>
+                            <path d="M10 366 L100 366 L100 416 L10 378 Z" fill="#2B2548"/>
+                            <path d="M10 378 L100 416" stroke="#070B16" stroke-width="11" stroke-linecap="round"/>
                           </g>
-                          <rect class="hero-mascot__eyelid" data-mascot-eyelid x="12" y="370" width="88" height="78" fill="#221938"/>
+                          <rect class="hero-mascot__eyelid" data-mascot-eyelid x="12" y="370" width="88" height="78" fill="#2B2548"/>
                         </g>
 
                         <!-- Interactive Right Pupil, Dizzy Spiral, Angry Lid & Blink -->
@@ -142,14 +142,29 @@
                             />
                           </g>
                           <g class="hero-mascot__angry-lid">
-                            <path d="M168 358 L376 358 L376 374 L168 424 Z" fill="#221938"/>
-                            <path d="M168 424 L376 374" stroke="#0A0812" stroke-width="12" stroke-linecap="round"/>
+                            <path d="M168 358 L376 358 L376 374 L168 424 Z" fill="#312651"/>
+                            <path d="M168 424 L376 374" stroke="#070B16" stroke-width="12" stroke-linecap="round"/>
                           </g>
-                          <rect class="hero-mascot__eyelid" data-mascot-eyelid x="170" y="362" width="206" height="98" fill="#221938"/>
+                          <rect class="hero-mascot__eyelid" data-mascot-eyelid x="170" y="362" width="206" height="98" fill="#312651"/>
                         </g>
 
-                        <!-- Pulsing Comic Anger Vein (💢) on upper forehead -->
+                        <!-- Angry Furrowed Brow (matching original #070B16 + #834B82 brow style) & Vein Mark -->
                         <g class="hero-mascot__angry-fx" aria-hidden="true">
+                          <!-- Mask relaxed brow folds using exact sampled forehead tones -->
+                          <path d="M74 330 C110 310 175 288 228 294 C236 336 226 374 176 382 L88 378 Z" fill="#312651"/>
+
+                          <!-- Left furrowed brow line in V -->
+                          <path d="M22 360 Q68 372 108 402" fill="none" stroke="#834B82" stroke-width="8" stroke-linecap="round" transform="translate(0 -7)"/>
+                          <path d="M20 364 Q68 376 110 406" fill="none" stroke="#070B16" stroke-width="13" stroke-linecap="round"/>
+
+                          <!-- Right furrowed brow line in V (same violet highlight + crisp dark outline) -->
+                          <path d="M366 346 Q262 364 166 406" fill="none" stroke="#834B82" stroke-width="10" stroke-linecap="round" transform="translate(0 -8)"/>
+                          <path d="M368 350 Q262 368 164 410" fill="none" stroke="#070B16" stroke-width="14" stroke-linecap="round"/>
+
+                          <!-- Center brow crease -->
+                          <path d="M132 368 Q138 386 134 402" fill="none" stroke="#070B16" stroke-width="7" stroke-linecap="round"/>
+
+                          <!-- Pulsing Comic Anger Vein (💢) on upper forehead -->
                           <g class="hero-mascot__anger-vein" transform="translate(362 210)">
                             <path d="M-26 -10 Q-10 -10 -10 -26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
                             <path d="M26 -10 Q10 -10 10 -26" fill="none" stroke="#FF3B1F" stroke-width="10" stroke-linecap="round"/>
