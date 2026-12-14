@@ -1,3 +1,10 @@
+import {
+  playAngrySound,
+  playDizzySound,
+  playPokeSound,
+  unlockAudio,
+} from "./sound.js?v=27";
+
 export function initHeroMascot() {
   const mascot = document.querySelector("[data-hero-mascot]");
   if (!mascot) return;
@@ -114,6 +121,7 @@ export function initHeroMascot() {
     isDizzy = true;
     shakeEnergy = 0;
     mascot.classList.add("is-dizzy");
+    playDizzySound();
     if (navigator.vibrate) {
       try {
         navigator.vibrate([35, 45, 35]);
@@ -140,6 +148,7 @@ export function initHeroMascot() {
     isAngry = true;
     pokeCount = 0;
     mascot.classList.add("is-angry");
+    playAngrySound();
     if (navigator.vibrate) {
       try {
         navigator.vibrate([25, 30, 55]);
@@ -443,8 +452,13 @@ export function initHeroMascot() {
     { passive: true }
   );
 
+  // Unlock Web Audio on first user gesture anywhere on page
+  window.addEventListener("pointerdown", unlockAudio, { once: true, passive: true });
+  window.addEventListener("touchend", unlockAudio, { once: true, passive: true });
+
   // Repeated pokes on the face make the mascot angry; also requests iOS sensor permission
   mascot.addEventListener("click", () => {
+    unlockAudio();
     requestMotionPermissionIfNeeded();
     dismissHint();
     const now = performance.now();
@@ -463,6 +477,7 @@ export function initHeroMascot() {
     if (pokeCount >= 5) {
       triggerAngry(3200);
     } else if (!isDizzy && !isAngry) {
+      playPokeSound(pokeCount);
       triggerBoop();
     }
     scheduleTick();
