@@ -50,6 +50,31 @@ address {
   font-style: normal;
 }
 
+/* Accessibility: Skip Link & Consistent Keyboard Focus Ring */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-green);
+  color: #120D21;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transform: translateY(-160%);
+  transition: transform 0.16s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+:where(a, button, input, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 3px;
+}
+
 /* Main Foreground Shell (reveals fixed footer beneath) */
 .site-shell {
   position: relative;
@@ -128,7 +153,6 @@ address {
   --button-bg: var(--color-brand-accent);
   --button-fg: #120D21;
   border-color: transparent;
-  outline: none;
 }
 
 .button-link:active {
@@ -227,7 +251,6 @@ address {
 .site-nav a:focus-visible,
 .site-nav a.active {
   color: var(--tone-strong);
-  outline: none;
 }
 
 .site-nav-toggle {
@@ -321,7 +344,6 @@ address {
 .site-nav-overlay__primary a:hover,
 .site-nav-overlay__primary a:focus-visible {
   color: var(--tone-strong);
-  outline: none;
 }
 
 .site-nav-overlay__secondary {
@@ -341,7 +363,6 @@ address {
 .site-nav-overlay__secondary a:hover,
 .site-nav-overlay__secondary a:focus-visible {
   color: var(--tone-strong);
-  outline: none;
 }
 
 .site-nav-overlay__status {
@@ -460,7 +481,6 @@ address {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  outline: none;
   touch-action: pan-y;
   animation: mascot-float 5.2s ease-in-out infinite;
 }
@@ -1204,18 +1224,26 @@ address {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 13, 33, 0.76) 0%,
-    rgba(18, 13, 33, 0.34) 48%,
-    rgba(18, 13, 33, 0.86) 100%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(18, 13, 33, 0.86) 0%,
+      rgba(18, 13, 33, 0.52) 55%,
+      rgba(18, 13, 33, 0.24) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(18, 13, 33, 0.72) 0%,
+      rgba(18, 13, 33, 0.28) 46%,
+      rgba(18, 13, 33, 0.9) 100%
+    );
 }
 
 .featured-project-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: brightness(0.76) contrast(1.04);
   transform: scale(1);
 }
 
@@ -1363,7 +1391,7 @@ address {
 }
 
 .site-footer__label {
-  color: rgba(210, 220, 218, 0.56);
+  color: rgba(210, 220, 218, 0.78);
 }
 
 .site-footer__links {
@@ -1382,7 +1410,6 @@ address {
 .site-footer a:focus-visible {
   color: var(--color-brand-green);
   opacity: 1;
-  outline: none;
 }
 
 .site-footer__bottom {
@@ -1622,7 +1649,6 @@ address {
 
 .contact-form__field input:focus,
 .contact-form__field textarea:focus {
-  outline: none;
   border-color: var(--color-brand-black);
   box-shadow: 0 0 0 3px rgba(25, 19, 43, 0.1);
 }
@@ -1666,6 +1692,27 @@ address {
 @media (max-width: 1024px) {
   .cta-section__panel--contact {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Show concise project descriptions on touch devices where hover is unavailable */
+@media (hover: none), (pointer: coarse) {
+  .project-card__text {
+    top: auto;
+    bottom: clamp(14px, 3.5vw, 20px);
+  }
+
+  .project-card__description {
+    opacity: 0.9;
+    transform: none;
+    color: rgba(255, 255, 255, 0.86);
+    margin-top: 6px;
+    font-size: 0.84rem;
+    line-height: 1.32;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 

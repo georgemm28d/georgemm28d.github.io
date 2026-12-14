@@ -9,7 +9,7 @@
    /supabase/schema.sql permite INSERT y bloquea SELECT, UPDATE y DELETE.
    ========================================================================== */
 
-import { SITE, SUPABASE } from "./data.js?v=34";
+import { SITE, SUPABASE } from "./data.js?v=35";
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 

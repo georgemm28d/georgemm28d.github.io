@@ -7,6 +7,8 @@ export function initBinaryText() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   targets.forEach((el) => {
+    if (reducedMotion.matches) return;
+
     const rawHtml = el.innerHTML.replace(/<br\s*\/?>/gi, "\n");
     const lines = rawHtml
       .split("\n")

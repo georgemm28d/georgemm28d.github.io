@@ -1,53 +1,6 @@
 /* ==========================================================================
-   Keyframes (exact Conwest definitions)
+   Keyframes
    ========================================================================== */
-@keyframes about-awards-ticker-scroll {
-  0% {
-    transform: translate(0);
-  }
-  to {
-    transform: translate(-50%);
-  }
-}
-
-@keyframes hero-mask-in {
-  0% {
-    clip-path: inset(34% 8% 34% 8% round 22px);
-    opacity: 0.76;
-    transform: translateY(18px) scale(0.982);
-  }
-  62% {
-    clip-path: inset(0 0 0 0 round 18px);
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 18px);
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes hero-media-settle {
-  0% {
-    transform: scale(1.14);
-  }
-  to {
-    transform: scale(1.06);
-  }
-}
-
-@keyframes hero-copy-in {
-  0% {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes page-reveal {
   0% {
     opacity: 0;
@@ -67,28 +20,6 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes copy-block-reveal {
-  0% {
-    opacity: 0;
-    transform: translateY(0.58em) scale(0.992);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes nav-load-item {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -432,8 +363,7 @@
     transform: translateY(-2px) scale(1.006);
     transition-duration: 0.18s;
     z-index: 1;
-    outline: none;
-  }
+    }
 
   .featured-project-card:hover .featured-project-card__media img,
   .featured-project-card:focus-visible .featured-project-card__media img {
@@ -501,5 +431,10 @@
   .conwest-way__copy {
     position: relative;
     inset: auto;
+  }
+
+  .section-code--way {
+    position: static;
+    transform: none;
   }
 }

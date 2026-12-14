@@ -463,6 +463,14 @@ export function initHeroMascot() {
   window.addEventListener("pointerdown", unlockAudio, { once: true, passive: true });
   window.addEventListener("touchend", unlockAudio, { once: true, passive: true });
 
+  // Keyboard activation (Enter / Space) for accessibility
+  mascot.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      mascot.click();
+    }
+  });
+
   // Repeated pokes on the face make the mascot angry; also requests iOS sensor permission
   mascot.addEventListener("click", () => {
     unlockAudio();

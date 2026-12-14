@@ -1,7 +1,7 @@
-import { PROJECTS } from "./data.js?v=34";
-import { initHeroCanvas } from "./hero-canvas.js?v=34";
-import { initHeroMascot } from "./mascot.js?v=34";
-import { initBinaryText } from "./binary-text.js?v=34";
+import { PROJECTS } from "./data.js?v=35";
+import { initHeroCanvas } from "./hero-canvas.js?v=35";
+import { initHeroMascot } from "./mascot.js?v=35";
+import { initBinaryText } from "./binary-text.js?v=35";
 
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -49,8 +49,10 @@ function renderProjects() {
     const card = document.createElement("a");
     card.className = "project-card card-reveal-card";
     card.href = project.url;
-    card.target = "_blank";
-    card.rel = "noopener noreferrer";
+    if (!project.url.startsWith("mailto:")) {
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+    }
     card.style.setProperty("--card-index", String(index));
 
     const tagsHtml = project.tags
@@ -62,7 +64,7 @@ function renderProjects() {
 
     card.innerHTML = `
       <div class="project-card__media">
-        <img src="${project.image}" alt="${project.title} in ${project.location}" loading="lazy" decoding="async">
+        <img src="${project.image}" alt="${project.title} — ${project.location}" loading="lazy" decoding="async">
       </div>
       <div class="project-card__content">
         <div class="project-card__tags">${tagsHtml}</div>
@@ -91,6 +93,7 @@ function initNavigationOverlay() {
 
   let closeTimer = null;
   let isOpen = false;
+  const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
   const setOpen = () => {
     if (closeTimer) {
@@ -107,10 +110,12 @@ function initNavigationOverlay() {
     requestAnimationFrame(() => {
       overlay.classList.remove("is-closing");
       overlay.classList.add("is-open");
+      const firstLink = overlay.querySelector(focusableSelector);
+      firstLink?.focus();
     });
   };
 
-  const setClosed = (immediate = false) => {
+  const setClosed = (immediate = false, restoreFocus = false) => {
     if (!isOpen) return;
     isOpen = false;
     toggle.setAttribute("aria-expanded", "false");
@@ -126,26 +131,48 @@ function initNavigationOverlay() {
       overlay.setAttribute("aria-hidden", "true");
       overlay.classList.remove("is-closing");
       closeTimer = null;
+      if (restoreFocus) toggle.focus();
     }, delay);
   };
 
   toggle.addEventListener("click", () => {
     if (isOpen) {
-      setClosed(false);
+      setClosed(false, false);
     } else {
       setOpen();
     }
   });
 
   overlay.querySelectorAll("[data-nav-close], [data-nav-link]").forEach((el) => {
-    el.addEventListener("click", () => setClosed(false));
+    el.addEventListener("click", () => setClosed(false, false));
   });
 
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isOpen) {
-      setClosed(true);
-      toggle.focus();
+    if (!isOpen) return;
+    if (event.key === "Escape") {
+      setClosed(true, true);
+      return;
     }
+    if (event.key === "Tab") {
+      const focusables = [toggle, ...Array.from(overlay.querySelectorAll(focusableSelector))];
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Ensure #top links always scroll cleanly to y = 0
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: REDUCED_MOTION.matches ? "auto" : "smooth" });
+    });
   });
 }
 

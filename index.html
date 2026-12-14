@@ -5,24 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GEORGEMM//DEV — Full-Stack &amp; Software Dev</title>
   <meta name="description" content="Portafolio de George (GEORGEMM//DEV), desarrollador Full-Stack. Web apps, plataformas SaaS y dashboards pensados para durar en producción.">
+  <meta name="author" content="George">
   <meta name="theme-color" content="#120D21">
-  <link rel="icon" type="image/png" href="assets/brand/mascot-base.png">
+  <link rel="canonical" href="https://georgemm28d.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:url" content="https://georgemm28d.github.io/">
+  <meta property="og:title" content="GEORGEMM//DEV — Full-Stack & Software Dev">
+  <meta property="og:description" content="Diseño y código. Web apps, plataformas SaaS y dashboards pensados para durar en producción.">
+  <meta property="og:image" content="https://georgemm28d.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GEORGEMM//DEV — Full-Stack & Software Dev">
+  <meta name="twitter:description" content="Diseño y código. Web apps, plataformas SaaS y dashboards pensados para durar en producción.">
+  <meta name="twitter:image" content="https://georgemm28d.github.io/assets/img/og-cover.jpg">
+
+  <link rel="icon" type="image/png" href="assets/brand/mascot-base.png?v=9">
+  <link rel="apple-touch-icon" href="assets/brand/mascot-base.png?v=9">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=34">
-  <link rel="stylesheet" href="css/layout.css?v=34">
-  <link rel="stylesheet" href="css/motion.css?v=34">
+  <link rel="stylesheet" href="css/tokens.css?v=35">
+  <link rel="stylesheet" href="css/layout.css?v=35">
+  <link rel="stylesheet" href="css/motion.css?v=35">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "George",
+      "alternateName": "GEORGEMM//DEV",
+      "jobTitle": "Desarrollador Full-Stack",
+      "url": "https://georgemm28d.github.io/",
+      "sameAs": ["https://github.com/georgemm28d"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Valencia",
+        "addressRegion": "Carabobo",
+        "addressCountry": "VE"
+      }
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="site-shell" id="top">
     <header class="site-header site-header--home-hero-active site-header--home-hero-intro" data-site-header>
-      <a class="site-header__hero-wordmark" href="#top" aria-label="GEORGEMM//DEV Home">
+      <a class="site-header__hero-wordmark" href="#top" aria-label="GEORGEMM//DEV — Inicio">
         <img src="assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
       </a>
 
-      <a class="site-mark" href="#top" aria-label="GEORGEMM//DEV Home">
+      <a class="site-mark" href="#top" aria-label="GEORGEMM//DEV — Inicio">
         <img class="site-logo" src="assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
       </a>
 
@@ -67,7 +101,7 @@
       </div>
     </div>
 
-    <main>
+    <main id="main-content">
       <!-- Section 1: Immersive Hero -->
       <section class="hero-section hero-section--immersive-shrink hero-section--has-media" data-hero-shrink style="--hero-scroll-progress: 0;">
         <div class="hero-panel">
@@ -80,9 +114,9 @@
               ></canvas>
 
               <div class="hero-mascot-stage">
-                <div class="hero-mascot" data-hero-mascot role="img" aria-label="Mascota interactiva de George">
+                <div class="hero-mascot" data-hero-mascot role="button" tabindex="0" aria-label="Mascota interactiva de George — toca o pulsa Enter para interactuar">
                   <div class="hero-mascot__head" data-mascot-head>
-                    <svg class="hero-mascot__svg" viewBox="0 0 738 668" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="hero-mascot__svg" viewBox="0 0 738 668" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                       <defs>
                         <clipPath id="mascot-eye-left-clip">
                           <path d="M19 378 L93 384 C88 418 66 441 34 441 C22 441 18 424 19 378 Z"/>
@@ -295,7 +329,7 @@
         <!-- Section 5: Featured Project Showcase -->
         <section class="featured-project-section" id="destacado" aria-label="Caso destacado">
           <div class="featured-project-section__inner">
-            <a class="featured-project-card" href="mailto:georgemm28d@gmail.com?subject=Consulta%20sobre%20V%C3%A1ntix" aria-label="Solicitar información sobre Vántix">
+            <a class="featured-project-card" href="mailto:georgemm28d@gmail.com?subject=Consulta%20sobre%20V%C3%A1ntix">
               <div class="featured-project-card__media">
                 <img
                   src="assets/img/vantix-wide.webp"
@@ -360,20 +394,20 @@
 
                   <div class="contact-form__field" data-field="name">
                     <label for="contact-name">Nombre</label>
-                    <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required maxlength="80">
-                    <p class="contact-form__error" data-error-for="name" hidden></p>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required maxlength="80" aria-describedby="error-name">
+                    <p class="contact-form__error" id="error-name" data-error-for="name" hidden></p>
                   </div>
 
                   <div class="contact-form__field" data-field="email">
                     <label for="contact-email">Correo</label>
-                    <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
-                    <p class="contact-form__error" data-error-for="email" hidden></p>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required maxlength="160" aria-describedby="error-email">
+                    <p class="contact-form__error" id="error-email" data-error-for="email" hidden></p>
                   </div>
 
                   <div class="contact-form__field" data-field="message">
                     <label for="contact-message">Proyecto o mensaje</label>
-                    <textarea id="contact-message" name="message" rows="4" placeholder="Cuéntame qué quieres construir, plazos y objetivos..." required maxlength="2000"></textarea>
-                    <p class="contact-form__error" data-error-for="message" hidden></p>
+                    <textarea id="contact-message" name="message" rows="4" placeholder="Cuéntame qué quieres construir, plazos y objetivos..." required maxlength="2000" aria-describedby="error-message"></textarea>
+                    <p class="contact-form__error" id="error-message" data-error-for="message" hidden></p>
                   </div>
 
                   <div class="contact-form__footer">
@@ -431,15 +465,15 @@
           <img src="assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
         </a>
 
-        <nav class="site-footer__legal" aria-label="Información">
+        <div class="site-footer__legal">
           <span>Full-Stack &amp; Software Dev</span>
           <span>&copy; 2026 George</span>
-        </nav>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="js/app.js?v=34"></script>
-  <script type="module" src="js/contact.js?v=34"></script>
+  <script type="module" src="js/app.js?v=35"></script>
+  <script type="module" src="js/contact.js?v=35"></script>
 </body>
 </html>
