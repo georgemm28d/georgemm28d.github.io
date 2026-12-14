@@ -438,6 +438,23 @@ address {
   overflow: visible;
 }
 
+.hero-mascot__hint {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-family: "Silkscreen", "Geist Mono", ui-monospace, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--color-brand-green);
+  text-shadow: 1px 1px 0 #082612;
+  opacity: 0.86;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.hero-mascot__hint.is-hidden {
+  opacity: 0;
+}
+
 .hero-mascot__eyelid {
   transform-box: fill-box;
   transform: translateY(-102%);

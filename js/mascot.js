@@ -13,7 +13,7 @@ export function initHeroMascot() {
     active: false,
   };
 
-  // Spring physics for head (handles both cursor parallax and mobile shake)
+  // Spring physics for head (handles cursor parallax, scroll inertia, and mobile shake)
   const headState = {
     x: 0,
     y: 0,
@@ -29,7 +29,7 @@ export function initHeroMascot() {
     srot: 0,
   };
 
-  // Spring physics for pupils (eye tracking + shake recoil)
+  // Spring physics for pupils (eye tracking + idle glance + shake/scroll recoil)
   const pupilStates = pupils.map((el) => ({
     el,
     maxX: Number(el.dataset.maxX || 18),
@@ -44,13 +44,39 @@ export function initHeroMascot() {
 
   let rafId = null;
   let blinkTimer = null;
+  let idleTimer = null;
   let motionBound = false;
+  let hasSensorData = false;
   let lastShakeBoop = 0;
+  let lastScrollY = window.scrollY;
+  let lastInteraction = 0;
 
   // Low-pass gravity filter for devices that only expose accelerationIncludingGravity
   const gravity = { x: 0, y: 0, z: 0, initialized: false };
 
   const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
+
+  // Optional subtle hint badge only on devices requiring explicit iOS permission
+  const needsExplicitPermission =
+    typeof DeviceMotionEvent !== "undefined" &&
+    typeof DeviceMotionEvent.requestPermission === "function";
+
+  let hintEl = null;
+  if (needsExplicitPermission && !reducedMotion.matches) {
+    hintEl = document.createElement("span");
+    hintEl.className = "hero-mascot__hint";
+    hintEl.textContent = "TOCA PARA ACTIVAR MOVIMIENTO";
+    mascot.appendChild(hintEl);
+  }
+
+  const dismissHint = () => {
+    if (!hintEl) return;
+    hintEl.classList.add("is-hidden");
+    window.setTimeout(() => {
+      hintEl?.remove();
+      hintEl = null;
+    }, 260);
+  };
 
   const triggerBlink = () => {
     if (reducedMotion.matches || eyelids.length === 0) return;
@@ -106,12 +132,12 @@ export function initHeroMascot() {
 
     updatePointerTargets();
 
-    // Smooth pointer/tilt tracking
+    // Smooth pointer/tilt/idle tracking
     headState.x += (headState.tx - headState.x) * 0.09;
     headState.y += (headState.ty - headState.y) * 0.09;
     headState.rot += (headState.trot - headState.rot) * 0.09;
 
-    // Elastic spring return for shake displacement
+    // Elastic spring return for shake & scroll impulses
     const stiffness = 0.14;
     const damping = 0.82;
     headState.vx = (headState.vx - headState.sx * stiffness) * damping;
@@ -199,7 +225,10 @@ export function initHeroMascot() {
     const magnitude = Math.hypot(ax, ay, az);
     if (magnitude < 1.35) return;
 
-    // Apply physical impulse to head & pupils
+    hasSensorData = true;
+    lastInteraction = performance.now();
+    dismissHint();
+
     headState.vx = clamp(headState.vx + ax * 2.4, -36, 36);
     headState.vy = clamp(headState.vy - ay * 2.2, -30, 30);
     headState.vrot = clamp(headState.vrot + ax * 1.45, -18, 18);
@@ -220,9 +249,11 @@ export function initHeroMascot() {
 
   const handleDeviceOrientation = (event) => {
     if (reducedMotion.matches || event.gamma === null || event.beta === null) return;
+    hasSensorData = true;
     pointer.active = false;
+    lastInteraction = performance.now();
+    dismissHint();
 
-    // Gentle tilt-based gaze on mobile
     const normX = clamp(event.gamma / 32, -1, 1);
     const normY = clamp((event.beta - 45) / 35, -1, 1);
 
@@ -248,13 +279,11 @@ export function initHeroMascot() {
   const requestMotionPermissionIfNeeded = async () => {
     if (motionBound) return;
     try {
-      if (
-        typeof DeviceMotionEvent !== "undefined" &&
-        typeof DeviceMotionEvent.requestPermission === "function"
-      ) {
+      if (needsExplicitPermission) {
         const res = await DeviceMotionEvent.requestPermission();
         if (res === "granted") {
           bindMotionSensors();
+          dismissHint();
         }
       } else {
         bindMotionSensors();
@@ -264,13 +293,42 @@ export function initHeroMascot() {
     }
   };
 
-  // Auto-bind on Android/browsers that don't require explicit iOS permission
-  if (
-    typeof DeviceMotionEvent !== "undefined" &&
-    typeof DeviceMotionEvent.requestPermission !== "function"
-  ) {
+  // Auto-bind on Android/browsers that do not require explicit iOS permission
+  if (!needsExplicitPermission) {
     bindMotionSensors();
+  } else {
+    // Request permission on the very first tap anywhere on the page (not only on the mascot)
+    window.addEventListener("touchend", () => requestMotionPermissionIfNeeded(), {
+      once: true,
+      passive: true,
+    });
   }
+
+  // Scroll inertia: mascot reacts immediately when someone scrolls down/up even without sensors
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (reducedMotion.matches) return;
+      const currentY = window.scrollY;
+      const delta = clamp(currentY - lastScrollY, -60, 60);
+      lastScrollY = currentY;
+      if (Math.abs(delta) < 1) return;
+
+      lastInteraction = performance.now();
+      headState.vy = clamp(headState.vy - delta * 0.22, -18, 18);
+      headState.vrot = clamp(headState.vrot + delta * 0.06, -9, 9);
+
+      if (!pointer.active && !hasSensorData) {
+        const dirY = clamp(delta / 25, -1, 1);
+        pupilStates.forEach((p) => {
+          p.ty = dirY * p.maxY * 0.85;
+        });
+      }
+
+      scheduleTick();
+    },
+    { passive: true }
+  );
 
   window.addEventListener(
     "pointermove",
@@ -278,6 +336,7 @@ export function initHeroMascot() {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
       pointer.active = true;
+      lastInteraction = performance.now();
       scheduleTick();
     },
     { passive: true }
@@ -291,6 +350,7 @@ export function initHeroMascot() {
       pointer.x = touch.clientX;
       pointer.y = touch.clientY;
       pointer.active = true;
+      lastInteraction = performance.now();
       scheduleTick();
     },
     { passive: true }
@@ -299,11 +359,36 @@ export function initHeroMascot() {
   // Tap/click triggers boop + requests iOS accelerometer permission
   mascot.addEventListener("click", () => {
     requestMotionPermissionIfNeeded();
+    dismissHint();
+    lastInteraction = performance.now();
     headState.vy -= 8;
     headState.vrot += (Math.random() > 0.5 ? 1 : -1) * 6;
     triggerBoop();
     scheduleTick();
   });
+
+  // Autonomous curious glances when idle (so mobile visitors notice it's alive immediately)
+  const scheduleIdleGlance = () => {
+    const nextIn = 2200 + Math.random() * 2400;
+    idleTimer = window.setTimeout(() => {
+      const idleMs = performance.now() - lastInteraction;
+      if (!document.hidden && !hasSensorData && idleMs > 1800) {
+        pointer.active = false;
+        const gx = (Math.random() * 2 - 1) * 0.85;
+        const gy = (Math.random() * 2 - 1) * 0.55;
+        headState.tx = gx * 8;
+        headState.ty = gy * 5;
+        headState.trot = gx * 3.5;
+
+        pupilStates.forEach((p) => {
+          p.tx = gx * p.maxX;
+          p.ty = gy * p.maxY;
+        });
+        scheduleTick();
+      }
+      scheduleIdleGlance();
+    }, nextIn);
+  };
 
   const scheduleBlink = () => {
     const nextIn = 3400 + Math.random() * 3400;
@@ -315,9 +400,11 @@ export function initHeroMascot() {
 
   if (!reducedMotion.matches) {
     scheduleBlink();
+    scheduleIdleGlance();
   }
 
   window.addEventListener("beforeunload", () => {
     if (blinkTimer) clearTimeout(blinkTimer);
+    if (idleTimer) clearTimeout(idleTimer);
   });
 }
