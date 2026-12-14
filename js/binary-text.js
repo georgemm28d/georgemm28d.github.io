@@ -7,29 +7,40 @@ export function initBinaryText() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   targets.forEach((el) => {
-    const originalText = el.textContent.trim();
-    const words = originalText.split(/\s+/);
+    const rawHtml = el.innerHTML.replace(/<br\s*\/?>/gi, "\n");
+    const lines = rawHtml
+      .split("\n")
+      .map((line) => line.replace(/<[^>]+>/g, "").trim())
+      .filter(Boolean);
+    const originalText = lines.join(" ");
     const charSlots = [];
 
     el.setAttribute("aria-label", originalText);
     el.textContent = "";
 
-    words.forEach((word, wordIdx) => {
-      const wordSpan = document.createElement("span");
-      wordSpan.className = "binary-word";
-      wordSpan.setAttribute("aria-hidden", "true");
+    lines.forEach((line, lineIdx) => {
+      const words = line.split(/\s+/);
+      words.forEach((word, wordIdx) => {
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "binary-word";
+        wordSpan.setAttribute("aria-hidden", "true");
 
-      for (const ch of word) {
-        const charSpan = document.createElement("span");
-        charSpan.className = "binary-char";
-        charSpan.textContent = ch;
-        wordSpan.appendChild(charSpan);
-        charSlots.push({ el: charSpan, char: ch });
-      }
+        for (const ch of word) {
+          const charSpan = document.createElement("span");
+          charSpan.className = "binary-char";
+          charSpan.textContent = ch;
+          wordSpan.appendChild(charSpan);
+          charSlots.push({ el: charSpan, char: ch });
+        }
 
-      el.appendChild(wordSpan);
-      if (wordIdx < words.length - 1) {
-        el.appendChild(document.createTextNode(" "));
+        el.appendChild(wordSpan);
+        if (wordIdx < words.length - 1) {
+          el.appendChild(document.createTextNode(" "));
+        }
+      });
+
+      if (lineIdx < lines.length - 1) {
+        el.appendChild(document.createElement("br"));
       }
     });
 

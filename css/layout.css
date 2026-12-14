@@ -682,11 +682,11 @@ address {
 
 .headline-xl--binary {
   font-family: "Silkscreen", "Geist Mono", ui-monospace, monospace;
-  font-size: clamp(1.05rem, 2.05vw, 1.78rem);
+  font-size: clamp(0.92rem, 1.65vw, 1.48rem);
   font-weight: 400;
-  line-height: 1.38;
+  line-height: 1.42;
   letter-spacing: 0.01em;
-  max-width: 24ch;
+  max-width: 36ch;
   -webkit-font-smoothing: none;
   -moz-osx-font-smoothing: auto;
   text-shadow: 2px 2px 0 rgba(9, 14, 18, 0.92);
