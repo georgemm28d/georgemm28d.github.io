@@ -469,20 +469,28 @@ address {
   animation: mascot-boop 0.42s cubic-bezier(0.23, 1, 0.32, 1), mascot-float 5.2s ease-in-out 0.42s infinite;
 }
 
-/* Dizzy State (triggered by strong shake) */
-.hero-mascot__pupil {
-  transition: opacity 0.14s var(--ease-out);
+/* Expression Sprites */
+.hero-mascot__sprite,
+.hero-mascot__eyes {
+  transition: opacity 0.12s var(--ease-out);
 }
 
-.hero-mascot__spiral {
+.hero-mascot__sprite--dizzy,
+.hero-mascot__sprite--angry {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.16s var(--ease-out);
 }
 
-.hero-mascot__spiral path {
-  transform-box: fill-box;
-  transform-origin: center;
+.hero-mascot.is-dizzy .hero-mascot__sprite--base,
+.hero-mascot.is-dizzy .hero-mascot__eyes,
+.hero-mascot.is-angry .hero-mascot__sprite--base,
+.hero-mascot.is-angry .hero-mascot__eyes {
+  opacity: 0;
+}
+
+/* Dizzy State (triggered by strong shake) */
+.hero-mascot.is-dizzy .hero-mascot__sprite--dizzy {
+  opacity: 1;
 }
 
 .hero-mascot__dizzy-stars {
@@ -492,22 +500,6 @@ address {
   transition: opacity 0.2s var(--ease-out);
 }
 
-.hero-mascot.is-dizzy .hero-mascot__pupil {
-  opacity: 0;
-}
-
-.hero-mascot.is-dizzy .hero-mascot__spiral {
-  opacity: 1;
-}
-
-.hero-mascot.is-dizzy .hero-mascot__spiral--left path {
-  animation: mascot-spiral-spin 0.85s linear infinite;
-}
-
-.hero-mascot.is-dizzy .hero-mascot__spiral--right path {
-  animation: mascot-spiral-spin-rev 0.85s linear infinite;
-}
-
 .hero-mascot.is-dizzy .hero-mascot__dizzy-stars {
   opacity: 1;
   animation: mascot-stars-bob 1.2s ease-in-out infinite;
@@ -515,24 +507,6 @@ address {
 
 .hero-mascot.is-dizzy .hero-mascot__svg {
   animation: mascot-dizzy-wobble 0.9s ease-in-out infinite;
-}
-
-@keyframes mascot-spiral-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes mascot-spiral-spin-rev {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
 }
 
 @keyframes mascot-dizzy-wobble {
@@ -560,11 +534,8 @@ address {
 }
 
 /* Angry State (triggered by repeated pokes on the face) */
-.hero-mascot__angry-tint {
-  opacity: 0;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  transition: opacity 0.16s var(--ease-out);
+.hero-mascot.is-angry .hero-mascot__sprite--angry {
+  opacity: 1;
 }
 
 .hero-mascot__angry-fx {
@@ -579,10 +550,6 @@ address {
 .hero-mascot__anger-vein {
   transform-box: fill-box;
   transform-origin: center;
-}
-
-.hero-mascot.is-angry .hero-mascot__angry-tint {
-  opacity: 0.62;
 }
 
 .hero-mascot.is-angry .hero-mascot__angry-fx {
