@@ -471,12 +471,14 @@ address {
 
 /* Expression Sprites */
 .hero-mascot__sprite,
-.hero-mascot__eyes {
+.hero-mascot__eyes,
+.hero-mascot__eyes--angry {
   transition: opacity 0.12s var(--ease-out);
 }
 
 .hero-mascot__sprite--dizzy,
-.hero-mascot__sprite--angry {
+.hero-mascot__sprite--angry,
+.hero-mascot__eyes--angry {
   opacity: 0;
   pointer-events: none;
 }
@@ -486,6 +488,10 @@ address {
 .hero-mascot.is-angry .hero-mascot__sprite--base,
 .hero-mascot.is-angry .hero-mascot__eyes {
   opacity: 0;
+}
+
+.hero-mascot.is-angry .hero-mascot__eyes--angry {
+  opacity: 1;
 }
 
 /* Dizzy State (triggered by strong shake) */

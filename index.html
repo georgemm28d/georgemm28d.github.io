@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=23">
-  <link rel="stylesheet" href="css/layout.css?v=24">
-  <link rel="stylesheet" href="css/motion.css?v=23">
+  <link rel="stylesheet" href="css/tokens.css?v=25">
+  <link rel="stylesheet" href="css/layout.css?v=25">
+  <link rel="stylesheet" href="css/motion.css?v=25">
 </head>
 <body>
   <div class="site-shell" id="top">
@@ -93,6 +93,12 @@
                         <clipPath id="mascot-eye-right-clip">
                           <path d="M176 385 L368 369 C362 421 324 454 270 454 C216 454 182 426 176 385 Z"/>
                         </clipPath>
+                        <clipPath id="mascot-angry-eye-left-clip">
+                          <path d="M22 345 L36 339 L50 355 L64 372 L78 388 L92 400 L92 408 L78 429 L64 436 L50 435 L36 426 L22 395 Z"/>
+                        </clipPath>
+                        <clipPath id="mascot-angry-eye-right-clip">
+                          <path d="M190 404 L226 384 L262 362 L298 340 L334 320 L370 324 L370 366 L334 425 L298 444 L262 448 L226 440 L190 408 Z"/>
+                        </clipPath>
                         <filter id="mascot-shadow" x="-15%" y="-15%" width="130%" height="135%">
                           <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000000" flood-opacity="0.52"/>
                         </filter>
@@ -122,8 +128,24 @@
                         </g>
 
                         <!-- Expression Sprites -->
-                        <image class="hero-mascot__sprite hero-mascot__sprite--dizzy" href="assets/brand/mascot-dizzy.png?v=1" x="0" y="0" width="738" height="668" preserveAspectRatio="xMidYMid meet"/>
-                        <image class="hero-mascot__sprite hero-mascot__sprite--angry" href="assets/brand/mascot-angry.png?v=1" x="0" y="0" width="738" height="668" preserveAspectRatio="xMidYMid meet"/>
+                        <image class="hero-mascot__sprite hero-mascot__sprite--dizzy" href="assets/brand/mascot-dizzy.png?v=25" x="0" y="0" width="738" height="668" preserveAspectRatio="xMidYMid meet"/>
+                        <image class="hero-mascot__sprite hero-mascot__sprite--angry" href="assets/brand/mascot-angry.png?v=25" x="0" y="0" width="738" height="668" preserveAspectRatio="xMidYMid meet"/>
+
+                        <!-- Interactive Pupils for Angry State (clipped to V-shaped angry eyes) -->
+                        <g class="hero-mascot__eyes--angry">
+                          <g data-mascot-eye="angry-left" clip-path="url(#mascot-angry-eye-left-clip)">
+                            <g class="hero-mascot__pupil" data-mascot-pupil data-max-x="16" data-max-y="18">
+                              <ellipse cx="56" cy="390" rx="16" ry="18" fill="#0A0812"/>
+                              <ellipse cx="48" cy="385" rx="5.5" ry="4" transform="rotate(-12 48 385)" fill="#FFFFFF"/>
+                            </g>
+                          </g>
+                          <g data-mascot-eye="angry-right" clip-path="url(#mascot-angry-eye-right-clip)">
+                            <g class="hero-mascot__pupil" data-mascot-pupil data-max-x="46" data-max-y="22">
+                              <ellipse cx="286" cy="386" rx="25" ry="25" fill="#0A0812"/>
+                              <ellipse cx="271" cy="382" rx="9" ry="5.5" transform="rotate(-10 271 382)" fill="#FFFFFF"/>
+                            </g>
+                          </g>
+                        </g>
 
                         <!-- Angry Anime Vein Mark -->
                         <g class="hero-mascot__angry-fx" aria-hidden="true">
