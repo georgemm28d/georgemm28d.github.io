@@ -1,4 +1,4 @@
-const BINARY_CHARS = ["0", "1"];
+const RETRO_GLYPHS = ["0", "1", "0", "1", "0", "1", "░", "▒", "▓"];
 
 export function initBinaryText() {
   const targets = Array.from(document.querySelectorAll("[data-binary-text]"));
@@ -33,48 +33,61 @@ export function initBinaryText() {
       }
     });
 
+    const cursorEl = document.createElement("span");
+    cursorEl.className = "binary-cursor";
+    cursorEl.setAttribute("aria-hidden", "true");
+    el.appendChild(cursorEl);
+
     if (reducedMotion.matches) return;
 
     let animRaf = null;
     let ambientTimer = null;
     let isDecoding = false;
 
-    const randomBit = () => BINARY_CHARS[Math.random() < 0.5 ? 0 : 1];
+    const randomGlyph = () =>
+      RETRO_GLYPHS[Math.floor(Math.random() * RETRO_GLYPHS.length)];
 
-    const runDecodeWave = ({ duration = 1350, scrambleStep = 42 } = {}) => {
+    const runDecodeWave = ({ duration = 1650, tickMs = 68 } = {}) => {
       if (animRaf) cancelAnimationFrame(animRaf);
       isDecoding = true;
+      cursorEl.style.visibility = "hidden";
 
       const total = charSlots.length;
       const start = performance.now();
-      let lastFlip = 0;
+      let lastTick = 0;
 
-      // Start all characters in glowing binary state
+      // Start all characters as stepped green CRT binary/pixel blocks
       charSlots.forEach((slot) => {
-        slot.el.textContent = randomBit();
+        slot.el.textContent = randomGlyph();
         slot.el.classList.add("is-binary");
+        slot.el.classList.remove("is-cursor");
       });
 
       const step = (now) => {
         const elapsed = now - start;
         const progress = Math.min(1, elapsed / duration);
-        const eased = 1 - Math.pow(1 - progress, 2.2);
-        const resolvedCount = Math.floor(eased * total);
-        const shouldFlip = now - lastFlip >= scrambleStep;
+        // Stepped linear feel like an old computer terminal typing out
+        const resolvedCount = Math.floor(progress * total);
 
-        if (shouldFlip) {
-          lastFlip = now;
-        }
+        if (now - lastTick >= tickMs || progress >= 1) {
+          lastTick = now;
 
-        for (let i = 0; i < total; i++) {
-          const slot = charSlots[i];
-          if (i < resolvedCount) {
-            if (slot.el.classList.contains("is-binary")) {
-              slot.el.textContent = slot.char;
-              slot.el.classList.remove("is-binary");
+          for (let i = 0; i < total; i++) {
+            const slot = charSlots[i];
+            slot.el.classList.remove("is-cursor");
+
+            if (i < resolvedCount) {
+              if (slot.el.classList.contains("is-binary")) {
+                slot.el.textContent = slot.char;
+                slot.el.classList.remove("is-binary");
+              }
+            } else if (i === resolvedCount && progress < 1) {
+              slot.el.classList.add("is-binary", "is-cursor");
+              slot.el.textContent = Math.random() < 0.5 ? "0" : "1";
+            } else {
+              slot.el.classList.add("is-binary");
+              slot.el.textContent = randomGlyph();
             }
-          } else if (shouldFlip) {
-            slot.el.textContent = randomBit();
           }
         }
 
@@ -83,8 +96,9 @@ export function initBinaryText() {
         } else {
           charSlots.forEach((slot) => {
             slot.el.textContent = slot.char;
-            slot.el.classList.remove("is-binary");
+            slot.el.classList.remove("is-binary", "is-cursor");
           });
+          cursorEl.style.visibility = "visible";
           animRaf = null;
           isDecoding = false;
         }
@@ -93,42 +107,44 @@ export function initBinaryText() {
       animRaf = requestAnimationFrame(step);
     };
 
-    // Subtle generative binary pulses on 1-2 random chars every few seconds
+    // Retro CRT micro-glitch pulses on 1-2 characters every few seconds
     const scheduleAmbientPulse = () => {
-      const delay = 2400 + Math.random() * 2600;
+      const delay = 2200 + Math.random() * 2400;
       ambientTimer = window.setTimeout(() => {
         if (!document.hidden && !isDecoding && charSlots.length > 0) {
-          const count = Math.random() < 0.55 ? 2 : 1;
+          const count = Math.random() < 0.6 ? 2 : 1;
           for (let k = 0; k < count; k++) {
             const idx = Math.floor(Math.random() * charSlots.length);
             const slot = charSlots[idx];
-            slot.el.classList.add("is-binary");
-            slot.el.textContent = randomBit();
+            slot.el.classList.add("is-binary", "is-cursor");
+            slot.el.textContent = randomGlyph();
 
             window.setTimeout(() => {
-              if (!isDecoding) slot.el.textContent = randomBit();
-            }, 90);
+              if (!isDecoding) {
+                slot.el.classList.remove("is-cursor");
+                slot.el.textContent = Math.random() < 0.5 ? "0" : "1";
+              }
+            }, 95);
 
             window.setTimeout(() => {
               if (!isDecoding) {
                 slot.el.textContent = slot.char;
-                slot.el.classList.remove("is-binary");
+                slot.el.classList.remove("is-binary", "is-cursor");
               }
-            }, 220 + k * 70);
+            }, 240 + k * 80);
           }
         }
         scheduleAmbientPulse();
       }, delay);
     };
 
-    // Replay quick binary decode wave on hover
     el.addEventListener("pointerenter", () => {
       if (!isDecoding) {
-        runDecodeWave({ duration: 760, scrambleStep: 36 });
+        runDecodeWave({ duration: 920, tickMs: 56 });
       }
     });
 
-    runDecodeWave({ duration: 1450, scrambleStep: 42 });
+    runDecodeWave({ duration: 1650, tickMs: 68 });
     scheduleAmbientPulse();
 
     window.addEventListener("beforeunload", () => {

@@ -1,7 +1,7 @@
-import { PROJECTS } from "./data.js?v=14";
-import { initHeroCanvas } from "./hero-canvas.js?v=14";
-import { initHeroMascot } from "./mascot.js?v=14";
-import { initBinaryText } from "./binary-text.js?v=14";
+import { PROJECTS } from "./data.js?v=15";
+import { initHeroCanvas } from "./hero-canvas.js?v=15";
+import { initHeroMascot } from "./mascot.js?v=15";
+import { initBinaryText } from "./binary-text.js?v=15";
 
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
