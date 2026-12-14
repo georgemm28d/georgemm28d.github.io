@@ -399,19 +399,15 @@ address {
 .hero-mascot-stage {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   display: grid;
   place-items: center;
-  padding:
-    clamp(64px, 11vh, 110px)
-    clamp(24px, 4vw, 64px)
-    clamp(64px, 10vh, 96px)
-    clamp(120px, 24vw, 340px);
+  padding-top: clamp(28px, 5vh, 64px);
   pointer-events: none;
 }
 
 .hero-mascot {
-  width: clamp(190px, min(28vw, 42vh), 380px);
+  width: clamp(250px, 31vw, 430px);
   transform: translateY(-4%);
   pointer-events: auto;
   cursor: pointer;
@@ -477,7 +473,7 @@ address {
     clamp(18px, 2.2vw, 28px)
     + ((1 - var(--hero-scroll-progress, 0)) * clamp(8px, 2vh, 22px))
   );
-  z-index: 3;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -491,11 +487,11 @@ address {
 }
 
 .headline-xl {
-  font-size: clamp(2.1rem, 6.2vw, 5.8rem);
+  font-size: clamp(1.9rem, 4.2vw, 3.8rem);
   font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: -0.06em;
-  max-width: 11ch;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  max-width: 12ch;
   color: var(--tone-over-media-strong);
 }
 
@@ -1178,12 +1174,12 @@ address {
   }
 
   .hero-mascot-stage {
-    padding: 64px 20px 180px 20px;
+    padding: 40px 16px 120px 16px;
   }
 
   .hero-mascot {
-    width: clamp(185px, min(56vw, 32vh), 270px);
-    transform: translateY(-4%);
+    width: clamp(235px, 64vw, 310px);
+    transform: translateY(-6%);
   }
 
   .conwest-way__media-row {
