@@ -1204,10 +1204,12 @@ address {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(180deg, var(--media-overlay-shade), var(--media-overlay-multiply)),
-    var(--media-overlay-multiply);
-  mix-blend-mode: multiply;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 13, 33, 0.76) 0%,
+    rgba(18, 13, 33, 0.34) 48%,
+    rgba(18, 13, 33, 0.86) 100%
+  );
 }
 
 .featured-project-card__media img {
@@ -1231,8 +1233,9 @@ address {
 .featured-project-card__top {
   display: flex;
   flex-direction: column;
-  gap: clamp(18px, 2vw, 28px);
-  max-width: 24ch;
+  align-items: flex-start;
+  gap: clamp(14px, 1.8vw, 24px);
+  max-width: 30ch;
 }
 
 .featured-project-card__blurb {
