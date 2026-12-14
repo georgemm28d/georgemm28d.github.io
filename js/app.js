@@ -1,4 +1,4 @@
-import { PROJECTS } from "./data.js?v=36";
+import { PROJECTS } from "./data.js?v=37";
 import { initHeroCanvas } from "./hero-canvas.js?v=36";
 import { initHeroMascot } from "./mascot.js?v=36";
 import { initBinaryText } from "./binary-text.js?v=36";
