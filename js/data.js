@@ -1,3 +1,19 @@
+export const SITE = {
+  name: "George",
+  role: "Desarrollador Full-Stack",
+  email: "georgemm28d@gmail.com",
+  github: "https://github.com/georgemm28d",
+  location: "Chía, Colombia",
+  timezone: "America/Bogota",
+  availability: "Disponible para proyectos",
+};
+
+export const SUPABASE = {
+  url: "", // "https://xxxxxxxxxxxx.supabase.co"
+  anonKey: "", // "eyJhbGciOi..."
+  table: "contact_messages",
+};
+
 export const PROJECTS = [
   {
     slug: "jaazi-barber",

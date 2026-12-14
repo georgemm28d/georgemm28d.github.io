@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GEORGEMM//DEV — Full-Stack &amp; Indie Game Dev</title>
-  <meta name="description" content="Portafolio de George (GEORGEMM//DEV), desarrollador Full-Stack e Indie Game Dev. Web apps, dashboards y videojuegos hechos para durar.">
+  <title>GEORGEMM//DEV — Full-Stack &amp; Software Dev</title>
+  <meta name="description" content="Portafolio de George (GEORGEMM//DEV), desarrollador Full-Stack. Web apps, plataformas SaaS y dashboards pensados para durar en producción.">
   <meta name="theme-color" content="#120D21">
   <link rel="icon" type="image/png" href="assets/brand/mascot-base.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=33">
-  <link rel="stylesheet" href="css/layout.css?v=33">
-  <link rel="stylesheet" href="css/motion.css?v=33">
+  <link rel="stylesheet" href="css/tokens.css?v=34">
+  <link rel="stylesheet" href="css/layout.css?v=34">
+  <link rel="stylesheet" href="css/motion.css?v=34">
 </head>
 <body>
   <div class="site-shell" id="top">
@@ -325,31 +325,65 @@
           </div>
         </section>
 
-        <!-- Section 6: Bottom CTA Panel -->
+        <!-- Section 6: Bottom CTA Panel + Contact Form -->
         <section class="cta-section" id="contacto">
           <div class="cta-section__inner">
-            <div class="cta-section__panel">
+            <div class="cta-section__panel cta-section__panel--contact">
               <div class="cta-section__copy">
-                <p class="cta-section__kicker">Let’s Work Together.</p>
-                <h2 class="cta-section__statement">Whether you are exploring opportunities, or considering a career at Conwest, we would be glad to hear from you.</h2>
-                <div class="cta-section__actions">
-                  <a class="button-link button-link--primary" href="mailto:info@conwest.com">Contact Us</a>
-                  <a class="button-link button-link--secondary" href="https://conwest.com/careers" target="_blank" rel="noopener noreferrer">View Opportunities</a>
+                <div class="cta-section__head">
+                  <span class="section-code" aria-hidden="true">// 04 CONTACTO</span>
+                  <p class="cta-section__kicker">Trabajemos juntos.</p>
+                  <h2 class="cta-section__statement">¿Tienes una web app, un dashboard o una idea que quieras llevar a producción? Cuéntame el contexto.</h2>
+                </div>
+
+                <div class="cta-section__meta">
+                  <p class="cta-section__availability">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Disponible para proyectos · Chía, Colombia (GMT-5)
+                  </p>
+                  <div class="cta-section__actions">
+                    <a class="button-link button-link--secondary" href="mailto:georgemm28d@gmail.com">
+                      georgemm28d@gmail.com
+                      <span class="button-link__arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="button-link button-link--secondary" href="https://github.com/georgemm28d" target="_blank" rel="noopener noreferrer">
+                      GitHub
+                      <span class="button-link__arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              <div class="cta-section__media">
-                <video
-                  class="cta-media-video"
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  aria-label="Conwest team in conversation"
-                >
-                  <source src="https://cdn.sanity.io/files/14itrilf/development/5a9b97303e27131b545d281357977153e40a4324.mp4" type="video/mp4">
-                </video>
+              <div class="cta-section__form-wrap">
+                <form class="contact-form" data-contact-form novalidate>
+                  <input type="text" name="company" tabindex="-1" autocomplete="off" class="contact-form__honeypot" aria-hidden="true">
+
+                  <div class="contact-form__field" data-field="name">
+                    <label for="contact-name">Nombre</label>
+                    <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required maxlength="80">
+                    <p class="contact-form__error" data-error-for="name" hidden></p>
+                  </div>
+
+                  <div class="contact-form__field" data-field="email">
+                    <label for="contact-email">Correo</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+                    <p class="contact-form__error" data-error-for="email" hidden></p>
+                  </div>
+
+                  <div class="contact-form__field" data-field="message">
+                    <label for="contact-message">Proyecto o mensaje</label>
+                    <textarea id="contact-message" name="message" rows="4" placeholder="Cuéntame qué quieres construir, plazos y objetivos..." required maxlength="2000"></textarea>
+                    <p class="contact-form__error" data-error-for="message" hidden></p>
+                  </div>
+
+                  <div class="contact-form__footer">
+                    <button class="button-link button-link--primary" type="submit" data-submit>
+                      <span data-submit-label>Enviar mensaje</span>
+                      <span class="button-link__arrow" aria-hidden="true">↗</span>
+                    </button>
+                    <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
+                  </div>
+                </form>
               </div>
             </div>
           </div>
@@ -363,52 +397,49 @@
     <div class="site-footer__inner">
       <div class="site-footer__content">
         <address class="site-footer__office">
-          <span class="site-footer__label">Head Office</span>
-          <a href="https://goo.gl/maps/kScr2sbqXvLYdLZL7" target="_blank" rel="noopener noreferrer">
-            Unit 401<br>
-            1930 Pandora Street<br>
-            Vancouver, BC V5L 0C7
-          </a>
+          <span class="site-footer__label">Base</span>
+          <span>
+            Chía, Colombia<br>
+            Zona horaria GMT-5<br>
+            Disponible para proyectos
+          </span>
         </address>
 
         <div class="site-footer__links">
           <ul class="footer-links">
-            <li><a href="#top">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Careers</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="https://conwest.com/customer-care" target="_blank" rel="noopener noreferrer">Customer Care</a></li>
-            <li><a href="https://conwest.com/conwest-cares" target="_blank" rel="noopener noreferrer">Conwest Cares</a></li>
+            <li><a href="#top">Inicio</a></li>
+            <li><a href="#metodo">Método</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#destacado">Destacado</a></li>
+            <li><a href="#contacto">Contacto</a></li>
           </ul>
 
           <ul class="footer-links footer-links--social">
-            <li><a href="https://ca.linkedin.com/company/conwest-developments" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://www.instagram.com/conwestdevelopments/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="https://www.facebook.com/conwestdevelopments" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-            <li><a href="https://www.youtube.com/@conwestdevelopments" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://github.com/georgemm28d" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:georgemm28d@gmail.com">Correo</a></li>
           </ul>
         </div>
       </div>
 
       <div class="site-footer__bottom">
         <div class="site-footer__bottom-contact">
-          <a href="tel:6042933477">604-293-3477</a>
-          <a href="mailto:info@conwest.com">info@conwest.com</a>
+          <a href="mailto:georgemm28d@gmail.com">georgemm28d@gmail.com</a>
+          <a href="https://github.com/georgemm28d" target="_blank" rel="noopener noreferrer">github.com/georgemm28d</a>
         </div>
 
-        <a class="site-footer__brand" href="#top" aria-label="GEORGEMM//DEV Home">
+        <a class="site-footer__brand" href="#top" aria-label="GEORGEMM//DEV — Inicio">
           <img src="assets/brand/georgemm-wordmark.svg?v=4" alt="GEORGEMM//DEV" width="852" height="74">
         </a>
 
-        <nav class="site-footer__legal" aria-label="Legal">
-          <a href="https://conwest.com/terms-privacy/" target="_blank" rel="noopener noreferrer">Terms &amp; Privacy</a>
-          <span>&copy; 2026 Conwest Developments</span>
+        <nav class="site-footer__legal" aria-label="Información">
+          <span>Full-Stack &amp; Software Dev</span>
+          <span>&copy; 2026 George</span>
         </nav>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="js/app.js?v=32"></script>
+  <script type="module" src="js/app.js?v=34"></script>
+  <script type="module" src="js/contact.js?v=34"></script>
 </body>
 </html>
