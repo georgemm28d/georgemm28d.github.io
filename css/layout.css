@@ -68,17 +68,30 @@ address {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
+  gap: 7px;
+  min-height: 38px;
   padding: 0 18px;
   border-radius: var(--radius-pill);
+  border: 1px solid transparent;
   background-color: var(--button-bg);
   color: var(--button-fg);
-  font-size: 0.8rem;
-  font-weight: 400;
+  font-size: 0.82rem;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.button-link__arrow {
+  display: inline-block;
+  font-size: 0.9em;
+  transition: transform 0.18s var(--ease-out);
+}
+
+.button-link:hover .button-link__arrow,
+.button-link:focus-visible .button-link__arrow {
+  transform: translate(2px, -1px);
 }
 
 .button-link--primary {
@@ -89,6 +102,7 @@ address {
 .button-link--secondary {
   --button-bg: var(--skin-panel);
   --button-fg: var(--color-brand-black);
+  border-color: var(--color-border);
 }
 
 .button-link--light {
@@ -96,10 +110,24 @@ address {
   --button-fg: var(--color-brand-black);
 }
 
+.button-link--hero-primary {
+  --button-bg: var(--color-brand-green);
+  --button-fg: #120D21;
+}
+
+.button-link--hero-ghost {
+  --button-bg: rgba(250, 249, 252, 0.1);
+  --button-fg: #FFFFFF;
+  border-color: rgba(210, 240, 220, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 .button-link:hover,
 .button-link:focus-visible {
   --button-bg: var(--color-brand-accent);
-  --button-fg: var(--color-brand-black);
+  --button-fg: #120D21;
+  border-color: transparent;
   outline: none;
 }
 
@@ -314,6 +342,23 @@ address {
 .site-nav-overlay__secondary a:focus-visible {
   color: var(--tone-strong);
   outline: none;
+}
+
+.site-nav-overlay__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--tone-body);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-brand-green);
+  box-shadow: 0 0 8px rgba(51, 255, 102, 0.7);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================

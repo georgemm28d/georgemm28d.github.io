@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=29">
-  <link rel="stylesheet" href="css/layout.css?v=29">
-  <link rel="stylesheet" href="css/motion.css?v=29">
+  <link rel="stylesheet" href="css/tokens.css?v=30">
+  <link rel="stylesheet" href="css/layout.css?v=30">
+  <link rel="stylesheet" href="css/motion.css?v=30">
 </head>
 <body>
   <div class="site-shell" id="top">
@@ -27,17 +27,17 @@
       </a>
 
       <div class="site-header__controls">
-        <nav class="site-nav" aria-label="Primary Navigation">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Careers</a>
-          <a href="#contact">Contact</a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#metodo">Método</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#destacado">Destacado</a>
+          <a href="#contacto">Contacto</a>
         </nav>
 
         <button
           class="site-nav-toggle"
           type="button"
-          aria-label="Open site navigation"
+          aria-label="Abrir navegación"
           aria-expanded="false"
           aria-controls="site-nav-overlay"
           data-nav-toggle
@@ -50,22 +50,19 @@
 
     <div class="site-nav-overlay" id="site-nav-overlay" hidden aria-hidden="true" data-nav-overlay>
       <div class="site-nav-overlay__backdrop" data-nav-close></div>
-      <div class="site-nav-overlay__panel" role="dialog" aria-modal="true" aria-label="Site Navigation">
-        <nav class="site-nav-overlay__primary" aria-label="Main Menu">
-          <a href="#top" data-nav-link>Home</a>
-          <a href="#about" data-nav-link>About</a>
-          <a href="#projects" data-nav-link>Projects</a>
-          <a href="#contact" data-nav-link>Careers</a>
-          <a href="#contact" data-nav-link>Contact</a>
-          <a href="https://conwest.com/customer-care" target="_blank" rel="noopener noreferrer" data-nav-link>Customer Care</a>
-          <a href="https://conwest.com/conwest-cares" target="_blank" rel="noopener noreferrer" data-nav-link>Conwest Cares</a>
+      <div class="site-nav-overlay__panel" role="dialog" aria-modal="true" aria-label="Navegación del sitio">
+        <nav class="site-nav-overlay__primary" aria-label="Menú principal">
+          <a href="#top" data-nav-link>Inicio</a>
+          <a href="#metodo" data-nav-link>Método</a>
+          <a href="#proyectos" data-nav-link>Proyectos</a>
+          <a href="#destacado" data-nav-link>Caso destacado</a>
+          <a href="#contacto" data-nav-link>Contacto</a>
         </nav>
 
-        <nav class="site-nav-overlay__secondary" aria-label="Social Links">
-          <a href="https://ca.linkedin.com/company/conwest-developments" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://www.instagram.com/conwestdevelopments/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.facebook.com/conwestdevelopments" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://www.youtube.com/@conwestdevelopments" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <nav class="site-nav-overlay__secondary" aria-label="Enlaces externos">
+          <a href="https://github.com/georgemm28d" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:georgemm28d@gmail.com">georgemm28d@gmail.com</a>
+          <span class="site-nav-overlay__status"><span class="status-dot" aria-hidden="true"></span>Disponible · Chía, Colombia</span>
         </nav>
       </div>
     </div>
@@ -215,8 +212,14 @@
 
                 <div class="hero-copy__side page-reveal page-reveal--2">
                   <div class="hero-actions">
-                    <a class="button-link button-link--primary" href="#projects">View Projects</a>
-                    <a class="button-link button-link--secondary" href="#about">About</a>
+                    <a class="button-link button-link--hero-primary" href="#proyectos">
+                      Ver Proyectos
+                      <span class="button-link__arrow" aria-hidden="true">↘</span>
+                    </a>
+                    <a class="button-link button-link--hero-ghost" href="#contacto">
+                      Contacto
+                      <span class="button-link__arrow" aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -226,7 +229,7 @@
       </section>
 
       <!-- Section 2: Conwest Way Editorial Sticky Scroll -->
-      <section class="editorial-section editorial-section--conwest-way" id="about" data-conwest-way>
+      <section class="editorial-section editorial-section--conwest-way" id="metodo" data-conwest-way>
         <div class="conwest-way__pin">
           <div class="conwest-way__stage">
             <h2 class="conwest-way__headline" data-conwest-way-headline>Real People. Real Projects. Real Solutions.</h2>
@@ -276,7 +279,7 @@
       <!-- Sections 4, 5 & 6: Portfolio, Featured Project & CTA Band -->
       <div class="home-band home-band--portfolio">
         <!-- Section 4: Project Portfolio Grid -->
-        <section class="project-grid-section" id="projects">
+        <section class="project-grid-section" id="proyectos">
           <div class="project-grid-section__inner">
             <div class="project-grid-section__header">
               <h2 class="headline-lg">Project Portfolio</h2>
@@ -291,7 +294,7 @@
         </section>
 
         <!-- Section 5: Featured Project Showcase -->
-        <section class="featured-project-section" aria-label="Featured Project">
+        <section class="featured-project-section" id="destacado" aria-label="Caso destacado">
           <div class="featured-project-section__inner">
             <a class="featured-project-card" href="https://conwest.com/projects/nordel-point" target="_blank" rel="noopener noreferrer">
               <div class="featured-project-card__media">
@@ -325,7 +328,7 @@
         </section>
 
         <!-- Section 6: Bottom CTA Panel -->
-        <section class="cta-section" id="contact">
+        <section class="cta-section" id="contacto">
           <div class="cta-section__inner">
             <div class="cta-section__panel">
               <div class="cta-section__copy">
