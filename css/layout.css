@@ -402,12 +402,17 @@ address {
   z-index: 2;
   display: grid;
   place-items: center;
+  padding:
+    clamp(64px, 11vh, 110px)
+    clamp(24px, 4vw, 64px)
+    clamp(64px, 10vh, 96px)
+    clamp(120px, 24vw, 340px);
   pointer-events: none;
 }
 
 .hero-mascot {
-  width: clamp(250px, 31vw, 430px);
-  transform: translateY(-7%);
+  width: clamp(190px, min(28vw, 42vh), 380px);
+  transform: translateY(-4%);
   pointer-events: auto;
   cursor: pointer;
   user-select: none;
@@ -1172,9 +1177,13 @@ address {
     align-items: flex-start;
   }
 
+  .hero-mascot-stage {
+    padding: 64px 20px 180px 20px;
+  }
+
   .hero-mascot {
-    width: clamp(235px, 64vw, 310px);
-    transform: translateY(-9%);
+    width: clamp(185px, min(56vw, 32vh), 270px);
+    transform: translateY(-4%);
   }
 
   .conwest-way__media-row {
