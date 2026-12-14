@@ -1,6 +1,7 @@
-import { PROJECTS } from "./data.js?v=11";
-import { initHeroCanvas } from "./hero-canvas.js?v=11";
-import { initHeroMascot } from "./mascot.js?v=11";
+import { PROJECTS } from "./data.js?v=14";
+import { initHeroCanvas } from "./hero-canvas.js?v=14";
+import { initHeroMascot } from "./mascot.js?v=14";
+import { initBinaryText } from "./binary-text.js?v=14";
 
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -360,6 +361,7 @@ function initWordAndScrollReveals() {
 function bootstrap() {
   initHeroCanvas();
   initHeroMascot();
+  initBinaryText();
   renderProjects();
   initNavigationOverlay();
   initHeroScrollAndHeader();
